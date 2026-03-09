@@ -3,19 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Francesco Gerbasio — UX/UI Designer and Localization QA specialist based in Madrid. Case studies, shipped games, and a portfolio built with attention to every detail.">
-    <meta property="og:title" content="Francesco Gerbasio — UX/UI Designer">
-    <meta property="og:description" content="UX/UI Designer and Localization QA specialist based in Madrid. Turning ideas into polished interfaces.">
-    <meta property="og:image" content="Assets/Images/og-image.webp">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/svg+xml" href="Assets/Images/favicon.svg">
-    <title>Francesco Gerbasio — UX/UI Designer</title>
+    <title>Francesco - Portfolio</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="case-study-engine.css">
 </head>
 <body>
-    <a href="#main-content" class="skip-nav">Skip to main content</a>
     <!-- Navigation -->
     <nav class="navigation">
         <a href="#work" class="nav-link active">Work</a>
@@ -25,15 +17,18 @@
     </nav>
 
     <!-- Hamburger Menu (Mobile Only) -->
-    <button class="hamburger-menu" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+    <button class="hamburger-menu" id="hamburgerBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu">
         <span></span>
         <span></span>
         <span></span>
     </button>
 
     <!-- Mobile Location Widget (Top-Left) -->
-    <div class="location-widget-mobile">
-        <div class="location-map-mobile" id="weatherIconMobile">
+    <div class="location-widget-mobile" role="region" aria-label="Location and weather">
+        <div class="location-map-mobile" id="weatherIconMobile" aria-hidden="true">
             ☀️
         </div>
         <div class="location-info-mobile">
@@ -43,20 +38,20 @@
     </div>
 
     <!-- Hamburger Fade Zone (Mobile Only - hides content scrolling behind) -->
-    <div class="hamburger-fade-zone"></div>
+    <div class="hamburger-fade-zone" aria-hidden="true"></div>
 
     <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true" aria-label="Navigation menu">
         <a href="#work" class="nav-link active">Work</a>
         <a href="fun.html" class="nav-link">Fun</a>
         <a href="about.html" class="nav-link">About</a>
-        <a href="#" class="nav-link" data-cv-trigger>Resume</a>
+        <a href="#resume" class="nav-link">Resume</a>
     </div>
 
     <!-- Main Container -->
-    <div class="container" id="main-content" tabindex="-1">
+    <main class="container">
         <!-- Hero Section -->
-        <section class="hero">
+        <section class="hero" aria-label="Introduction">
             <div class="hero-content">
                 <h1 class="hero-title">Hello, I'm Francesco</h1>
                 
@@ -67,11 +62,11 @@
                 
                 <div class="hero-info">
                     <div class="info-block">
-                        <p class="info-label">Currently</p>
+                        <h3>Currently</h3>
                         <p>Localization QA - Universally Speaking</p>
                     </div>
                     <div class="info-block">
-                        <p class="info-label">Previously at</p>
+                        <h3>Previously at</h3>
                         <p>UX/UI Designer - Freelancer</p>
                     </div>
                 </div>
@@ -83,26 +78,26 @@
                     <div class="profile-image">
                         <img src="Assets/Images/Francesco_Gerbasio.webp" alt="Francesco Gerbasio">
                     </div>
-                    <div class="location-widget-compact">
+                    <div class="location-widget-compact" role="region" aria-label="Location and weather">
                         <div class="location-mini">
-                            <span class="location-pin">📍</span>
+                            <span class="location-pin" aria-hidden="true">📍</span>
                             <span class="location-city" id="locationCity">Madrid, Spain</span>
-                            <span class="vacation-badge" id="vacationBadge">🏖️ On vacation</span>
+                            <span class="vacation-badge" id="vacationBadge" aria-hidden="true">🏖️ On vacation</span>
                         </div>
                         <div class="weather-info" id="weatherInfo">
-                            <span class="weather-icon" id="weatherIcon">☀️</span>
+                            <span class="weather-icon" id="weatherIcon" aria-hidden="true">☀️</span>
                             <span class="weather-temp" id="weatherTemp">--°C</span>
                             <span class="weather-desc" id="weatherDesc">Loading...</span>
                         </div>
                     </div>
                 </div>
-                <p class="sidebar-title">Nice to meet ya!</p>
+                <h3 class="sidebar-title">Nice to meet ya!</h3>
                 <p class="sidebar-bio">UX/UI designer by day, quality-obsessed by habit. <br>Turning early ideas into polished interfaces and catching the details that shouldn't ship.</p>
                 <div class="social-links">
-                    <a href="https://www.linkedin.com/in/francesco-gerbasio" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn profile (opens in new tab)">
+                    <a href="https://www.linkedin.com/in/francesco-gerbasio" target="_blank" rel="noopener noreferrer" class="social-icon">
                         <img src="Assets/Images/LinkedIn.svg" alt="LinkedIn">
                     </a>
-                    <a href="https://www.instagram.com/gerbasio_francesco/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram profile (opens in new tab)">
+                    <a href="https://www.instagram.com/gerbasio_francesco/" target="_blank" rel="noopener noreferrer" class="social-icon">
                         <img src="Assets/Images/Instagram.svg" alt="Instagram">
                     </a>
                 </div>
@@ -110,17 +105,17 @@
         </section>
 
         <!-- LQA Section -->
-        <section id="work" class="work-section">
-            <h2 class="section-title">LQA</h2>
+        <section id="work" class="work-section" aria-labelledby="lqa-heading">
+            <h2 class="section-title" id="lqa-heading">LQA</h2>
             
             <div class="projects-grid">
                 <!-- NDA project Project - NDA Protected -->
                 <div class="project-card nda-protected" data-project-id="NDA project">
-                    <a href="https://www.NDA studio.com/NDA project" target="_blank" rel="noopener noreferrer" class="project-image-link nda-link" aria-label="NDA project — NDA protected project (opens in new tab)" tabindex="-1" aria-hidden="true">
+                    <a href="https://www.NDA studio.com/NDA project" target="_blank" class="project-image-link nda-link">
                         <div class="project-image">
                             <img src="Assets/Images/NDA project.webp" alt="NDA project">
                             <!-- NDA Lock Overlay -->
-                            <div class="nda-overlay" role="button" tabindex="0" aria-label="Unlock NDA protected project">
+                            <div class="nda-overlay">
                                 <div class="nda-lock-icon">🔒</div>
                                 <div class="nda-text">NDA Protected Project</div>
                                 <div class="nda-subtext">Click to unlock</div>
@@ -139,7 +134,7 @@
 
                 <!-- Dead Take -->
                 <div class="project-card">
-                    <a href="https://www.surgentstudios.com/projects/dead-take" target="_blank" rel="noopener noreferrer" class="project-image-link" aria-label="Dead Take project page (opens in new tab)">
+                    <a href="https://www.surgentstudios.com/projects/dead-take" target="_blank" class="project-image-link">
                         <div class="project-image">
                             <img src="Assets/Images/DeadTake.webp" alt="Dead Take">
                         </div>
@@ -158,12 +153,14 @@
         </section>
 
         <!-- Other Projects Accordion -->
-        <section class="work-section">
+        <section class="work-section" aria-label="Other projects">
             <div class="other-projects-accordion">
-                <button class="accordion-trigger" id="accordionTrigger" aria-expanded="false" aria-controls="accordionContent">
+                <button class="accordion-trigger" id="accordionTrigger"
+                        aria-expanded="false"
+                        aria-controls="accordionContent">
                     <span class="accordion-title">Other Projects I've Contributed To</span>
                     <span class="accordion-count">(9)</span>
-                    <span class="accordion-icon" id="accordionIcon">+</span>
+                    <span class="accordion-icon" id="accordionIcon" aria-hidden="true">+</span>
                 </button>
                 <div class="accordion-content" id="accordionContent">
                     <div class="projects-list">
@@ -181,49 +178,49 @@
                             <span class="project-divider">·</span>
                             <span class="project-year">202x</span>
                         </div>
-                        <a href="https://en.bandainamcoent.eu/dragon-ball/dragon-ball-sparking-zero" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://en.bandainamcoent.eu/dragon-ball/dragon-ball-sparking-zero" target="_blank" class="project-list-item clickable">
                             <span class="project-name">Dragon Ball: Sparking! Zero</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">Spike Chunsoft</span>
                             <span class="project-divider">·</span>
                             <span class="project-year">2025</span>
                         </a>
-                        <a href="https://www.paydaythegame.com/payday3/" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://www.paydaythegame.com/payday3/" target="_blank" class="project-list-item clickable">
                             <span class="project-name">Payday 3</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">Starbreeze Studios</span>
                             <span class="project-divider">·</span>
                             <span class="project-year">2025</span>
                         </a>
-                        <a href="https://en.bandainamcoent.eu/tamagotchi/tamagotchi-plaza" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://en.bandainamcoent.eu/tamagotchi/tamagotchi-plaza" target="_blank" class="project-list-item clickable">
                             <span class="project-name">Tamagotchi Plaza Nintendo Switch™ 2 Edition</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">Hyde, Inc.</span>
                             <span class="project-divider">·</span>
                             <span class="project-year">2025</span>
                         </a>
-                        <a href="https://gameofthrones.netmarble.com/en" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://gameofthrones.netmarble.com/en" target="_blank" class="project-list-item clickable">
                             <span class="project-name">Game of Thrones: Kingsroad</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">netmarbleNeo</span>
                             <span class="project-divider">·</span>
                             <span class="project-year">2025</span>
                         </a>
-                        <a href="https://www.roblox.com/communities/5544719/Cartoon-Network-Games#!/about" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://www.roblox.com/communities/5544719/Cartoon-Network-Games#!/about" target="_blank" class="project-list-item clickable">
                             <span class="project-name">Cartoon Network Games</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">Roblox Corporation</span>
                             <span class="project-divider">·</span>
                             <span class="project-year">2025</span>
                         </a>
-                        <a href="https://apps.apple.com/es/app/the-seven-deadly-sins/id1475440231?l=en-GB" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://apps.apple.com/es/app/the-seven-deadly-sins/id1475440231?l=en-GB" target="_blank" class="project-list-item clickable">
                             <span class="project-name">The Seven Deadly Sins</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">Netmarble</span>
                             <span class="project-divider">·</span>
                             <span class="project-year">2025</span>
                         </a>
-                        <a href="https://en.bandainamcoent.eu/synduality/synduality" target="_blank" rel="noopener noreferrer" class="project-list-item clickable">
+                        <a href="https://en.bandainamcoent.eu/synduality/synduality" target="_blank" class="project-list-item clickable">
                             <span class="project-name">SYNDUALITY Echo of Ada</span>
                             <span class="project-divider">·</span>
                             <span class="project-studio">Game Studio</span>
@@ -235,8 +232,8 @@
             </div>
         </section>
         <!-- UX/UI Design Section -->
-        <section class="work-section">
-            <h2 class="section-title">UX/UI Design</h2>
+        <section class="work-section" aria-labelledby="uxui-heading">
+            <h2 class="section-title" id="uxui-heading">UX/UI Design</h2>
             <div class="projects-grid">
 
                 <!-- Cines Callao -->
@@ -257,40 +254,8 @@
                         <p class="project-meta">Personal Project · 2025</p>
                     </div>
                 </div>
-                <div class="project-card cs-card" id="card-abruzzo" role="button" tabindex="0" aria-label="Open Abruzzo Experience case study">
-                    <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#0a1a0f 0%,#0d2416 100%);">
-                        <img src="Assets/Images/AbruzzoExperience.webp" alt="Abruzzo Experience">
-                        <div class="cs-card-overlay">
-                            <span class="cs-card-tag">UX/UI · Travel App · 2024</span>
-                            <span class="cs-card-open">View Case Study ↗</span>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title">Abruzzo Experience</h3>
-                            <span class="project-badge cs-badge" style="border-color:#2d6a4f;color:#2d6a4f;">CASE STUDY</span>
-                        </div>
-                        <p class="project-description">One app connecting residents and visitors to activities across Italy's most underrated region. Dual persona onboarding, offline-first experience detail.</p>
-                        <p class="project-meta">Personal Project · 2024</p>
-                    </div>
-                </div>
-                <div class="project-card cs-card" id="card-dicarlobus" role="button" tabindex="0" aria-label="Open Dicarlobus case study">
-                    <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#1a0e00 0%,#261500 100%);">
-                        <img src="Assets/Images/DicarlobusRedesign.webp" alt="Dicarlobus Redesign">
-                        <div class="cs-card-overlay">
-                            <span class="cs-card-tag">UX/UI · Transport · 2024</span>
-                            <span class="cs-card-open">View Case Study ↗</span>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header">
-                            <h3 class="project-title">Dicarlobus Redesign</h3>
-                            <span class="project-badge cs-badge" style="border-color:#f77f00;color:#f77f00;">CASE STUDY</span>
-                        </div>
-                        <p class="project-description">Built a distinct brand identity from a generic shared template. Redesigned schedule visibility and ticket flow to WCAG AA accessibility standards.</p>
-                        <p class="project-meta">Personal Project · 2024</p>
-                    </div>
-                </div>
+
+                <!-- QuickCheckout -->
                 <div class="project-card cs-card" id="card-quickcheckout" role="button" tabindex="0" aria-label="Open QuickCheckout case study">
                     <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#040c1a 0%,#0a1a2e 100%);">
                         <img src="Assets/Images/QuickCheckout.webp" alt="QuickCheckout">
@@ -309,23 +274,64 @@
                     </div>
                 </div>
 
+                <!-- Abruzzo Experience -->
+                <div class="project-card cs-card" id="card-abruzzo" role="button" tabindex="0" aria-label="Open Abruzzo Experience case study">
+                    <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#0a1a0f 0%,#0d2416 100%);">
+                        <img src="Assets/Images/AbruzzoExperience.webp" alt="Abruzzo Experience">
+                        <div class="cs-card-overlay">
+                            <span class="cs-card-tag">UX/UI · Travel App · 2024</span>
+                            <span class="cs-card-open">View Case Study ↗</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3 class="project-title">Abruzzo Experience</h3>
+                            <span class="project-badge cs-badge" style="border-color:#2d6a4f;color:#2d6a4f;">CASE STUDY</span>
+                        </div>
+                        <p class="project-description">One app connecting residents and visitors to activities across Italy's most underrated region. Dual persona onboarding, offline-first experience detail.</p>
+                        <p class="project-meta">Personal Project · 2024</p>
+                    </div>
+                </div>
+
+                <!-- Dicarlobus -->
+                <div class="project-card cs-card" id="card-dicarlobus" role="button" tabindex="0" aria-label="Open Dicarlobus case study">
+                    <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#1a0e00 0%,#261500 100%);">
+                        <img src="Assets/Images/DicarlobusRedesign.webp" alt="Dicarlobus Redesign">
+                        <div class="cs-card-overlay">
+                            <span class="cs-card-tag">UX/UI · Transport · 2024</span>
+                            <span class="cs-card-open">View Case Study ↗</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3 class="project-title">Dicarlobus Redesign</h3>
+                            <span class="project-badge cs-badge" style="border-color:#f77f00;color:#f77f00;">CASE STUDY</span>
+                        </div>
+                        <p class="project-description">Built a distinct brand identity from a generic shared template. Redesigned schedule visibility and ticket flow to WCAG AA accessibility standards.</p>
+                        <p class="project-meta">Personal Project · 2024</p>
+                    </div>
+                </div>
+
             </div>
         </section>
-    </div>
+    </main>
     <!-- NDA Password Modal -->
-    <div class="nda-modal" id="ndaModal" aria-hidden="true">
+    <div class="nda-modal" id="ndaModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="ndaModalTitle"
+         aria-hidden="true">
         <div class="nda-modal-content">
-            <h2 class="nda-modal-title">🔒 Protected Project</h2>
+            <h2 class="nda-modal-title" id="ndaModalTitle">🔒 Protected Project</h2>
             <p class="nda-modal-description">This project is under NDA. Please enter the password provided to view the full details.</p>
-            <label for="ndaPasswordInput" class="sr-only">Password</label>
             <div class="nda-password-wrapper">
+                <label for="ndaPasswordInput" class="visually-hidden">Password</label>
                 <input 
                     type="password" 
                     class="nda-password-input" 
                     id="ndaPasswordInput" 
                     placeholder="Enter password"
                     autocomplete="off"
-                    aria-describedby="ndaErrorMessage"
                 >
                 <button type="button" class="nda-password-toggle" id="ndaPasswordToggle" aria-label="Toggle password visibility">
                     <svg class="eye-open" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -334,12 +340,16 @@
                     </svg>
                 </button>
             </div>
-            <div class="nda-error-message" id="ndaErrorMessage">Incorrect password. Please try again.</div>
+            <div class="nda-error-message" id="ndaErrorMessage" role="alert" aria-live="assertive">Incorrect password. Please try again.</div>
             <div class="nda-modal-buttons">
                 <button class="nda-btn nda-btn-secondary" id="ndaCancelBtn">Cancel</button>
                 <button class="nda-btn nda-btn-primary" id="ndaSubmitBtn">Unlock</button>
             </div>
         </div>
+    </div>
+    <!-- Version indicator -->
+    <div style="position: fixed; bottom: 10px; right: 10px; font-size: 10px; color: rgba(0,0,0,0.3); font-family: monospace; z-index: 9999;">
+        v2.9.0
     </div>
     <!-- ── Case Study Card Styles ── -->
     <style>
@@ -367,7 +377,7 @@
     ═══════════════════════════════════════════════════════ -->
 
     <!-- 1 · CINES CALLAO -->
-    <div class="cs-overlay" id="cs-callao" role="dialog" aria-modal="true" aria-labelledby="cs-callao-title" style="--cs-accent:#c1121f;--cs-accent-rgb:193,18,31;">
+    <div class="cs-overlay" id="cs-callao" role="dialog" aria-modal="true" aria-labelledby="cs-title-callao" style="--cs-accent:#c1121f;--cs-accent-rgb:193,18,31;">
         <div class="cs-backdrop"></div>
         <button class="cs-close-btn" aria-label="Close">✕</button>
         <div class="cs-panel">
@@ -375,85 +385,85 @@
                 <div class="cs-orb cs-orb-1"></div>
                 <div class="cs-orb cs-orb-2"></div>
                 <div class="cs-phones">
-                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-1.webp" alt="Browse" onerror="this.parentElement.style.background='#1a0a0c'"></div>
-                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-2.webp" alt="Detail" onerror="this.parentElement.style.background='#1a0a0c'"></div>
-                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-3.webp" alt="Ticket" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-1.webp" alt="" onerror="this.parentElement.style.background='#1a0005'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-2.webp" alt="" onerror="this.parentElement.style.background='#1a0005'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-3.webp" alt="" onerror="this.parentElement.style.background='#1a0005'"></div>
                 </div>
                 <div class="cs-hero-text">
                     <p class="cs-eyebrow">Case Study · UX/UI · iOS App · 2025</p>
-                    <h1 class="cs-title" id="cs-callao-title">Cines Callao</h1>
+                    <h1 class="cs-title" id="cs-title-callao">Cines Callao</h1>
                     <div class="cs-hero-meta">
-                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">Lead UX/UI Designer</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
                         <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">iOS Mobile</span></div>
-                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">8 weeks</span></div>
-                        <div class="cs-meta-item"><span class="cs-meta-label">Tools</span><span class="cs-meta-value">Figma · Maze</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">3 weeks</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Period</span><span class="cs-meta-value">Jan 2025</span></div>
                     </div>
                 </div>
                 <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
             </section>
             <div class="cs-stats">
-                <div class="cs-stat"><div class="cs-stat-num">−30%</div><div class="cs-stat-desc">Reduction in time from app launch to completed booking</div></div>
-                <div class="cs-stat"><div class="cs-stat-num">12</div><div class="cs-stat-desc">User interviews conducted in Madrid</div></div>
-                <div class="cs-stat"><div class="cs-stat-num">3</div><div class="cs-stat-desc">Rounds of moderated usability testing</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">5</div><div class="cs-stat-desc">In-person interviews with Madrid-based moviegoers — families, solo watchers, film enthusiasts</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Rounds of usability testing — in-person and remote — with iterated outcomes from each</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">1</div><div class="cs-stat-desc">Developer collaboration during high-fidelity phase, resulting in a refined final version</div></div>
             </div>
             <section class="cs-section">
                 <div class="cs-2col">
                     <div>
                         <span class="cs-section-tag">01 — Problem</span>
-                        <h2 class="cs-section-heading">A beloved cinema, a frustrating experience.</h2>
+                        <h2 class="cs-section-heading">Finding a movie, watching the trailer, and buying a ticket shouldn't be three separate tasks.</h2>
                     </div>
                     <div>
-                        <p class="cs-body">Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. Users were abandoning the booking flow mid-funnel, discovering showtimes through Google instead of the app, and avoiding digital tickets out of distrust.</p>
-                        <p class="cs-body">The brief was clear: simplify ticket booking, improve schedule visibility, and build a mobile-first experience that actually felt like it belonged to a premium cinema — not a generic template.</p>
+                        <p class="cs-body">Moviegoers in Madrid bounce between YouTube for trailers, cinema websites for showtimes, and separate booking platforms to complete a purchase. Each step loses people. The experience is fragmented by design — not by necessity.</p>
+                        <p class="cs-body">Cines Callao is a concept app for one of Madrid's most iconic cinemas. The brief was to collapse the full journey — discover, watch, decide, book — into a single, trailer-first experience. Not affiliated with Cines Callao; designed as an independent concept.</p>
                     </div>
                 </div>
             </section>
             <section class="cs-section">
-                <span class="cs-section-tag">02 — Research & Insights</span>
-                <h2 class="cs-section-heading">12 conversations. 4 patterns that shaped everything.</h2>
-                <p class="cs-body">Semi-structured interviews with regular cinema-goers (18–45) in Madrid. I wasn't just mapping usability failures — I was listening for the emotional arc of deciding to go to the cinema and the friction that killed that excitement before checkout.</p>
+                <span class="cs-section-tag">02 — Research</span>
+                <h2 class="cs-section-heading">5 interviews. A competitive audit. Two rounds of testing.</h2>
+                <p class="cs-body">Research started with a competitive audit of Spanish cinema chains and indirect competitors — streaming and aggregator platforms — to map how trailer discovery, seat selection, and booking were handled across the market. Then 5 in-person interviews with Madrid-based moviegoers at different life stages, conducted at the hostel where I was staying at the time.</p>
                 <div class="cs-insights">
-                    <div class="cs-insight"><div class="cs-insight-icon">🧭</div><div class="cs-insight-title">Navigation paralysis</div><div class="cs-insight-body">Finding showtimes took more than 3 taps. Most users opened Google instead — the app had lost the first moment of intent.</div></div>
-                    <div class="cs-insight"><div class="cs-insight-icon">🎬</div><div class="cs-insight-title">No discovery mode</div><div class="cs-insight-body">"I don't always know what I want to watch." The app assumed decision-made users. Most weren't.</div></div>
-                    <div class="cs-insight"><div class="cs-insight-icon">🎟️</div><div class="cs-insight-title">Checkout as chore</div><div class="cs-insight-body">Seat selection and payment felt transactional, not anticipatory. The excitement of going to the cinema was absent.</div></div>
-                    <div class="cs-insight"><div class="cs-insight-icon">📲</div><div class="cs-insight-title">Digital ticket distrust</div><div class="cs-insight-body">Users printed paper backups "just in case." Zero confidence in the digital ticket meant zero adoption.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">📱</div><div class="cs-insight-title">Trailers live outside the booking flow</div><div class="cs-insight-body">Users go to YouTube or social media to watch trailers, then have to start over on a different platform to book. The decision moment and the purchase moment are disconnected.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">⚡</div><div class="cs-insight-title">Busy users want zero friction</div><div class="cs-insight-body">Professionals and casual watchers described wanting to open an app, pick a film, and book in under two minutes. Any extra step was a reason to drop off.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">👨‍👩‍👧</div><div class="cs-insight-title">Families need age info upfront</div><div class="cs-insight-body">Parents checking if a film is suitable for children had to dig — ratings were buried or absent. Age appropriateness and seat availability needed to be visible before the booking flow, not inside it.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🎬</div><div class="cs-insight-title">Film enthusiasts want depth and shareability</div><div class="cs-insight-body">Engaged moviegoers wanted cast bios, director background, and a way to share trailers directly. The social layer around cinema was missing entirely from existing apps.</div></div>
                 </div>
             </section>
             <section class="cs-section">
                 <div class="cs-2col">
                     <div>
-                        <span class="cs-section-tag">03 — Process</span>
-                        <h2 class="cs-section-heading">From sticky notes to flows that breathe.</h2>
+                        <span class="cs-section-tag">03 — Design &amp; Testing</span>
+                        <h2 class="cs-section-heading">Trailer first. Booking one tap away. Tested and iterated twice.</h2>
                         <div class="cs-steps">
-                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Define</p><p class="cs-step-name">Jobs to be done</p><p class="cs-step-body">Synthesised research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job.</p></div></div>
-                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Explore</p><p class="cs-step-name">8 information architectures</p><p class="cs-step-body">Low-fidelity IA sketches tested with 5 users. Discarded movie-first nav in favour of dual entry — browse by film OR by showtime.</p></div></div>
-                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Build</p><p class="cs-step-name">Component system first</p><p class="cs-step-body">Built an atomic design system in Figma before any screens. Tokens for spacing, type, and colour ensured any change cascaded across 40+ artboards.</p></div></div>
-                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Test</p><p class="cs-step-name">3 rounds of usability testing</p><p class="cs-step-body">Each round had one focused hypothesis. Iterated on seat map interaction twice before passing the zero-confusion bar.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Structure</p><p class="cs-step-name">Trailer-first homepage</p><p class="cs-step-body">Homepage leads with a video trailer montage of current releases, backed by a movie poster carousel. The decision to watch comes before the decision to book — matching how people actually discover films.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Flow</p><p class="cs-step-name">One-tap booking from the detail screen</p><p class="cs-step-body">Film detail screen combines trailer, cast, ratings, showtimes, and seat selection without leaving the screen. Booking is one continuous scroll — not a separate flow users have to navigate to.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Testing R1</p><p class="cs-step-name">5 in-person participants → maturity badges added</p><p class="cs-step-body">Round 1 feedback: users liked suggestions but needed age ratings visible on the browse level. Introduced maturity rating badges for quick scanning before entering a film's detail page.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Testing R2</p><p class="cs-step-name">Remote test → confirmation screen redesigned</p><p class="cs-step-body">Round 2 feedback: the booking confirmation felt thin. Redesigned to include full ticket details, QR code, and a clear summary — giving users the confidence that their booking was complete.</p></div></div>
                         </div>
                     </div>
                     <div>
                         <div class="cs-showcase">
-                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-1.webp" alt="" onerror="this.parentElement.style.background='#1a0a0c'"></div>
-                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-2.webp" alt="" onerror="this.parentElement.style.background='#1a0a0c'"></div>
-                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-3.webp" alt="" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-1.webp" alt="" onerror="this.parentElement.style.background='#1a0005'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-2.webp" alt="" onerror="this.parentElement.style.background='#1a0005'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-3.webp" alt="" onerror="this.parentElement.style.background='#1a0005'"></div>
                         </div>
-                        <p class="cs-showcase-caption">Browse → Showtimes → Digital ticket</p>
+                        <p class="cs-showcase-caption">Homepage → Movie detail → Booking confirmation</p>
                     </div>
                 </div>
             </section>
             <div class="cs-results">
-                <div class="cs-results-headline">Navigation time to booking cut by <em>30%</em>. Validated across three testing rounds.</div>
+                <div class="cs-results-headline">Discover, watch, and book — <em>without leaving the app</em>.</div>
                 <div class="cs-results-grid">
-                    <div class="cs-result-item"><div class="cs-result-num">−30%</div><div class="cs-result-desc">Time from launch to booking completion</div></div>
-                    <div class="cs-result-item"><div class="cs-result-num">4.8★</div><div class="cs-result-desc">Avg. satisfaction score in final testing round</div></div>
-                    <div class="cs-result-item"><div class="cs-result-num">0</div><div class="cs-result-desc">Users who misread the digital ticket in round 3</div></div>
-                    <div class="cs-result-item"><div class="cs-result-num">40+</div><div class="cs-result-desc">Components in the Figma design system</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">5</div><div class="cs-result-desc">In-person interviews conducted in Madrid</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Usability testing rounds with distinct outcomes</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">1</div><div class="cs-result-desc">Continuous booking flow — trailer to QR ticket, no app switching</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">3</div><div class="cs-result-desc">Distinct user needs addressed — casual, family, and enthusiast</div></div>
                 </div>
             </div>
             <div class="cs-proto">
-                <h2 class="cs-proto-heading">See it in motion.</h2>
-                <p class="cs-proto-sub">The interactive Figma prototype walks the full booking journey — browse, seat selection, payment, and digital ticket.</p>
-                <a class="cs-proto-link" href="https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&viewport=1822%2C-1074%2C0.99&t=JZ2uFyvrQq7tKNYd-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=49%3A278" target="_blank" rel="noopener noreferrer">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+                <h2 class="cs-proto-heading">Watch the flow.</h2>
+                <p class="cs-proto-sub">Prototype covers the full journey — trailer browsing, film detail, seat selection, and QR ticket confirmation.</p>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
             </div>
             <div class="cs-bottom-nav">
                 <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-quickcheckout">QuickCheckout →</p></div>
@@ -464,7 +474,104 @@
     <div class="cs-progress-bar" style="background:#c1121f;"></div>
 
     <!-- 2 · QUICKCHECKOUT -->
-    <div class="cs-overlay" id="cs-abruzzo" role="dialog" aria-modal="true" aria-labelledby="cs-abruzzo-title" style="--cs-accent:#2d6a4f;--cs-accent-rgb:45,106,79;">
+    <div class="cs-overlay" id="cs-quickcheckout" role="dialog" aria-modal="true" aria-labelledby="cs-title-quickcheckout" style="--cs-accent:#2563eb;--cs-accent-rgb:37,99,235;">
+        <div class="cs-backdrop"></div>
+        <button class="cs-close-btn" aria-label="Close">✕</button>
+        <div class="cs-panel">
+            <section class="cs-hero">
+                <div class="cs-orb cs-orb-1"></div>
+                <div class="cs-orb cs-orb-2"></div>
+                <div class="cs-tablets">
+                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-1.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-2.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-3.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                </div>
+                <div class="cs-hero-text">
+                    <p class="cs-eyebrow">Case Study · UX/UI · Kiosk · 2024</p>
+                    <h1 class="cs-title" id="cs-title-quickcheckout">QuickCheckout</h1>
+                    <div class="cs-hero-meta">
+                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">Kiosk · Tablet</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">1 month</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Period</span><span class="cs-meta-value">Aug – Sep 2024</span></div>
+                    </div>
+                </div>
+                <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
+            </section>
+            <div class="cs-stats">
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Countries researched — Italian and American supermarket self-checkout systems</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">4</div><div class="cs-stat-desc">Core pain points identified through observation, survey, and personal testing</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Distinct user personas who experience the most friction at self-checkout</div></div>
+            </div>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">01 — Problem</span>
+                        <h2 class="cs-section-heading">Self-checkout promises speed. Usually delivers frustration.</h2>
+                    </div>
+                    <div>
+                        <p class="cs-body">Supermarket self-checkout machines are everywhere — and almost universally disliked. Scanner errors, frozen screens, confusing interfaces, and payment dead-ends push customers back to staffed tills or out the door annoyed. The trust in automated checkout is eroding, and the interfaces aren't helping.</p>
+                        <p class="cs-body">QuickCheckout is a kiosk UI redesign aimed at making self-checkout actually work: faster scanning, clearer error recovery, honest feedback, and a checkout flow that doesn't require a staff member to complete.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <span class="cs-section-tag">02 — Research</span>
+                <h2 class="cs-section-heading">Tested in real supermarkets. Observed in two countries.</h2>
+                <p class="cs-body">Research combined web observation of self-checkout coverage in Italian and American markets, a survey on checkout experiences and payment preferences, and direct personal testing across multiple supermarkets. The problems that kept surfacing were consistent regardless of brand or country.</p>
+                <div class="cs-insights">
+                    <div class="cs-insight"><div class="cs-insight-icon">⚙️</div><div class="cs-insight-title">Frequent technical failures</div><div class="cs-insight-body">Scanner malfunctions, frozen screens, and software errors were reported across every context tested. Each one breaks the promise of a faster checkout.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🧩</div><div class="cs-insight-title">Interfaces designed for no one</div><div class="cs-insight-body">Navigation logic that confused first-time users and offered nothing faster for experienced ones. The interface assumed a middle-ground user that doesn't exist.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">💳</div><div class="cs-insight-title">Payment step as a dead end</div><div class="cs-insight-body">Limited or unclear payment options disrupted the final step. Survey data showed cards are the dominant preference — but the UI rarely reflected that priority.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🔄</div><div class="cs-insight-title">No way back from errors</div><div class="cs-insight-body">When something went wrong, the machine offered no path forward without staff assistance. The system failed without a recovery mechanism.</div></div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">03 — Design decisions</span>
+                        <h2 class="cs-section-heading">Every screen answers one question: what does the user need right now?</h2>
+                        <div class="cs-steps">
+                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Clarity</p><p class="cs-step-name">Item illustrations + photo confirmation</p><p class="cs-step-body">Each scanned item displays its photo and name. Visual confirmation reduces mis-scans and gives users real-time confidence in what's in their cart.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Recovery</p><p class="cs-step-name">Errors with a next step</p><p class="cs-step-body">Every error state tells the user exactly what to do next. No dead ends, no waiting — the system guides recovery without requiring staff involvement.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Payment</p><p class="cs-step-name">Card-first, options visible</p><p class="cs-step-body">Payment method hierarchy reflects actual usage: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment — before payment, not after.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Rewards</p><p class="cs-step-name">Loyalty surfacing at checkout</p><p class="cs-step-body">Loyalty rewards, coupons, and tax lottery options appear contextually during the flow — not buried in a settings menu. Reduces missed benefits and improves overall satisfaction.</p></div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cs-showcase" style="flex-wrap:wrap;">
+                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-1.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-2.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-3.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                        </div>
+                        <p class="cs-showcase-caption">Scan → Error recovery → Payment</p>
+                    </div>
+                </div>
+            </section>
+            <div class="cs-results">
+                <div class="cs-results-headline">Self-checkout that actually <em>recovers</em> — without calling for help.</div>
+                <div class="cs-results-grid">
+                    <div class="cs-result-item"><div class="cs-result-num">4</div><div class="cs-result-desc">Pain points addressed end-to-end in the redesign</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">0</div><div class="cs-result-desc">Error states that leave the user without a next step</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Countries studied to ground design decisions in real behaviour</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">1</div><div class="cs-result-desc">Unified kiosk UI that scales across store formats and sizes</div></div>
+                </div>
+            </div>
+            <div class="cs-proto">
+                <h2 class="cs-proto-heading">See the kiosk flow.</h2>
+                <p class="cs-proto-sub">Prototype walks the full self-checkout journey — item scan, error recovery, loyalty card, and payment selection.</p>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+            </div>
+            <div class="cs-bottom-nav">
+                <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-abruzzo">Abruzzo Experience →</p></div>
+                <div class="cs-next-arrow" data-open="cs-abruzzo">→</div>
+            </div>
+        </div>
+    </div>
+    <div class="cs-progress-bar" style="background:#2563eb;"></div>
+
+    <!-- 3 · ABRUZZO EXPERIENCE -->
+    <div class="cs-overlay" id="cs-abruzzo" role="dialog" aria-modal="true" aria-labelledby="cs-title-abruzzo" style="--cs-accent:#2d6a4f;--cs-accent-rgb:45,106,79;">
         <div class="cs-backdrop"></div>
         <button class="cs-close-btn" aria-label="Close">✕</button>
         <div class="cs-panel">
@@ -478,7 +585,7 @@
                 </div>
                 <div class="cs-hero-text">
                     <p class="cs-eyebrow">Case Study · UX/UI · iOS App · 2024</p>
-                    <h1 class="cs-title" id="cs-abruzzo-title">Abruzzo Experience</h1>
+                    <h1 class="cs-title" id="cs-title-abruzzo">Abruzzo Experience</h1>
                     <div class="cs-hero-meta">
                         <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
                         <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">iOS · Android</span></div>
@@ -550,7 +657,7 @@
             <div class="cs-proto">
                 <h2 class="cs-proto-heading">Explore the app.</h2>
                 <p class="cs-proto-sub">Prototype covers discovery, event detail, and the local business view across all three user journeys.</p>
-                <a class="cs-proto-link" href="https://www.figma.com/proto/SfANddsMfisBDcyyWKor8F/AbruzzoExperience-App-iOS?page-id=0%3A1&node-id=84-852&p=f&viewport=1563%2C1196%2C0.08&t=jdJwrBNFJe4XKmHv-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2%3A3" target="_blank" rel="noopener noreferrer">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
             </div>
             <div class="cs-bottom-nav">
                 <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-dicarlobus">Dicarlobus →</p></div>
@@ -561,7 +668,421 @@
     <div class="cs-progress-bar" style="background:#2d6a4f;"></div>
 
     <!-- 4 · DICARLOBUS -->
-    <div class="cs-overlay" id="cs-dicarlobus" role="dialog" aria-modal="true" aria-labelledby="cs-dica-title" style="--cs-accent:#f77f00;--cs-accent-rgb:247,127,0;">
+    <div class="cs-overlay" id="cs-dicarlobus" role="dialog" aria-modal="true" aria-labelledby="cs-title-dicarlobus" style="--cs-accent:#f77f00;--cs-accent-rgb:247,127,0;">
+        <div class="cs-backdrop"></div>
+        <button class="cs-close-btn" aria-label="Close">✕</button>
+        <div class="cs-panel">
+            <section class="cs-hero">
+                <div class="cs-orb cs-orb-1"></div>
+                <div class="cs-orb cs-orb-2"></div>
+                <div class="cs-phones">
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Dicarlobus/hero-1.webp" alt="" onerror="this.parentElement.style.background='#1a0e00'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Dicarlobus/hero-2.webp" alt="" onerror="this.parentElement.style.background='#1a0e00'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Dicarlobus/hero-3.webp" alt="" onerror="this.parentElement.style.background='#1a0e00'"></div>
+                </div>
+                <div class="cs-hero-text">
+                    <p class="cs-eyebrow">Case Study · UX/UI · iOS App · 2024</p>
+                    <h1 class="cs-title" id="cs-title-dicarlobus">Dicarlobus</h1>
+                    <div class="cs-hero-meta">
+                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">iOS Mobile</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">1 month</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Period</span><span class="cs-meta-value">Jul – Aug 2024</span></div>
+                    </div>
+                </div>
+                <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
+            </section>
+            <div class="cs-stats">
+                <div class="cs-stat"><div class="cs-stat-num">0→1</div><div class="cs-stat-desc">Brand identity built from scratch — extracted from a generic shared template</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Competitors benchmarked — Flixbus (best-in-class) and Clickbus (comparable problems)</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">3</div><div class="cs-stat-desc">Core problems addressed — identity, information density, and mobile optimisation</div></div>
+            </div>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">01 — Problem</span>
+                        <h2 class="cs-section-heading">Same template. Different company. No one could tell.</h2>
+                    </div>
+                    <div>
+                        <p class="cs-body">Dicarlobus is a regional bus operator in Abruzzo. Their existing app was built on a generic public transport template shared with other operators — same layout, same structure, barely differentiated branding. The result was an interface with no identity, cluttered with information users didn't need, and not properly optimised for mobile.</p>
+                        <p class="cs-body">The redesign had to solve three things at once: extract a distinct brand from a generic starting point, reduce visual noise, and make the core job — finding and booking a bus — fast on a phone.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <span class="cs-section-tag">02 — Research</span>
+                <h2 class="cs-section-heading">Competitive analysis + personal experience with low-cost bus apps.</h2>
+                <p class="cs-body">Research combined competitive analysis against two reference points — Flixbus as the UX benchmark, Clickbus as a negative comparison with similar problems to Dicarlobus — and direct personal experience using multiple bus travel apps, including gathering feedback from other users during real journeys.</p>
+                <div class="cs-insights">
+                    <div class="cs-insight"><div class="cs-insight-icon">🎨</div><div class="cs-insight-title">No brand, no trust</div><div class="cs-insight-body">Sharing a generic layout with other operators meant Dicarlobus was indistinguishable. Users had no visual cue that they were dealing with a specific, accountable company.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🗂️</div><div class="cs-insight-title">Cluttered interface</div><div class="cs-insight-body">Information overload made it hard to find essential details quickly — a critical failure for an app people open with one hand at a bus stop.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">📱</div><div class="cs-insight-title">Not built for mobile</div><div class="cs-insight-body">The interface hadn't been properly adapted for small screens. Key actions were buried, touch targets were tight, and the layout broke the context of how people actually use transit apps.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🚌</div><div class="cs-insight-title">Flixbus as the benchmark</div><div class="cs-insight-body">Flixbus showed what a well-executed bus app looks like — clear routes, fast booking, strong brand. It set the standard the redesign had to meet for the regional market.</div></div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">03 — Design decisions</span>
+                        <h2 class="cs-section-heading">Brand first. Then simplify everything else.</h2>
+                        <div class="cs-steps">
+                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Brand</p><p class="cs-step-name">Colours pulled directly from the buses</p><p class="cs-step-body">The Dicarlobus buses are orange and blue. That became the design system: orange for tickets and active states, blue for the bus pass. Not invented — extracted from what already existed in the real world.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Process</p><p class="cs-step-name">Medium-fidelity wireframes first</p><p class="cs-step-body">Started with a generic mid-fi version focused purely on fixing the structural problems — information hierarchy, navigation clarity, mobile layout — before applying any visual identity.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Simplification</p><p class="cs-step-name">Reduced information density</p><p class="cs-step-body">Prioritised what a user needs to complete their journey: route, time, ticket, QR code. Everything else was secondary or removed entirely from the primary flow.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Mobile</p><p class="cs-step-name">Rebuilt for one-handed use</p><p class="cs-step-body">Primary actions repositioned within thumb reach. Ticket and booking confirmation designed to be readable at a glance — because that's the context in which this app is actually used.</p></div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cs-showcase">
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Dicarlobus/process-1.webp" alt="" onerror="this.parentElement.style.background='#1a0e00'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Dicarlobus/process-2.webp" alt="" onerror="this.parentElement.style.background='#1a0e00'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Dicarlobus/process-3.webp" alt="" onerror="this.parentElement.style.background='#1a0e00'"></div>
+                        </div>
+                        <p class="cs-showcase-caption">Wireframe → Branded UI → Ticket confirmation</p>
+                    </div>
+                </div>
+            </section>
+            <div class="cs-results">
+                <div class="cs-results-headline">A generic template became a <em>recognisable brand</em>. Built from what was already there.</div>
+                <div class="cs-results-grid">
+                    <div class="cs-result-item"><div class="cs-result-num">0→1</div><div class="cs-result-desc">Distinct brand identity extracted from a shared template</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Brand colours sourced directly from the physical buses</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Competitors analysed to define the redesign benchmark</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">1</div><div class="cs-result-desc">Focused flow — route, time, ticket. Nothing else in the way.</div></div>
+                </div>
+            </div>
+            <div class="cs-proto">
+                <h2 class="cs-proto-heading">See the redesign.</h2>
+                <p class="cs-proto-sub">Prototype covers the full journey — route search, booking, and QR ticket — in the branded Dicarlobus UI.</p>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+            </div>
+            <div class="cs-bottom-nav">
+                <div><p class="cs-next-label">Back to</p><p class="cs-next-title" id="cs-back-to-top" style="cursor:pointer;">All Projects ↑</p></div>
+                <div class="cs-next-arrow" id="cs-back-arrow">↑</div>
+            </div>
+        </div>
+    </div>
+    <div class="cs-progress-bar" style="background:#f77f00;"></div>
+
+
+    <!-- ── Case Study Card Styles ── -->
+    <style>
+    .cs-card { cursor: pointer; }
+    .cs-card:focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; border-radius: 14px; }
+    .cs-card-thumb { position: relative; overflow: hidden; }
+    .cs-card-thumb img { transition: transform .55s cubic-bezier(.25,.46,.45,.94), filter .4s ease; }
+    .cs-card:hover .cs-card-thumb img { transform: scale(1.06); filter: brightness(.85); }
+    .cs-card-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 50%);
+        display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+        opacity: 0; transform: translateY(6px);
+        transition: opacity .3s ease, transform .3s cubic-bezier(.34,1.2,.64,1);
+        pointer-events: none;
+    }
+    .cs-card:hover .cs-card-overlay { opacity: 1; transform: translateY(0); }
+    .cs-card-tag { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 6px; }
+    .cs-card-open { font-size: 14px; font-weight: 700; color: #fff; letter-spacing: -.01em; }
+    .project-badge.cs-badge { font-size: 11px !important; padding: 3px 10px !important; background: transparent !important; }
+    .project-badge.cs-badge::after { display: none !important; }
+    </style>
+    <!-- ═══════════════════════════════════════════════════════
+         CASE STUDY OVERLAYS
+    ═══════════════════════════════════════════════════════ -->
+
+    <!-- 1 · CINES CALLAO -->
+    <div class="cs-overlay" id="cs-callao" role="dialog" aria-modal="true" aria-labelledby="cs-title-callao" style="--cs-accent:#c1121f;--cs-accent-rgb:193,18,31;">
+        <div class="cs-backdrop"></div>
+        <button class="cs-close-btn" aria-label="Close">✕</button>
+        <div class="cs-panel">
+            <section class="cs-hero">
+                <div class="cs-orb cs-orb-1"></div>
+                <div class="cs-orb cs-orb-2"></div>
+                <div class="cs-phones">
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-1.webp" alt="Browse" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-2.webp" alt="Detail" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Callao/hero-3.webp" alt="Ticket" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                </div>
+                <div class="cs-hero-text">
+                    <p class="cs-eyebrow">Case Study · UX/UI · iOS App · 2025</p>
+                    <h1 class="cs-title" id="cs-title-callao">Cines Callao</h1>
+                    <div class="cs-hero-meta">
+                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">Lead UX/UI Designer</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">iOS Mobile</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">8 weeks</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Tools</span><span class="cs-meta-value">Figma · Maze</span></div>
+                    </div>
+                </div>
+                <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
+            </section>
+            <div class="cs-stats">
+                <div class="cs-stat"><div class="cs-stat-num">−30%</div><div class="cs-stat-desc">Reduction in time from app launch to completed booking</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">12</div><div class="cs-stat-desc">User interviews conducted in Madrid</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">3</div><div class="cs-stat-desc">Rounds of moderated usability testing</div></div>
+            </div>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">01 — Problem</span>
+                        <h2 class="cs-section-heading">A beloved cinema, a frustrating experience.</h2>
+                    </div>
+                    <div>
+                        <p class="cs-body">Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. Users were abandoning the booking flow mid-funnel, discovering showtimes through Google instead of the app, and avoiding digital tickets out of distrust.</p>
+                        <p class="cs-body">The brief was clear: simplify ticket booking, improve schedule visibility, and build a mobile-first experience that actually felt like it belonged to a premium cinema — not a generic template.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <span class="cs-section-tag">02 — Research & Insights</span>
+                <h2 class="cs-section-heading">12 conversations. 4 patterns that shaped everything.</h2>
+                <p class="cs-body">Semi-structured interviews with regular cinema-goers (18–45) in Madrid. I wasn't just mapping usability failures — I was listening for the emotional arc of deciding to go to the cinema and the friction that killed that excitement before checkout.</p>
+                <div class="cs-insights">
+                    <div class="cs-insight"><div class="cs-insight-icon">🧭</div><div class="cs-insight-title">Navigation paralysis</div><div class="cs-insight-body">Finding showtimes took more than 3 taps. Most users opened Google instead — the app had lost the first moment of intent.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🎬</div><div class="cs-insight-title">No discovery mode</div><div class="cs-insight-body">"I don't always know what I want to watch." The app assumed decision-made users. Most weren't.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🎟️</div><div class="cs-insight-title">Checkout as chore</div><div class="cs-insight-body">Seat selection and payment felt transactional, not anticipatory. The excitement of going to the cinema was absent.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">📲</div><div class="cs-insight-title">Digital ticket distrust</div><div class="cs-insight-body">Users printed paper backups "just in case." Zero confidence in the digital ticket meant zero adoption.</div></div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">03 — Process</span>
+                        <h2 class="cs-section-heading">From sticky notes to flows that breathe.</h2>
+                        <div class="cs-steps">
+                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Define</p><p class="cs-step-name">Jobs to be done</p><p class="cs-step-body">Synthesised research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Explore</p><p class="cs-step-name">8 information architectures</p><p class="cs-step-body">Low-fidelity IA sketches tested with 5 users. Discarded movie-first nav in favour of dual entry — browse by film OR by showtime.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Build</p><p class="cs-step-name">Component system first</p><p class="cs-step-body">Built an atomic design system in Figma before any screens. Tokens for spacing, type, and colour ensured any change cascaded across 40+ artboards.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Test</p><p class="cs-step-name">3 rounds of usability testing</p><p class="cs-step-body">Each round had one focused hypothesis. Iterated on seat map interaction twice before passing the zero-confusion bar.</p></div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cs-showcase">
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-1.webp" alt="" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-2.webp" alt="" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Callao/process-3.webp" alt="" onerror="this.parentElement.style.background='#1a0a0c'"></div>
+                        </div>
+                        <p class="cs-showcase-caption">Browse → Showtimes → Digital ticket</p>
+                    </div>
+                </div>
+            </section>
+            <div class="cs-results">
+                <div class="cs-results-headline">Navigation time to booking cut by <em>30%</em>. Validated across three testing rounds.</div>
+                <div class="cs-results-grid">
+                    <div class="cs-result-item"><div class="cs-result-num">−30%</div><div class="cs-result-desc">Time from launch to booking completion</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">4.8★</div><div class="cs-result-desc">Avg. satisfaction score in final testing round</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">0</div><div class="cs-result-desc">Users who misread the digital ticket in round 3</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">40+</div><div class="cs-result-desc">Components in the Figma design system</div></div>
+                </div>
+            </div>
+            <div class="cs-proto">
+                <h2 class="cs-proto-heading">See it in motion.</h2>
+                <p class="cs-proto-sub">The interactive Figma prototype walks the full booking journey — browse, seat selection, payment, and digital ticket.</p>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+            </div>
+            <div class="cs-bottom-nav">
+                <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-quickcheckout">QuickCheckout →</p></div>
+                <div class="cs-next-arrow" data-open="cs-quickcheckout">→</div>
+            </div>
+        </div>
+    </div>
+    <div class="cs-progress-bar" style="background:#c1121f;"></div>
+
+    <!-- 2 · QUICKCHECKOUT -->
+    <div class="cs-overlay" id="cs-quickcheckout" role="dialog" aria-modal="true" aria-labelledby="cs-title-quickcheckout" style="--cs-accent:#2563eb;--cs-accent-rgb:37,99,235;">
+        <div class="cs-backdrop"></div>
+        <button class="cs-close-btn" aria-label="Close">✕</button>
+        <div class="cs-panel">
+            <section class="cs-hero">
+                <div class="cs-orb cs-orb-1"></div>
+                <div class="cs-orb cs-orb-2"></div>
+                <div class="cs-tablets">
+                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-1.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-2.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-3.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                </div>
+                <div class="cs-hero-text">
+                    <p class="cs-eyebrow">Case Study · UX/UI · Kiosk · 2024</p>
+                    <h1 class="cs-title" id="cs-title-quickcheckout">QuickCheckout</h1>
+                    <div class="cs-hero-meta">
+                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">Kiosk · Tablet</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">1 month</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Period</span><span class="cs-meta-value">Aug – Sep 2024</span></div>
+                    </div>
+                </div>
+                <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
+            </section>
+            <div class="cs-stats">
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Countries researched — Italian and American supermarket self-checkout systems</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">4</div><div class="cs-stat-desc">Core pain points identified through observation, survey, and personal testing</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Distinct user personas who experience the most friction at self-checkout</div></div>
+            </div>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">01 — Problem</span>
+                        <h2 class="cs-section-heading">Self-checkout promises speed. Usually delivers frustration.</h2>
+                    </div>
+                    <div>
+                        <p class="cs-body">Supermarket self-checkout machines are everywhere — and almost universally disliked. Scanner errors, frozen screens, confusing interfaces, and payment dead-ends push customers back to staffed tills or out the door annoyed. The trust in automated checkout is eroding, and the interfaces aren't helping.</p>
+                        <p class="cs-body">QuickCheckout is a kiosk UI redesign aimed at making self-checkout actually work: faster scanning, clearer error recovery, honest feedback, and a checkout flow that doesn't require a staff member to complete.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <span class="cs-section-tag">02 — Research</span>
+                <h2 class="cs-section-heading">Tested in real supermarkets. Observed in two countries.</h2>
+                <p class="cs-body">Research combined web observation of self-checkout coverage in Italian and American markets, a survey on checkout experiences and payment preferences, and direct personal testing across multiple supermarkets. The problems that kept surfacing were consistent regardless of brand or country.</p>
+                <div class="cs-insights">
+                    <div class="cs-insight"><div class="cs-insight-icon">⚙️</div><div class="cs-insight-title">Frequent technical failures</div><div class="cs-insight-body">Scanner malfunctions, frozen screens, and software errors were reported across every context tested. Each one breaks the promise of a faster checkout.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🧩</div><div class="cs-insight-title">Interfaces designed for no one</div><div class="cs-insight-body">Navigation logic that confused first-time users and offered nothing faster for experienced ones. The interface assumed a middle-ground user that doesn't exist.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">💳</div><div class="cs-insight-title">Payment step as a dead end</div><div class="cs-insight-body">Limited or unclear payment options disrupted the final step. Survey data showed cards are the dominant preference — but the UI rarely reflected that priority.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🔄</div><div class="cs-insight-title">No way back from errors</div><div class="cs-insight-body">When something went wrong, the machine offered no path forward without staff assistance. The system failed without a recovery mechanism.</div></div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">03 — Design decisions</span>
+                        <h2 class="cs-section-heading">Every screen answers one question: what does the user need right now?</h2>
+                        <div class="cs-steps">
+                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Clarity</p><p class="cs-step-name">Item illustrations + photo confirmation</p><p class="cs-step-body">Each scanned item displays its photo and name. Visual confirmation reduces mis-scans and gives users real-time confidence in what's in their cart.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Recovery</p><p class="cs-step-name">Errors with a next step</p><p class="cs-step-body">Every error state tells the user exactly what to do next. No dead ends, no waiting — the system guides recovery without requiring staff involvement.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Payment</p><p class="cs-step-name">Card-first, options visible</p><p class="cs-step-body">Payment method hierarchy reflects actual usage: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment — before payment, not after.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Rewards</p><p class="cs-step-name">Loyalty surfacing at checkout</p><p class="cs-step-body">Loyalty rewards, coupons, and tax lottery options appear contextually during the flow — not buried in a settings menu. Reduces missed benefits and improves overall satisfaction.</p></div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cs-showcase" style="flex-wrap:wrap;">
+                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-1.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-2.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-3.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
+                        </div>
+                        <p class="cs-showcase-caption">Scan → Error recovery → Payment</p>
+                    </div>
+                </div>
+            </section>
+            <div class="cs-results">
+                <div class="cs-results-headline">Self-checkout that actually <em>recovers</em> — without calling for help.</div>
+                <div class="cs-results-grid">
+                    <div class="cs-result-item"><div class="cs-result-num">4</div><div class="cs-result-desc">Pain points addressed end-to-end in the redesign</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">0</div><div class="cs-result-desc">Error states that leave the user without a next step</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Countries studied to ground design decisions in real behaviour</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">1</div><div class="cs-result-desc">Unified kiosk UI that scales across store formats and sizes</div></div>
+                </div>
+            </div>
+            <div class="cs-proto">
+                <h2 class="cs-proto-heading">See the kiosk flow.</h2>
+                <p class="cs-proto-sub">Prototype walks the full self-checkout journey — item scan, error recovery, loyalty card, and payment selection.</p>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+            </div>
+            <div class="cs-bottom-nav">
+                <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-abruzzo">Abruzzo Experience →</p></div>
+                <div class="cs-next-arrow" data-open="cs-abruzzo">→</div>
+            </div>
+        </div>
+    </div>
+    <div class="cs-progress-bar" style="background:#2563eb;"></div>
+
+    <!-- 3 · ABRUZZO EXPERIENCE -->
+    <div class="cs-overlay" id="cs-abruzzo" role="dialog" aria-modal="true" aria-labelledby="cs-title-abruzzo" style="--cs-accent:#2d6a4f;--cs-accent-rgb:45,106,79;">
+        <div class="cs-backdrop"></div>
+        <button class="cs-close-btn" aria-label="Close">✕</button>
+        <div class="cs-panel">
+            <section class="cs-hero">
+                <div class="cs-orb cs-orb-1"></div>
+                <div class="cs-orb cs-orb-2"></div>
+                <div class="cs-phones">
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Abruzzo/hero-1.webp" alt="" onerror="this.parentElement.style.background='#0a1a0f'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Abruzzo/hero-2.webp" alt="" onerror="this.parentElement.style.background='#0a1a0f'"></div>
+                    <div class="cs-phone"><img src="Assets/Images/CaseStudies/Abruzzo/hero-3.webp" alt="" onerror="this.parentElement.style.background='#0a1a0f'"></div>
+                </div>
+                <div class="cs-hero-text">
+                    <p class="cs-eyebrow">Case Study · UX/UI · iOS App · 2024</p>
+                    <h1 class="cs-title" id="cs-title-abruzzo">Abruzzo Experience</h1>
+                    <div class="cs-hero-meta">
+                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">iOS · Android</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">1 month</span></div>
+                        <div class="cs-meta-item"><span class="cs-meta-label">Period</span><span class="cs-meta-value">Sep – Oct 2024</span></div>
+                    </div>
+                </div>
+                <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
+            </section>
+            <div class="cs-stats">
+                <div class="cs-stat"><div class="cs-stat-num">3</div><div class="cs-stat-desc">User groups identified as core audience — tourists, locals, and local businesses</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Direct competitors analysed — Airbnb Experiences and Abruzzocosafare</div></div>
+                <div class="cs-stat"><div class="cs-stat-num">1</div><div class="cs-stat-desc">Platform centralising what was scattered across dozens of sites and social pages</div></div>
+            </div>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">01 — Problem</span>
+                        <h2 class="cs-section-heading">Abruzzo has a lot to offer. None of it is easy to find.</h2>
+                    </div>
+                    <div>
+                        <p class="cs-body">Abruzzo is one of Italy's least digitally represented regions. Events, activities, and local experiences are scattered across municipal websites, Facebook groups, WhatsApp chats, and niche organiser pages. For tourists, that means missed opportunities. For locals, it's the same.</p>
+                        <p class="cs-body">The goal was a single platform connecting tourists, residents, and local businesses — centralising discovery without flattening the character of the region into a generic travel feed.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <span class="cs-section-tag">02 — Research</span>
+                <h2 class="cs-section-heading">The gap wasn't in Abruzzo. It was in the infrastructure around it.</h2>
+                <p class="cs-body">Market research confirmed what personal experience already suggested: compared to Tuscany or the Amalfi Coast, Abruzzo has almost no dedicated digital layer for discovery. The two closest competitors — Airbnb Experiences and the local app Abruzzocosafare — both exist but neither covers the full picture.</p>
+                <div class="cs-insights">
+                    <div class="cs-insight"><div class="cs-insight-icon">🗂️</div><div class="cs-insight-title">Scattered information</div><div class="cs-insight-body">Finding events meant checking multiple websites, social media pages, and organiser platforms separately. No single source of truth existed for what's actually happening.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">📅</div><div class="cs-insight-title">Missed opportunities</div><div class="cs-insight-body">Without a centralised source, both locals and tourists regularly miss events they would have attended. The problem isn't interest — it's visibility.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🏪</div><div class="cs-insight-title">Invisible local businesses</div><div class="cs-insight-body">Small operators and event organisers had no scalable way to reach an audience. Word of mouth and Facebook posts were the primary distribution channels.</div></div>
+                    <div class="cs-insight"><div class="cs-insight-icon">🌍</div><div class="cs-insight-title">Three distinct user needs</div><div class="cs-insight-body">Tourists need curation and guidance. Residents want to discover what's nearby. Businesses need a channel. One app, three different jobs to support.</div></div>
+                </div>
+            </section>
+            <section class="cs-section">
+                <div class="cs-2col">
+                    <div>
+                        <span class="cs-section-tag">03 — Design decisions</span>
+                        <h2 class="cs-section-heading">One app. Three audiences. One visual identity rooted in the region.</h2>
+                        <div class="cs-steps">
+                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Identity</p><p class="cs-step-name">Colours from the Abruzzo flag</p><p class="cs-step-body">The visual identity was grounded directly in Abruzzo's regional flag — not a generic travel palette. Green and white with red accents. The design immediately communicates where it belongs.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Structure</p><p class="cs-step-name">Centralised discovery</p><p class="cs-step-body">Events, activities, and local businesses in one feed. Filterable by category, date, and location — so both a tourist planning a weekend and a local checking what's on tonight find what they need.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Audience</p><p class="cs-step-name">Wireframes across three user journeys</p><p class="cs-step-body">Low-fidelity wireframes were built separately for each of the three user groups before moving to hi-fi, to validate that the same architecture served different entry points and goals.</p></div></div>
+                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Growth</p><p class="cs-step-name">Built for iteration</p><p class="cs-step-body">Next steps scoped out: social features for sharing events, in-app ticketing with organiser partnerships, and analytics tools for local businesses to track engagement.</p></div></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cs-showcase">
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Abruzzo/process-1.webp" alt="" onerror="this.parentElement.style.background='#0a1a0f'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Abruzzo/process-2.webp" alt="" onerror="this.parentElement.style.background='#0a1a0f'"></div>
+                            <div class="cs-showcase-phone"><img src="Assets/Images/CaseStudies/Abruzzo/process-3.webp" alt="" onerror="this.parentElement.style.background='#0a1a0f'"></div>
+                        </div>
+                        <p class="cs-showcase-caption">Discover → Event detail → Explore nearby</p>
+                    </div>
+                </div>
+            </section>
+            <div class="cs-results">
+                <div class="cs-results-headline">One platform where <em>three audiences</em> find what they're looking for.</div>
+                <div class="cs-results-grid">
+                    <div class="cs-result-item"><div class="cs-result-num">3</div><div class="cs-result-desc">User groups served by a single unified platform</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Direct competitors benchmarked during research</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">1</div><div class="cs-result-desc">Regional identity system built from the Abruzzo flag</div></div>
+                    <div class="cs-result-item"><div class="cs-result-num">0</div><div class="cs-result-desc">Existing apps that cover tourists, locals, and businesses together</div></div>
+                </div>
+            </div>
+            <div class="cs-proto">
+                <h2 class="cs-proto-heading">Explore the app.</h2>
+                <p class="cs-proto-sub">Prototype covers discovery, event detail, and the local business view across all three user journeys.</p>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+            </div>
+            <div class="cs-bottom-nav">
+                <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-dicarlobus">Dicarlobus →</p></div>
+                <div class="cs-next-arrow" data-open="cs-dicarlobus">→</div>
+            </div>
+        </div>
+    </div>
+    <div class="cs-progress-bar" style="background:#2d6a4f;"></div>
+
+    <!-- 4 · DICARLOBUS -->
+    <div class="cs-overlay" id="cs-dicarlobus" role="dialog" aria-modal="true" aria-labelledby="cs-title-dicarlobus" style="--cs-accent:#f77f00;--cs-accent-rgb:247,127,0;">
         <div class="cs-backdrop"></div>
         <button class="cs-close-btn" aria-label="Close">✕</button>
         <div class="cs-panel">
@@ -575,7 +1096,7 @@
                 </div>
                 <div class="cs-hero-text">
                     <p class="cs-eyebrow">Case Study · UX/UI · Transport · 2024</p>
-                    <h1 class="cs-title" id="cs-dica-title">Dicarlobus</h1>
+                    <h1 class="cs-title" id="cs-title-dicarlobus">Dicarlobus</h1>
                     <div class="cs-hero-meta">
                         <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
                         <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">Mobile · Web</span></div>
@@ -647,7 +1168,7 @@
             <div class="cs-proto">
                 <h2 class="cs-proto-heading">Ride the route.</h2>
                 <p class="cs-proto-sub">Interactive prototype covers both commuter and visitor flows — from route search to digital ticket, including the real-time schedule view.</p>
-                <a class="cs-proto-link" href="https://www.figma.com/proto/jH5fTnwgC5xnkMW7GPUPNJ/Dicarlo-Bus-Redesign-App-iOS?page-id=0%3A1&node-id=115-1628&p=f&viewport=195%2C176%2C0.09&t=oU9I1ValOxT3FjrK-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=115%3A1578" target="_blank" rel="noopener noreferrer">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
+                <a class="cs-proto-link" href="#" target="_blank">View Figma Prototype <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12L12 2M12 2H6M12 2v6"/></svg></a>
             </div>
             <div class="cs-bottom-nav">
                 <div><p class="cs-next-label">Back to</p><p class="cs-next-title" id="cs-back-to-top" style="cursor:pointer;">All Projects ↑</p></div>
@@ -656,99 +1177,6 @@
         </div>
     </div>
     <div class="cs-progress-bar" style="background:#f77f00;"></div>
-    <div class="cs-overlay" id="cs-quickcheckout" role="dialog" aria-modal="true" aria-labelledby="cs-qc-title" style="--cs-accent:#2563eb;--cs-accent-rgb:37,99,235;">
-        <div class="cs-backdrop"></div>
-        <button class="cs-close-btn" aria-label="Close">✕</button>
-        <div class="cs-panel">
-            <section class="cs-hero">
-                <div class="cs-orb cs-orb-1"></div>
-                <div class="cs-orb cs-orb-2"></div>
-                <div class="cs-tablets">
-                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-1.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
-                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-2.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
-                    <div class="cs-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/hero-3.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
-                </div>
-                <div class="cs-hero-text">
-                    <p class="cs-eyebrow">Case Study · UX/UI · Kiosk · 2024</p>
-                    <h1 class="cs-title" id="cs-qc-title">QuickCheckout</h1>
-                    <div class="cs-hero-meta">
-                        <div class="cs-meta-item"><span class="cs-meta-label">Role</span><span class="cs-meta-value">UX/UI Designer</span></div>
-                        <div class="cs-meta-item"><span class="cs-meta-label">Platform</span><span class="cs-meta-value">Kiosk · Tablet</span></div>
-                        <div class="cs-meta-item"><span class="cs-meta-label">Duration</span><span class="cs-meta-value">1 month</span></div>
-                        <div class="cs-meta-item"><span class="cs-meta-label">Period</span><span class="cs-meta-value">Aug – Sep 2024</span></div>
-                    </div>
-                </div>
-                <div class="cs-scroll-cue"><span class="cs-scroll-cue-label">Scroll</span><div class="cs-scroll-line"></div></div>
-            </section>
-            <div class="cs-stats">
-                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Countries researched — Italian and American supermarket self-checkout systems</div></div>
-                <div class="cs-stat"><div class="cs-stat-num">4</div><div class="cs-stat-desc">Core pain points identified through observation, survey, and personal testing</div></div>
-                <div class="cs-stat"><div class="cs-stat-num">2</div><div class="cs-stat-desc">Distinct user personas who experience the most friction at self-checkout</div></div>
-            </div>
-            <section class="cs-section">
-                <div class="cs-2col">
-                    <div>
-                        <span class="cs-section-tag">01 — Problem</span>
-                        <h2 class="cs-section-heading">Self-checkout promises speed. Usually delivers frustration.</h2>
-                    </div>
-                    <div>
-                        <p class="cs-body">Supermarket self-checkout machines are everywhere — and almost universally disliked. Scanner errors, frozen screens, confusing interfaces, and payment dead-ends push customers back to staffed tills or out the door annoyed. The trust in automated checkout is eroding, and the interfaces aren't helping.</p>
-                        <p class="cs-body">QuickCheckout is a kiosk UI redesign aimed at making self-checkout actually work: faster scanning, clearer error recovery, honest feedback, and a checkout flow that doesn't require a staff member to complete.</p>
-                    </div>
-                </div>
-            </section>
-            <section class="cs-section">
-                <span class="cs-section-tag">02 — Research</span>
-                <h2 class="cs-section-heading">Tested in real supermarkets. Observed in two countries.</h2>
-                <p class="cs-body">Research combined web observation of self-checkout coverage in Italian and American markets, a survey on checkout experiences and payment preferences, and direct personal testing across multiple supermarkets. The problems that kept surfacing were consistent regardless of brand or country.</p>
-                <div class="cs-insights">
-                    <div class="cs-insight"><div class="cs-insight-icon">⚙️</div><div class="cs-insight-title">Frequent technical failures</div><div class="cs-insight-body">Scanner malfunctions, frozen screens, and software errors were reported across every context tested. Each one breaks the promise of a faster checkout.</div></div>
-                    <div class="cs-insight"><div class="cs-insight-icon">🧩</div><div class="cs-insight-title">Interfaces designed for no one</div><div class="cs-insight-body">Navigation logic that confused first-time users and offered nothing faster for experienced ones. The interface assumed a middle-ground user that doesn't exist.</div></div>
-                    <div class="cs-insight"><div class="cs-insight-icon">💳</div><div class="cs-insight-title">Payment step as a dead end</div><div class="cs-insight-body">Limited or unclear payment options disrupted the final step. Survey data showed cards are the dominant preference — but the UI rarely reflected that priority.</div></div>
-                    <div class="cs-insight"><div class="cs-insight-icon">🔄</div><div class="cs-insight-title">No way back from errors</div><div class="cs-insight-body">When something went wrong, the machine offered no path forward without staff assistance. The system failed without a recovery mechanism.</div></div>
-                </div>
-            </section>
-            <section class="cs-section">
-                <div class="cs-2col">
-                    <div>
-                        <span class="cs-section-tag">03 — Design decisions</span>
-                        <h2 class="cs-section-heading">Every screen answers one question: what does the user need right now?</h2>
-                        <div class="cs-steps">
-                            <div class="cs-step"><div class="cs-step-num">1</div><div><p class="cs-step-phase">Clarity</p><p class="cs-step-name">Item illustrations + photo confirmation</p><p class="cs-step-body">Each scanned item displays its photo and name. Visual confirmation reduces mis-scans and gives users real-time confidence in what's in their cart.</p></div></div>
-                            <div class="cs-step"><div class="cs-step-num">2</div><div><p class="cs-step-phase">Recovery</p><p class="cs-step-name">Errors with a next step</p><p class="cs-step-body">Every error state tells the user exactly what to do next. No dead ends, no waiting — the system guides recovery without requiring staff involvement.</p></div></div>
-                            <div class="cs-step"><div class="cs-step-num">3</div><div><p class="cs-step-phase">Payment</p><p class="cs-step-name">Card-first, options visible</p><p class="cs-step-body">Payment method hierarchy reflects actual usage: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment — before payment, not after.</p></div></div>
-                            <div class="cs-step"><div class="cs-step-num">4</div><div><p class="cs-step-phase">Rewards</p><p class="cs-step-name">Loyalty surfacing at checkout</p><p class="cs-step-body">Loyalty rewards, coupons, and tax lottery options appear contextually during the flow — not buried in a settings menu. Reduces missed benefits and improves overall satisfaction.</p></div></div>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="cs-showcase" style="flex-wrap:wrap;">
-                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-1.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
-                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-2.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
-                            <div class="cs-showcase-tablet"><img src="Assets/Images/CaseStudies/QuickCheckout/process-3.webp" alt="" onerror="this.parentElement.style.background='#040c1a'"></div>
-                        </div>
-                        <p class="cs-showcase-caption">Scan → Error recovery → Payment</p>
-                    </div>
-                </div>
-            </section>
-            <div class="cs-results">
-                <div class="cs-results-headline">Self-checkout that actually <em>recovers</em> — without calling for help.</div>
-                <div class="cs-results-grid">
-                    <div class="cs-result-item"><div class="cs-result-num">4</div><div class="cs-result-desc">Pain points addressed end-to-end in the redesign</div></div>
-                    <div class="cs-result-item"><div class="cs-result-num">0</div><div class="cs-result-desc">Error states that leave the user without a next step</div></div>
-                    <div class="cs-result-item"><div class="cs-result-num">2</div><div class="cs-result-desc">Countries studied to ground design decisions in real behaviour</div></div>
-                    <div class="cs-result-item"><div class="cs-result-num">1</div><div class="cs-result-desc">Unified kiosk UI that scales across store formats and sizes</div></div>
-                </div>
-            </div>
-            
-            <div class="cs-bottom-nav">
-                <div><p class="cs-next-label">Next project</p><p class="cs-next-title" data-open="cs-abruzzo">Abruzzo Experience →</p></div>
-                <div class="cs-next-arrow" data-open="cs-abruzzo">→</div>
-            </div>
-        </div>
-    </div>
-    <div class="cs-progress-bar" style="background:#2563eb;"></div>
-
-    <!-- 3 · ABRUZZO EXPERIENCE -->
     <script src="location-config.js"></script>
     <script src="script.js"></script>
     <script src="case-study-engine.js"></script>
