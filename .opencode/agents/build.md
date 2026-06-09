@@ -1,7 +1,7 @@
 ---
-description: Code generation and feature implementation using Kimi K2.6 or DeepSeek V4 Pro
+description: Code generation and feature implementation using MiniMax 2.7
 mode: primary
-model: opencode-go/kimi-k2.6
+model: opencode-go/minimax-m2.7
 temperature: 0.3
 permission:
   edit: allow
