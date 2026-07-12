@@ -48,7 +48,7 @@
 
 @font-face {
    font-family: 'Qurova';
-   src: url('Assets/Fonts/Qurova/Qurova-Bold.woff2') format('woff2');
+   src: url('/Assets/Fonts/Qurova/Qurova-Bold.woff2') format('woff2');
    font-weight: 700;
    font-style: normal;
    font-display: swap;
@@ -56,7 +56,7 @@
 }
 @font-face {
    font-family: 'BrittiSans';
-   src: url('Assets/Fonts/BrittiSans/BrittiSans-Semibold.woff2') format('woff2');
+   src: url('/Assets/Fonts/BrittiSans/BrittiSans-Semibold.woff2') format('woff2');
    font-weight: 700;
    font-style: normal;
    font-display: swap;
@@ -118,11 +118,17 @@
     );
 }
 
+} /* end @layer base */
+
 @view-transition {
     navigation: auto;
 }
 
-} /* end @layer base */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}
 
 /* ── Components Layer: All Component Styles ── */
 @layer components {
@@ -155,10 +161,15 @@
 }
 
 .bento-card {
-    background: light-dark(transparent, rgba(255,255,255,0.04));
-    [data-theme="dark"] &:hover {
-        background: rgba(255,255,255,0.08);
-    }
+    background: transparent;
+}
+
+[data-theme="dark"] .bento-card {
+    background: rgba(255,255,255,0.04);
+}
+
+[data-theme="dark"] .bento-card:hover {
+    background: rgba(255,255,255,0.08);
 }
 
 .accordion-trigger {
@@ -1437,7 +1448,6 @@ details[open] .accordion-content .project-list-item:nth-child(15) { transition-d
     margin-bottom: 74px;
     container-type: inline-size;
 }
-}
 
 /* ===================================
    PROJECT CARDS
@@ -2273,11 +2283,15 @@ html {
     position: relative;
     scroll-behavior: smooth;
     scrollbar-width: none;
-    background: light-dark(rgba(0,0,0,0.055), rgba(255,255,255,0.08));
+    background: rgba(0,0,0,0.055);
     border-radius: 50px;
     padding: 4px;
     width: fit-content;
     max-width: 100%;
+}
+
+[data-theme="dark"] .flag-navigation {
+    background: rgba(255,255,255,0.08);
 }
 
 @media (max-width: 768px) {
@@ -2324,14 +2338,19 @@ html {
     top: 4px;
     left: 4px;
     height: calc(100% - 8px);
-    background: light-dark(white, rgba(255,255,255,0.18));
+    background: white;
     border-radius: 46px;
-    box-shadow: light-dark(0 1px 3px rgba(0,0,0,0.10), none);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.10);
     transition:
         left   0.35s cubic-bezier(0.4, 0, 0.2, 1),
         width  0.35s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
     z-index: 0;
+}
+
+[data-theme="dark"] .flag-nav-pill {
+    background: rgba(255,255,255,0.18);
+    box-shadow: none;
 }
 
 .flag-btn:active {

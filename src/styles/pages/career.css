@@ -109,8 +109,8 @@
 }
 
 .cert-card {
-    background: linear-gradient(180deg, light-dark(rgba(255,255,255,0.85), rgba(48,48,48,0.88)) 0%, light-dark(rgba(255,255,255,0.68), rgba(37,37,37,0.82)) 100%);
-    border: 1px solid light-dark(rgba(15, 15, 15, 0.08), rgba(255,255,255,0.08));
+    background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.68) 100%);
+    border: 1px solid rgba(15, 15, 15, 0.08);
     border-radius: var(--radius-md);
     padding: 28px;
     display: flex;
@@ -119,6 +119,11 @@
     transition: transform 0.3s var(--ease-spring),
                 box-shadow 0.3s ease,
                 border-color 0.2s ease;
+}
+
+[data-theme="dark"] .cert-card {
+    background: linear-gradient(180deg, rgba(48,48,48,0.88) 0%, rgba(37,37,37,0.82) 100%);
+    border-color: rgba(255,255,255,0.08);
 }
 
 .cert-card.visible { opacity: 1; transform: translateY(0); }
@@ -132,8 +137,13 @@
 
 .cert-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 36px light-dark(rgba(15, 15, 15, 0.08), rgba(0,0,0,0.3));
-    border-color: light-dark(rgba(15, 15, 15, 0.12), rgba(255,255,255,0.12));
+    box-shadow: 0 14px 36px rgba(15, 15, 15, 0.08);
+    border-color: rgba(15, 15, 15, 0.12);
+}
+
+[data-theme="dark"] .cert-card:hover {
+    box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+    border-color: rgba(255,255,255,0.12);
 }
 
 .cert-year {

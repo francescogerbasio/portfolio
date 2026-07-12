@@ -17,6 +17,10 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Astro hashed bundles — immutable because filename includes content hash
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # CSS & JS — always revalidate so updates are picked up immediately
 /*.css
   Cache-Control: public, no-cache
