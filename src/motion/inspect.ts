@@ -67,12 +67,20 @@ export const inspect = () => onPage(() => {
     ring.setAttribute('aria-hidden', 'true');
     ring.innerHTML = '<span class="mono">QA</span>';
     host.append(ring);
-    const sync = () => { twin.remove(); ring.remove(); twin = twinOf(host); host.append(twin, ring); };
+    const box = { w: host.clientWidth, h: host.clientHeight };
+    let alive = true;
+    const sync = () => {
+      if (!alive) return;
+      twin.remove(); ring.remove(); twin = twinOf(host); host.append(twin, ring);
+      box.w = host.clientWidth; box.h = host.clientHeight;
+    };
     document.fonts.ready.then(sync);
-    addEventListener('resize', sync);
+    let resizeCall: gsap.core.Tween | undefined;
+    const onResize = () => { resizeCall?.kill(); resizeCall = gsap.delayedCall(0.15, sync); };
+    addEventListener('resize', onResize);
 
-    const R = () => Math.min(Math.max(host.clientWidth * 0.09, 80), 150);
-    const pos = { x: host.clientWidth * 0.3, y: host.clientHeight * 0.55 };
+    const R = () => Math.min(Math.max(box.w * 0.09, 80), 150);
+    const pos = { x: box.w * 0.3, y: box.h * 0.55 };
     const target = { ...pos };
     const size = { r: 0 };
     let pointerIn = false, last = -10;
@@ -87,8 +95,8 @@ export const inspect = () => onPage(() => {
       const t = gsap.ticker.time;
       const idle = !pointerIn || t - last > 2.5;
       if (idle) {
-        target.x = host.clientWidth * (0.42 + Math.sin(t * 0.27) * 0.3);
-        target.y = host.clientHeight * (0.58 + Math.sin(t * 0.41 + 0.8) * 0.18);
+        target.x = box.w * (0.42 + Math.sin(t * 0.27) * 0.3);
+        target.y = box.h * (0.58 + Math.sin(t * 0.41 + 0.8) * 0.18);
       }
       const k = 1 - Math.pow(idle ? 0.975 : 0.82, gsap.ticker.deltaRatio());
       pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
@@ -102,7 +110,8 @@ export const inspect = () => onPage(() => {
     if (st.isActive) gsap.ticker.add(tick);
     off.push(() => {
       gsap.ticker.remove(tick);
-      removeEventListener('resize', sync);
+      alive = false; resizeCall?.kill();
+      removeEventListener('resize', onResize);
       twin.remove(); ring.remove();
     });
   });

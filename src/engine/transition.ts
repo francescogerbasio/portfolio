@@ -25,5 +25,14 @@ export const setTransition = (t: Transition) => { current = t; };
 const pick = () => (prefersReducedMotion() ? reduced : current);
 const curtain = () => document.getElementById('curtain') as HTMLElement;
 
-export const playLeave = () => Promise.resolve(pick().leave(curtain()));
-export const playEnter = () => Promise.resolve(pick().enter(curtain()));
+// One curtain animation at a time: a click during the enter sweep kills it, so the superseded
+// navigation never finishes (its enter() stays pending and never restarts scroll or the intro).
+let active: gsap.core.Animation | null = null;
+const run = (step: 'leave' | 'enter') => {
+  active?.kill();
+  const r = pick()[step](curtain());
+  active = r instanceof gsap.core.Animation ? r : null;
+  return Promise.resolve(r);
+};
+export const playLeave = () => run('leave');
+export const playEnter = () => run('enter');

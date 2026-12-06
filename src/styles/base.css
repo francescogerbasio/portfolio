@@ -124,7 +124,7 @@ html.lenis, html.lenis body { height: auto; }
   pointer-events: none;
 }
 .frame > * { pointer-events: auto; }
-html.frame-away .frame { translate: 0 -100%; }
+html.frame-away .frame:not(:focus-within) { translate: 0 -100%; }
 html:is(.frame-dark, .lens-full) .frame { color: var(--c-ground); }
 /* Once scrolled, the bar gets its own ground so it never overprints photos or text. */
 .frame::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c-ground); border-bottom: 1px solid var(--c-line); opacity: 0; transition: opacity 0.35s var(--e-soft), background 0.35s; pointer-events: none; }
@@ -210,7 +210,7 @@ html.js:not(.is-booted) #loader { animation: failsafe-hide 0s 6s forwards; }
 .curtain__ticket strong { font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
 
 /* ---------- QA mode (site-wide toggle: annotate every [data-qa]) ---------- */
-html.qa [data-qa] { outline: 1px dashed var(--c-red); outline-offset: 4px; position: relative; }
+html.qa [data-qa]:not(.sr-only) { outline: 1px dashed var(--c-red); outline-offset: 4px; position: relative; }
 html.qa [data-qa]::after {
   content: attr(data-qa-label);
   position: absolute; left: -1px; bottom: calc(100% + 5px); z-index: 2;
