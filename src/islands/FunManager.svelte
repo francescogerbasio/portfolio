@@ -16,6 +16,8 @@
   let currentCountry = $state('all');
   let photos = $state<TravelPhoto[]>([]);
   let shuffledPhotos = $state<TravelPhoto[]>([]);
+  const TRAVEL_PAGE = 12;
+  let travelShown = $state(TRAVEL_PAGE);
   let flagNav: HTMLElement | null = $state(null);
   let flagPill: HTMLElement | null = $state(null);
   let flagResizeObserver: ResizeObserver | null = null;
@@ -48,6 +50,12 @@
     currentCountry;
     currentCategory;
     void scheduleMovePill();
+  });
+
+  // Re-run the JS masonry fallback when more travel photos are shown.
+  $effect(() => {
+    travelShown;
+    tick().then(() => layoutTravelGrid());
   });
 
   onMount(() => {
@@ -483,8 +491,7 @@
   async function loadArtistImages() {
     if (artistDataRequested || (typeof navigator !== 'undefined' && !navigator.onLine)) return;
     artistDataRequested = true;
-    await Promise.all(
-      musicData.artists.map(async (artist) => {
+    const handle = async (artist: (typeof musicData.artists)[number]) => {
         const deezerData = await fetchDeezerArtist(artist.name);
         if (deezerData?.picture_xl) {
           const imageReady = await decodeArtistImage(deezerData.picture_xl);
@@ -502,8 +509,12 @@
             albumCache.set(artist.id, albums);
           }
         }
-      })
-    );
+    };
+    // Probe with one artist first: where the Netlify function is not deployed, stop after one 404.
+    const [first, ...rest] = musicData.artists;
+    if (first) await handle(first);
+    if (deezerDown) return;
+    await Promise.all(rest.map(handle));
   }
 
   function openArtistDetail(artistId: string) {
@@ -684,7 +695,7 @@
   </div>
   <div class="masonry-grid" id="travelGrid">
     {#if currentCountry === 'all'}
-      {#each shuffledPhotos as photo, i (photo.id)}
+      {#each shuffledPhotos.slice(0, travelShown) as photo, i (photo.id)}
         <div class="travel-card" data-country={photo.country} data-ar={photo.ar} data-photo-id={photo.id} style="--card-i:{i}; --travel-card-ar:{travelCardAspectRatio(photo.id)}"
              role="button" tabindex="0"
              use:makeKeyboardClickable={() => activateCountryFromCard(photo.country)}
@@ -718,6 +729,11 @@
       {/if}
     {/if}
   </div>
+  {#if currentCountry === 'all' && travelShown < shuffledPhotos.length}
+    <button type="button" class="travel-more" onclick={() => { travelShown += TRAVEL_PAGE * 2; }}>
+      Show more photos <span class="mono">{travelShown} of {shuffledPhotos.length}</span>
+    </button>
+  {/if}
 </section>
 
 <section class="category-section{currentCategory === 'music' ? ' active' : ''}" id="music-section" aria-labelledby="tab-music" hidden={currentCategory !== 'music'}>

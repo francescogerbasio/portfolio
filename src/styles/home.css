@@ -39,6 +39,7 @@
 @media (hover: none), (pointer: coarse) { .hero__hint--pointer { display: none; } .hero__hint--touch { display: inline; } }
 .hero .btn[aria-pressed='true'] { background: var(--c-ink); color: var(--c-ground); }
 .qa-ghost { visibility: hidden; }
+.hero__fact .qa-tag { display: none; } /* overprinted the role line under the lens */
 .hero__qa [data-text]::before { content: attr(data-text); }
 
 /* QA layer furniture */
@@ -76,7 +77,7 @@ html:not(.motion) .lens { display: none; }
   .hero__line--2 { margin-left: 0; }
   .hero__meta { grid-row: 2; }
   .hero__role { grid-column: 1 / -1; max-width: 20ch; }
-  .hero__fact .qa-tag, .hero__role .qa-tag { display: none; }
+  .hero__role .qa-tag { display: none; }
   .hero__fact { grid-column: 1 / -1; margin-top: 0.75rem; font-size: var(--t-s); color: var(--c-muted); }
   .hero__qa .hero__fact { color: var(--c-qa-muted); }
   .hero__live { grid-column: 1 / -1; margin-top: 1.25rem; }
