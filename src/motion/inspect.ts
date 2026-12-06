@@ -11,7 +11,11 @@ const COPY = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpaci
 
 /** Build the twin from the live header: same classes (same layout), headings as styled divs (one h1 per page). */
 function twinOf(host: HTMLElement) {
-  const twin = host.cloneNode(true) as HTMLElement;
+  const clone = host.cloneNode(true) as HTMLElement;
+  // The twin lives inside the host: a div root, so a <header> host doesn't nest a second header.
+  const twin = document.createElement('div');
+  for (const a of clone.attributes) twin.setAttribute(a.name, a.value);
+  twin.append(...clone.childNodes);
   twin.removeAttribute('style'); // the host's lens vars must inherit, not be frozen on the copy
   const orig = [...host.querySelectorAll<HTMLElement>('*')];
   const copy = [...twin.querySelectorAll<HTMLElement>('*')];

@@ -92,6 +92,12 @@ export const workedOn: Credit[] = [
 ];
 
 export const creditedCount = credited.length;
+
+/** Whole years since site.designSince, counted at build time (every deploy rebuilds). */
+export const yearsDesigning = (now = new Date()) => {
+  const since = new Date(site.designSince);
+  return now.getFullYear() - since.getFullYear() - (now.getMonth() < since.getMonth() ? 1 : 0);
+};
 export const workedCount = credited.length + workedOn.length;
 
 export type CaseStudy = (typeof casesJson)[number] & {

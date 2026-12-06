@@ -2,7 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroLayer from '../components/HeroLayer.astro';
-import { credited, workedOn, creditedCount, workedCount, cases, href, site } from '../data/site';
+import { credited, workedOn, creditedCount, workedCount, cases, href, site, yearsDesigning } from '../data/site';
 import '../styles/home.css';
 
 // Case-study covers are unused here (project tiles use the case screens); keep them out of the bundle.
@@ -15,9 +15,7 @@ const rows = await Promise.all(
     return { ...c, preview };
   }),
 );
-// Whole years since the start month (build time; the site rebuilds on every deploy).
-const since = new Date(site.designSince), now = new Date();
-const years = now.getFullYear() - since.getFullYear() - (now.getMonth() < since.getMonth() ? 1 : 0);
+const years = yearsDesigning();
 const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date(d));
 ---
 <Base path="" description={`Francesco Gerbasio designs apps and tests game localization in Italian. UX/UI designer and LQA tester in Madrid: ${workedCount} games tested, ${creditedCount} credited.`}>
