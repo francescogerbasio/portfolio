@@ -1,20 +1,26 @@
-// NDA credit: password dialog → derive SHA-256 key → decrypt the build-time blob → reveal.
+// NDA credit: password dialog → derive the PBKDF2 key → decrypt the build-time blob → reveal.
 // Unannounced credit: live countdown; the browser reveals it once the date has passed.
 import { gsap } from 'gsap';
-import { onPage, prefersReducedMotion } from '../engine';
+import { onPage, prefersReducedMotion, stopScroll, startScroll } from '../engine';
 
-const SESSION = 'nda-key';
+const SESSION = 'nda-key-v2';
+type Pack = { salt: string; iterations: number; blobs: { iv: string; data: string }[] };
 const fromB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-async function keyFor(password: string) {
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password)));
-  return [...digest].map((b) => b.toString(16).padStart(2, '0')).join('');
+async function pack(url: string): Promise<Pack> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`nda ${res.status}`);
+  return res.json();
 }
 
-async function open(url: string, keyHex: string) {
-  const res = await fetch(url);
-  if (!res.ok) return null;
-  const { blobs } = (await res.json()) as { blobs: { iv: string; data: string }[] };
+async function keyFor(password: string, { salt, iterations }: Pack) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations }, base, 256));
+  return [...bits].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function open({ blobs }: Pack, keyHex: string) {
   const raw = Uint8Array.from(keyHex.match(/../g)!.map((b) => parseInt(b, 16)));
   const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
   for (const b of blobs) {
@@ -68,15 +74,17 @@ export const nda = () => onPage(() => {
     const error = dialog.querySelector<HTMLElement>('[data-nda-error]')!;
     let current: HTMLElement | null = null;
 
+    const unavailable = 'FAIL · Can\'t verify right now. Try again later.';
+    const wrong = error.textContent;
     const unlockAll = async (keyHex: string) => {
       let any = false;
       for (const row of rows) {
-        const p = await open(row.dataset.nda!, keyHex);
+        const p = await open(await pack(row.dataset.nda!), keyHex);
         if (p) { reveal(row, p); any = true; }
       }
       return any;
     };
-    try { const k = sessionStorage.getItem(SESSION); if (k) unlockAll(k); } catch {}
+    try { const k = sessionStorage.getItem(SESSION); if (k) unlockAll(k).catch(() => {}); } catch {}
 
     const onOpen = (e: Event) => {
       const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-nda-open]');
@@ -84,17 +92,26 @@ export const nda = () => onPage(() => {
       current = btn.closest('[data-nda]');
       input.value = ''; input.type = 'password'; error.hidden = true;
       toggle?.setAttribute('aria-pressed', 'false');
+      stopScroll();
       dialog.showModal();
     };
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault();
       if ((e.submitter as HTMLButtonElement | null)?.value === 'cancel') return dialog.close();
-      const k = await keyFor(input.value);
-      if (current && await unlockAll(k)) {
+      let ok = false;
+      let k = '';
+      try {
+        const first = await pack(rows[0].dataset.nda!);
+        if (!first.blobs.length) throw new Error('nda: build has no keys');
+        k = await keyFor(input.value, first);
+        ok = Boolean(current) && await unlockAll(k);
+        error.textContent = wrong;
+      } catch { error.textContent = unavailable; }
+      if (ok) {
         try { sessionStorage.setItem(SESSION, k); } catch {}
         dialog.close();
         // The Unlock button was replaced; land focus on the revealed credit instead of <body>.
-        (current.querySelector<HTMLElement>('.credit__ext') ?? current.querySelector<HTMLElement>('[data-nda-title]'))?.focus();
+        (current?.querySelector<HTMLElement>('.credit__ext') ?? current?.querySelector<HTMLElement>('[data-nda-title]'))?.focus();
       } else {
         error.hidden = false;
         input.select();
@@ -107,6 +124,8 @@ export const nda = () => onPage(() => {
       toggle!.setAttribute('aria-pressed', String(show));
     };
     const onBackdrop = (e: MouseEvent) => { if (e.target === dialog) dialog.close(); };
+    const onClose = () => startScroll();
+    dialog.addEventListener('close', onClose);
     document.addEventListener('click', onOpen);
     form.addEventListener('submit', onSubmit);
     toggle?.addEventListener('click', onToggle);

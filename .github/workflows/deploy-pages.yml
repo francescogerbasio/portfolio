@@ -33,9 +33,11 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          # SHA-256 hex of the accepted NDA passwords, comma-separated (repo secret).
+          # NDA_KEYS: PBKDF2 keys of the accepted passwords, comma-separated. NDA_CREDITS: the
+          # encrypted credit source. Both from scripts/nda-secret.mjs, stored as repo secrets.
           # Without it the NDA credit ships locked with no way to unlock.
-          NDA_KEY_HASHES: ${{ secrets.NDA_KEY_HASHES }}
+          NDA_KEYS: ${{ secrets.NDA_KEYS }}
+          NDA_CREDITS: ${{ secrets.NDA_CREDITS }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

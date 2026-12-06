@@ -1,0 +1,40 @@
+// Makes the two NDA secrets. Nothing here is written to the repo; values print to stdout.
+//   node scripts/nda-secret.mjs key       → prompts for a password, prints its NDA_KEYS entry
+//   node scripts/nda-secret.mjs credits   → reads .nda/credits.src.json, prints NDA_CREDITS
+// .nda/credits.src.json (gitignored): [{ "id": "c1", "title": "…", "studio": "…", "href": "…", "cover": ".nda/cover.webp" }]
+// The cover is resized to 360px so NDA_CREDITS stays under GitHub's 48 KB secret limit.
+// Keep in sync with src/data/nda.ts.
+import { pbkdf2Sync } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+import sharp from 'sharp';
+
+const NDA_SALT = 'gerbas.io/nda/v2';
+const NDA_ITERATIONS = 600_000;
+const [mode] = process.argv.slice(2);
+
+if (mode === 'key') {
+  const rl = createInterface({ input: process.stdin, output: process.stderr, terminal: true });
+  rl._writeToOutput = () => {}; // don't echo the password
+  process.stderr.write('Password: ');
+  rl.question('', (pw) => {
+    rl.close();
+    process.stderr.write('\n');
+    if (!pw) { console.error('empty password'); process.exit(1); }
+    console.log(pbkdf2Sync(pw, NDA_SALT, NDA_ITERATIONS, 32, 'sha256').toString('hex'));
+  });
+} else if (mode === 'credits') {
+  const src = JSON.parse(readFileSync('.nda/credits.src.json', 'utf8'));
+  const out = [];
+  for (const { cover, ...c } of src) {
+    const image = cover ? `data:image/webp;base64,${(await sharp(readFileSync(cover)).resize({ width: 360 }).webp({ quality: 55 }).toBuffer()).toString('base64')}` : undefined;
+    out.push({ ...c, image });
+  }
+  writeFileSync('.nda/credits.json', JSON.stringify(out)); // local builds read this
+  const secret = Buffer.from(JSON.stringify(out)).toString('base64');
+  if (secret.length > 48_000) console.error(`warning: ${secret.length} bytes, over GitHub's 48 KB secret limit`);
+  console.log(secret);
+} else {
+  console.error('usage: node scripts/nda-secret.mjs key|credits');
+  process.exit(1);
+}

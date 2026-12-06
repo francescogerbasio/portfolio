@@ -56,7 +56,8 @@ export type Credit = {
 
 // Credited in-game: Italian Localization QA.
 export const credited: Credit[] = [
-  { title: 'NDA project', studio: 'NDA studio', year: 2025, href: 'https://www.NDA studio.com/NDA project', cover: 'NDA project', nda: { id: 'c1' } },
+  // NDA: title, studio, link and cover come only from the NDA_CREDITS build secret.
+  { title: 'Under NDA', studio: '', year: 2025, nda: { id: 'c1' } },
   { title: 'Kiln', studio: 'Double Fine Productions', year: 2026, href: 'https://www.doublefine.com/games/kiln', cover: 'Kiln' },
   { title: 'Dead Take', studio: 'Surgent Studios', year: 2025, href: 'https://www.surgentstudios.com/projects/dead-take', cover: 'DeadTake' },
   {

@@ -27,5 +27,8 @@ dist/
 .clavix/
 .codegraph/
 
+# NDA credit sources and generated secrets (never commit)
+.nda/
+
 # awwwards QA screenshots
 .shots/
