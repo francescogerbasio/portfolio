@@ -15,7 +15,7 @@ const fact = `Italian LQA on ${workedCount} games, credited in ${creditedCount} 
     <div class="qa-cols" aria-hidden="true">{Array.from({ length: 12 }, () => <span />)}</div>
   )}
   <div class="hero__grid" id={id('Grid')}>
-    <Name class="hero__name display">
+    <Name class="hero__name display" aria-label={qa ? undefined : `${site.first} ${site.last}`}>
       <span class="hero__line hero__line--1" id={id('First')} data-split={qa ? undefined : 'chars'} data-intro={qa ? undefined : ''}>
         {site.first}
         {qa && <span class="qa-tag mono">STR_HERO_FIRST · <span data-m="size:#qaFirst" /> · <span data-m="chars:#qaFirst" /> · it-IT ✓</span>}

@@ -33,7 +33,7 @@ const jsonLd = {
     </header>
 
     <section class:list={['case-stage', wide && 'case-stage--wide']} aria-label="Key screens">
-      <div class="case-stage__field" data-reveal="clip" data-intro data-delay="0.25">
+      <div class="case-stage__field" tabindex="0" data-reveal="clip" data-intro data-delay="0.25">
         {c.hero.map((im, i) => (
           <figure class:list={['case-phone', wide && 'case-phone--wide']} data-spec-host>
             <div class="spec case-phone__frame" data-parallax={i === 1 ? '-0.06' : '0.06'}>
@@ -47,7 +47,7 @@ const jsonLd = {
 
     <section class="case-stats wrap" aria-label="In numbers">
       <dl>
-        {c.stats.map((s) => <div data-reveal="up"><dd>{s.num}</dd><dt>{s.desc}</dt></div>)}
+        {c.stats.map((s) => <div data-reveal="up"><dt>{s.desc}</dt><dd>{s.num}</dd></div>)}
       </dl>
     </section>
 
