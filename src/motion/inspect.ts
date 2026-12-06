@@ -120,14 +120,25 @@ export const inspect = () => onPage(({ intro }) => {
       header.set(pos.x + box.left, pos.y + box.top - scrollY, size.r);
       gsap.set(ring, { x: pos.x, y: pos.y, scale: size.r / R(), autoAlpha: size.r > 4 ? 1 : 0 });
     };
-    // Arrive only after the head's own intro has finished, so the twin never shows finished text
-    // over copy that is still animating in.
-    intro.then(() => { if (alive) gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 0.3 }); });
+    // Arrive only once the head's own text has finished animating in, so the twin never shows
+    // finished copy over text still moving. The intro timeline only holds the callbacks that start
+    // those tweens (it completes the instant it plays), so wait on the tweens themselves.
+    // Polled rather than awaited: a font load or resize can re-split the title mid-intro (killing
+    // its tween and starting a new one), and a killed tween's promise never settles.
+    const settling = (t: gsap.core.Animation) => !t.paused() && t.repeat() >= 0 && t.totalProgress() < 1;
+    let growTween: gsap.core.Tween | undefined;
+    let poll: gsap.core.Tween | undefined;
+    const check = () => {
+      if (!alive) return;
+      if (gsap.getTweensOf([host, ...host.querySelectorAll('*')]).some(settling)) { poll = gsap.delayedCall(0.1, check); return; }
+      growTween = gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 0.3 });
+    };
+    intro.then(() => { if (alive) poll = gsap.delayedCall(0.05, check); });
     const st = ScrollTrigger.create({ trigger: host, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)) });
     if (st.isActive) gsap.ticker.add(tick);
     off.push(() => {
       gsap.ticker.remove(tick);
-      alive = false; resizeCall?.kill();
+      alive = false; resizeCall?.kill(); poll?.kill(); growTween?.kill();
       removeEventListener('resize', onResize);
       twin.remove(); ring.remove();
     });
