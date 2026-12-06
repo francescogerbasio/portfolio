@@ -41,6 +41,7 @@ function reveal(row: HTMLElement, p: { title: string; studio: string; href?: str
   row.classList.add('is-unlocked');
   const title = row.querySelector<HTMLElement>('[data-nda-title]')!;
   title.innerHTML = '';
+  title.tabIndex = -1; // focus target after unlock when there is no link
   const t = document.createElement('span');
   title.append(t);
   decode(t, p.title);
@@ -92,6 +93,8 @@ export const nda = () => onPage(() => {
       if (current && await unlockAll(k)) {
         try { sessionStorage.setItem(SESSION, k); } catch {}
         dialog.close();
+        // The Unlock button was replaced; land focus on the revealed credit instead of <body>.
+        (current.querySelector<HTMLElement>('.credit__ext') ?? current.querySelector<HTMLElement>('[data-nda-title]'))?.focus();
       } else {
         error.hidden = false;
         input.select();

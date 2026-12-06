@@ -669,7 +669,7 @@
           {#if canPreview}
             <div class="preview-badge"><span class="preview-dot"></span>Preview</div>
           {:else}
-            <a class="song-card-watch" href={song.youtubeUrl} target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="song-card-watch" tabindex={flipped ? 0 : -1} href={song.youtubeUrl} target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
           {/if}
         </div>
       </div>
@@ -745,7 +745,7 @@
   </div>
   <div class="music-category">
     <h2 class="music-category-title">Favorite Artists</h2>
-    <div class="vinyl-shelf" id="vinylShelf" role="list" aria-label="Favorite artists">
+    <div class="vinyl-shelf" id="vinylShelf" role="group" aria-label="Favorite artists">
       {#each musicData.artists as artist, i (artist.id)}
         {@const hiResImg = artistImages[artist.id] || artist.image}
         {@const albumCount = artistAlbumCounts[artist.id] ?? artist.albums.length}
@@ -782,7 +782,7 @@
             oncancel={(e) => { e.preventDefault(); closeArtistDetail(); }}
             onclick={(e) => { if (e.target === vinylDialog) closeArtistDetail(); }}>
       {#if expandedArtist}
-      <div class="vinyl-panel">
+      <div class="vinyl-panel" data-lenis-prevent>
         <button class="vinyl-close-btn" aria-label="Close artist details" onclick={closeArtistDetail}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -895,7 +895,7 @@
   </div>
 
   <div class="games-subsection">
-    <h2 class="games-subsection-title">All‑Time Favourites</h2>
+    <h2 class="games-subsection-title">All‑Time Favorites</h2>
     <div class="games-grid" id="gamesFavourites">
       {#each gamesData.favorites as game, i (game.id)}
         {#if game.isSaga}

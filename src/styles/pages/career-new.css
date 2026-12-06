@@ -35,8 +35,9 @@
 
 /* ---------- Facts ---------- */
 .facts { padding-block: clamp(4rem, 9vw, 8rem); border-top: 1px solid var(--c-ink); }
-.facts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-.facts__grid div { display: flex; flex-direction: column-reverse; gap: 0.75rem; }
+.facts__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+.facts__grid div { display: grid; grid-template-rows: auto auto; gap: 0.75rem; align-content: start; }
+.facts__grid dd { order: -1; }
 .facts__grid dd { font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.05em; line-height: 0.85; font-variant-numeric: tabular-nums; }
 .facts__grid dt { color: var(--c-muted); font-size: var(--t-s); max-width: 18ch; }
 @media (max-width: 767px) { .facts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }

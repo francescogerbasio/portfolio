@@ -192,6 +192,8 @@ html:not(.motion) .lens { display: none; }
   .credit__title { grid-column: 1 / -1; font-size: clamp(2rem, 10vw, 3rem); }
   .credit__studio { grid-column: 1; }
   .credit__role { display: none; }
+  .credit--timed .credit__role { display: block; grid-column: 1 / -1; }
+  .credit--timed.is-revealed .credit__role { display: none; }
   .credit__thumb { display: block; grid-column: 1 / -1; grid-row: 1; width: 5.5rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; margin-bottom: 0.5rem; }
   .credits__grid { grid-template-columns: 1fr; }
   .preview { display: none; }
