@@ -32,6 +32,10 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          # SHA-256 hex of the accepted NDA passwords, comma-separated (repo secret).
+          # Without it the NDA credit ships locked with no way to unlock.
+          NDA_KEY_HASHES: ${{ secrets.NDA_KEY_HASHES }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
