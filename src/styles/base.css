@@ -130,15 +130,16 @@ html:is(.frame-dark, .lens-full) .frame { color: var(--c-ground); }
 .frame::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c-ground); border-bottom: 1px solid var(--c-line); opacity: 0; transition: opacity 0.35s var(--e-soft), background 0.35s; pointer-events: none; }
 html.frame-solid .frame::before { opacity: 1; }
 html.frame-solid:is(.frame-dark, .lens-full) .frame::before { background: var(--c-ink); border-color: rgb(231 233 236 / 0.14); }
+/* Light header copy clipped to the active lens (motion/headerLens.ts): nav stays readable over the QA layer. */
+.frame--lens { z-index: calc(var(--z-header) + 1); color: var(--c-qa-ink); clip-path: circle(var(--lr, 0px) at var(--lx, 0px) var(--ly, 0px)); }
+.frame--lens, .frame--lens > * { pointer-events: none; }
+.frame--lens::before { opacity: 1; background: var(--c-qa); border-color: transparent; }
 .frame__name { font-weight: 800; letter-spacing: -0.03em; font-size: 1rem; line-height: 1; padding-block: 0.5rem; }
 .frame__nav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.25rem); font-size: var(--t-s); font-weight: 500; }
 .frame__nav a, .frame__nav button { padding-block: 0.6rem; position: relative; min-width: 28px; text-align: center; }
 .frame__nav a[aria-current='page']::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0.3rem; height: 1.5px; background: currentColor;
 }
-.frame__qa { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--f-mono); font-size: var(--t-mono); letter-spacing: 0.04em; text-transform: uppercase; }
-.frame__qa-dot { width: 0.55rem; height: 0.55rem; border: 1.5px solid currentColor; transition: background 0.25s, scale 0.35s var(--e-out); }
-.frame__qa[aria-pressed='true'] .frame__qa-dot { background: var(--c-red); border-color: var(--c-red); scale: 1.2; }
 .frame__cv { font-family: var(--f-mono); font-size: var(--t-mono); letter-spacing: 0.04em; text-transform: uppercase; }
 .frame__menu { display: none; font-weight: 500; font-size: var(--t-s); padding: 0.75rem 0; }
 @media (max-width: 767px) {

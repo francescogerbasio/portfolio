@@ -5,6 +5,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, isTouch, prefersReducedMotion, ease } from '../engine';
+import { headerLens } from './headerLens';
 
 const lum = (hex: string) => {
   const c = hex.replace('#', '').match(/../g)!.map((h) => {
@@ -48,11 +49,12 @@ export const lens = () => onPage(() => {
 
   // Layout is read here only (init, fonts, debounced resize), never inside the per-frame tick.
   const anchor = stage.querySelector<HTMLElement>('[data-lens-anchor]');
-  const box = { w: 0, h: 0, hx: 0, hy: 0 };
+  const box = { w: 0, h: 0, hx: 0, hy: 0, left: 0, top: 0 };
   const layout = () => {
     const s = stage.getBoundingClientRect();
     const a = anchor?.getBoundingClientRect();
     box.w = stage.clientWidth; box.h = stage.clientHeight;
+    box.left = s.left; box.top = s.top + scrollY; // document offset, for the header lens
     // Start over "Gerbasio": the first frame after the loader is the screenshot frame.
     box.hx = a ? a.left - s.left + a.width * 0.62 : s.width * 0.6;
     box.hy = a ? a.top - s.top + a.height * 0.5 : s.height * 0.6;
@@ -69,7 +71,8 @@ export const lens = () => onPage(() => {
   let resizeCall: gsap.core.Tween | undefined;
   const onResize = () => { resizeCall?.kill(); resizeCall = gsap.delayedCall(0.15, remeasure); };
   addEventListener('resize', onResize);
-  const unbind = () => { alive = false; resizeCall?.kill(); removeEventListener('resize', onResize); };
+  const header = headerLens();
+  const unbind = () => { alive = false; resizeCall?.kill(); removeEventListener('resize', onResize); header.destroy(); };
 
   let full = false;
   const diag = () => Math.hypot(box.w, box.h);
@@ -78,6 +81,7 @@ export const lens = () => onPage(() => {
     stage.style.setProperty('--lx', `${x}px`);
     stage.style.setProperty('--ly', `${y}px`);
     stage.style.setProperty('--lr', `${r}px`);
+    header.set(x + box.left, y + box.top - scrollY, r);
     if (ring) gsap.set(ring, { x, y, scale: Math.min(r / R(), 1.0001), autoAlpha: full || r < 4 ? 0 : 1 });
   };
 

@@ -105,7 +105,6 @@ const checks = ['Fonts', 'Images', 'Strings', 'Layout', 'Locale it-IT', 'Locale 
         {nav.map((n) => (
           <a href={href(n.path)} aria-current={current === n.path ? 'page' : undefined}><span class="roll"><span>{n.label}</span><span aria-hidden="true">{n.label}</span></span></a>
         ))}
-        <button class="frame__qa" type="button" aria-pressed="false" data-qa-toggle title="Show string keys, lengths and sizes"><span class="frame__qa-dot" aria-hidden="true"></span><span class="roll"><span>QA pass</span><span aria-hidden="true">QA pass</span></span></button>
         {site.cv.length > 0 && <button class="frame__cv" popovertarget="cv" type="button"><span class="roll"><span>CV ↓</span><span aria-hidden="true">CV ↓</span></span></button>}
       </nav>
       <button class="frame__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
