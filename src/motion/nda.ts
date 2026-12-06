@@ -178,6 +178,25 @@ export const nda = () => onPage(() => {
 
   // Countdown to an announcement.
   const timed = [...document.querySelectorAll<HTMLElement>('[data-reveal-at]')];
+  const pending = new Set<HTMLElement>();
+  const retryAt = new Map<HTMLElement, number>();
+  const announce = (row: HTMLElement, p: Payload) => {
+    row.classList.add('is-revealed');
+    const t = row.querySelector<HTMLElement>('[data-reveal-title]');
+    if (t) { const inner = document.createElement('span'); t.replaceChildren(inner); decode(inner, p.title); }
+    const s = row.querySelector<HTMLElement>('[data-reveal-studio]');
+    if (s) s.textContent = p.studio;
+    const role = row.querySelector<HTMLElement>('.credit__role');
+    if (role) role.textContent = 'Italian LQA · Credited';
+    row.dataset.previewLabel = `${p.title} · ${p.studio}`;
+    delete row.dataset.previewBlur;
+    if (p.image) {
+      row.dataset.preview = p.image;
+      const thumb = row.querySelector<HTMLImageElement>('.credit__thumb');
+      if (thumb) { thumb.src = p.image; thumb.classList.remove('credit__thumb--blur'); }
+    }
+    if (p.href) linkRow(row, p.href);
+  };
   if (timed.length) {
     const pad = (n: number) => String(n).padStart(2, '0');
     const tick = () => {
@@ -185,17 +204,17 @@ export const nda = () => onPage(() => {
         const left = new Date(row.dataset.revealAt!).getTime() - Date.now();
         const out = row.querySelector<HTMLElement>('[data-countdown]');
         if (left <= 0) {
-          if (!row.classList.contains('is-revealed')) {
-            row.classList.add('is-revealed');
-            const t = row.querySelector<HTMLElement>('[data-reveal-title]');
-            if (t) { const inner = document.createElement('span'); t.replaceChildren(inner); decode(inner, t.dataset.revealTitle!); }
-            const s = row.querySelector<HTMLElement>('[data-reveal-studio]');
-            if (s) s.textContent = s.dataset.revealStudio!;
-            const role = row.querySelector<HTMLElement>('.credit__role');
-            if (role) role.textContent = 'Italian LQA · Credited';
-            row.dataset.previewLabel = `${t?.dataset.revealTitle} · ${s?.dataset.revealStudio}`;
-            delete row.dataset.previewBlur;
-            if (row.dataset.revealHref) linkRow(row, row.dataset.revealHref);
+          // The announcement only exists in builds made on or after the date: fetch it, and retry
+          // every minute until the rebuild that publishes it is live.
+          if (!row.classList.contains('is-revealed') && !pending.has(row) && Date.now() >= (retryAt.get(row) ?? 0)) {
+            pending.add(row);
+            fetch(row.dataset.revealSrc!).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+              .then((p: Payload) => announce(row, p))
+              .catch(() => {
+                retryAt.set(row, Date.now() + 60_000);
+                if (out) out.textContent = 'any minute now';
+              })
+              .finally(() => pending.delete(row));
           }
           continue;
         }
