@@ -36,7 +36,7 @@ function splitTween(el: HTMLElement, isIntro: boolean) {
       const targets = type === 'lines' ? self.lines : type === 'words' ? self.words : self.chars;
       // Snap to spec: text lands from below with a slight horizontal offset, then locks.
       s.tween = gsap.from(targets, {
-        yPercent: 110,
+        yPercent: 120,
         x: type === 'chars' ? 0 : 6,
         duration: durations[type],
         stagger: staggers[type],
