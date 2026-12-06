@@ -86,7 +86,7 @@ const checks = ['Fonts', 'Images', 'Strings', 'Layout', 'Locale it-IT', 'Locale 
       <div>
         <div class="loader__row">
           <span class="loader__label" data-loader-out>Running QA pass</span>
-          <span class="loader__count" data-loader-out data-loader-count>000</span>
+          <span class="loader__count" data-loader-out aria-hidden="true" data-loader-count>000</span>
         </div>
         <div class="loader__bar" data-loader-bar></div>
       </div>
@@ -125,7 +125,7 @@ const checks = ['Fonts', 'Images', 'Strings', 'Layout', 'Locale it-IT', 'Locale 
       </div>
       <ul class="menu__links">
         {nav.map((n, i) => (
-          <li><a href={href(n.path)} aria-current={current === n.path ? 'page' : undefined}><span class="mono">0{i + 1}</span>{n.label}</a></li>
+          <li><a href={href(n.path)} data-ticket={n.label} aria-current={current === n.path ? 'page' : undefined}><span class="mono">0{i + 1}</span>{n.label}</a></li>
         ))}
       </ul>
       <div class="menu__foot">
