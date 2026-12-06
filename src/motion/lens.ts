@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, isTouch, prefersReducedMotion, ease } from '../engine';
 import { headerLens } from './headerLens';
+import { whenSettled } from './settle';
 
 const lum = (hex: string) => {
   const c = hex.replace('#', '').match(/../g)!.map((h) => {
@@ -36,10 +37,7 @@ function measure(stage: HTMLElement) {
   });
 }
 
-// The loader runs on first load only; it's removed on client navigation and hidden on revisits.
-const loaderShown = () => { const l = document.getElementById('loader'); return Boolean(l && !l.hidden); };
-
-export const lens = () => onPage(() => {
+export const lens = () => onPage(({ intro }) => {
   const stage = document.querySelector<HTMLElement>('[data-lens-stage]');
   if (!stage) return;
   const ring = stage.querySelector<HTMLElement>('[data-lens-ring]');
@@ -140,8 +138,10 @@ export const lens = () => onPage(() => {
   };
 
   // Grow in after the intro, so the lens arrives as the second beat.
+  // Grow in as the second beat, once the name has stopped moving (first load, reload or a click).
   const grow = { v: 0 };
-  gsap.to(grow, { v: 1, duration: 1.1, ease: ease.out, delay: touch ? 2.2 : loaderShown() ? 1.6 : 0.6 });
+  let growTween: gsap.core.Tween | undefined;
+  const cancelSettle = whenSettled(stage, intro, () => { growTween = gsap.to(grow, { v: 1, duration: 1.1, ease: ease.out, delay: 0.2 }); });
   setVars(pos.x, pos.y, 0);
 
   const st = ScrollTrigger.create({
@@ -154,6 +154,7 @@ export const lens = () => onPage(() => {
     document.documentElement.classList.remove('lens-full');
     gsap.ticker.remove(tick);
     unbind();
+    cancelSettle(); growTween?.kill();
     toggle?.removeEventListener('click', onToggle);
   };
 });
