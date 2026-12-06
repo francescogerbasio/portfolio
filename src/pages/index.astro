@@ -5,7 +5,8 @@ import HeroLayer from '../components/HeroLayer.astro';
 import { credited, workedOn, creditedCount, workedCount, cases, href, site } from '../data/site';
 import '../styles/home.css';
 
-const images = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.webp', { eager: true });
+// Case-study covers are unused here (project tiles use the case screens); keep them out of the bundle.
+const images = import.meta.glob<{ default: ImageMetadata }>(['../assets/images/*.webp', '!**/{AbruzzoExperience,CinesCallao,DicarlobusRedesign,QuickCheckout,Spiderman}.webp'], { eager: true });
 const img = (name: string) => images[`../assets/images/${name}.webp`].default;
 
 const rows = await Promise.all(
@@ -14,7 +15,9 @@ const rows = await Promise.all(
     return { ...c, preview };
   }),
 );
-const years = new Date().getFullYear() - new Date(site.designSince).getFullYear();
+// Whole years since the start month (build time; the site rebuilds on every deploy).
+const since = new Date(site.designSince), now = new Date();
+const years = now.getFullYear() - since.getFullYear() - (now.getMonth() < since.getMonth() ? 1 : 0);
 const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date(d));
 ---
 <Base path="" description={`Francesco Gerbasio designs apps and tests game localization in Italian. UX/UI designer and LQA tester in Madrid: ${workedCount} games tested, ${creditedCount} credited.`}>
@@ -47,7 +50,7 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
             </span>
             <span class="credit__studio" data-nda-studio><span class="redact redact--s" aria-hidden="true"></span><span class="sr-only">Studio under NDA</span></span>
             <span class="credit__role mono">Italian LQA · Credited</span>
-            <span class="credit__year mono">{c.year}</span>
+            <span class="credit__year mono"></span>
             <button class="credit__unlock" type="button" data-nda-open aria-haspopup="dialog"><span class="credit__lock" aria-hidden="true"></span>Unlock</button>
           </li>
         ) : c.reveal ? (

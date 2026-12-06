@@ -15,7 +15,7 @@ export function getStaticPaths() {
   return credited.filter((c) => c.nda).map((c) => ({ params: { id: c.nda!.id } }));
 }
 
-type Secret = { id: string; title: string; studio: string; href?: string; image?: string };
+type Secret = { id: string; title: string; studio: string; year?: number; href?: string; image?: string };
 
 async function secrets(): Promise<Secret[]> {
   const env = import.meta.env.NDA_CREDITS ?? process.env.NDA_CREDITS;
@@ -30,8 +30,12 @@ export const GET: APIRoute = async ({ params }) => {
   const keys = String(import.meta.env.NDA_KEYS ?? process.env.NDA_KEYS ?? '')
     .split(',').map((k) => k.trim()).filter((k) => /^[0-9a-f]{64}$/i.test(k));
   const s = (await secrets()).find((x) => x.id === params.id);
+  // A deploy without the secrets still builds, but the credit can never be unlocked: say so loudly.
+  if ((!s || !keys.length) && (process.env.GITHUB_ACTIONS || process.env.NETLIFY)) {
+    console.warn(`\n⚠ NDA credit "${params.id}" ships LOCKED: ${!s ? 'NDA_CREDITS' : 'NDA_KEYS'} is missing or invalid in this CI environment (GitHub repo secrets / Netlify env vars).\n`);
+  }
   const blobs = !s ? [] : await Promise.all(keys.map(async (k) => {
-    const plain = new TextEncoder().encode(JSON.stringify({ title: s.title, studio: s.studio, href: s.href, image: s.image }));
+    const plain = new TextEncoder().encode(JSON.stringify({ title: s.title, studio: s.studio, year: s.year, href: s.href, image: s.image }));
     const key = await crypto.subtle.importKey('raw', hex(k), 'AES-GCM', false, ['encrypt']);
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));

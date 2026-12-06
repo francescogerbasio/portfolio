@@ -10,7 +10,9 @@ export const menu = () => onPage(() => {
   const links = () => [...panel.querySelectorAll<HTMLElement>('a, button')];
   const quick = prefersReducedMotion();
 
+  let closing: gsap.core.Tween | undefined;
   const open = () => {
+    closing?.kill(); // reopening mid-close must not let the close hide the panel
     panel.hidden = false;
     openBtn.setAttribute('aria-expanded', 'true');
     stopScroll();
@@ -22,7 +24,7 @@ export const menu = () => onPage(() => {
   const close = (restore = true) => {
     if (panel.hidden) return;
     openBtn.setAttribute('aria-expanded', 'false');
-    gsap.to(panel, { clipPath: 'inset(0% 0% 100% 0%)', duration: quick ? 0.01 : 0.55, ease: ease.inOut, onComplete: () => { panel.hidden = true; } });
+    closing = gsap.to(panel, { clipPath: 'inset(0% 0% 100% 0%)', duration: quick ? 0.01 : 0.55, ease: ease.inOut, onComplete: () => { panel.hidden = true; } });
     startScroll();
     if (restore) openBtn.focus();
   };

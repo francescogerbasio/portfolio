@@ -43,6 +43,6 @@ export const creditsPreview = () => onPage(() => {
   list.addEventListener('pointerleave', hide);
   addEventListener('pointermove', move);
   list.querySelectorAll<HTMLElement>('[data-preview]').forEach((r) => { const i = new Image(); i.src = r.dataset.preview!; });
-  const off = onScroll(() => { if (!list.contains(document.elementFromPoint(px, py))) hide(); });
+  const off = onScroll(() => { if (currentRow && !list.contains(document.elementFromPoint(px, py))) hide(); });
   return () => { removeEventListener('pointermove', move); off(); };
 });

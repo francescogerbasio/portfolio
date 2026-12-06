@@ -35,6 +35,7 @@ jobs:
         env:
           # NDA_KEYS: PBKDF2 keys of the accepted passwords, comma-separated. NDA_CREDITS: the
           # encrypted credit source. Both from scripts/nda-secret.mjs, stored as repo secrets.
+          # The Netlify production build needs the same two values as site env vars.
           # Without it the NDA credit ships locked with no way to unlock.
           NDA_KEYS: ${{ secrets.NDA_KEYS }}
           NDA_CREDITS: ${{ secrets.NDA_CREDITS }}

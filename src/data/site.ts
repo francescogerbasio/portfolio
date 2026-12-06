@@ -1,6 +1,6 @@
 // Every visible string of the redesign lives here (case studies: cases.json, fun page: travel/music/games.ts).
 // Assumptions (owner to confirm): single light theme; the NDA credit and its link are not shown;
-// the unannounced Bandai Namco title stays redacted until a build after its release date.
+// the unannounced Bandai Namco title is revealed in the browser at reveal.at (its title ships in the HTML).
 import casesJson from './cases.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -57,7 +57,7 @@ export type Credit = {
 // Credited in-game: Italian Localization QA.
 export const credited: Credit[] = [
   // NDA: title, studio, link and cover come only from the NDA_CREDITS build secret.
-  { title: 'Under NDA', studio: '', year: 2025, nda: { id: 'c1' } },
+  { title: 'Under NDA', studio: '', year: 0, nda: { id: 'c1' } }, // year ships inside the payload too
   { title: 'Kiln', studio: 'Double Fine Productions', year: 2026, href: 'https://www.doublefine.com/games/kiln', cover: 'Kiln' },
   { title: 'Dead Take', studio: 'Surgent Studios', year: 2025, href: 'https://www.surgentstudios.com/projects/dead-take', cover: 'DeadTake' },
   {
