@@ -11,7 +11,8 @@ export default defineConfig({
   base: isGitHubPages ? '/portfolio/' : '/',
   compressHTML: true,
   output: 'static',
-  integrations: [svelte(), sitemap()],
+  // build.format 'file' emits /about.html; match the canonicals.
+  integrations: [svelte(), sitemap({ serialize: (item) => ({ ...item, url: item.url.replace(/([^/])$/, '$1.html') }) })],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: {
     format: 'file',
