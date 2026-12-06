@@ -6,6 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, isTouch, prefersReducedMotion, ease } from '../engine';
 import { headerLens } from './headerLens';
+import { whenSettled } from './settle';
 
 const TEXT = 'h1, h2, h3, p, dd, [data-qa]';
 const COPY = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'marginTop', 'marginBottom', 'marginLeft', 'maxWidth', 'textIndent', 'textWrap', 'gridColumn'] as const;
@@ -120,25 +121,14 @@ export const inspect = () => onPage(({ intro }) => {
       header.set(pos.x + box.left, pos.y + box.top - scrollY, size.r);
       gsap.set(ring, { x: pos.x, y: pos.y, scale: size.r / R(), autoAlpha: size.r > 4 ? 1 : 0 });
     };
-    // Arrive only once the head's own text has finished animating in, so the twin never shows
-    // finished copy over text still moving. The intro timeline only holds the callbacks that start
-    // those tweens (it completes the instant it plays), so wait on the tweens themselves.
-    // Polled rather than awaited: a font load or resize can re-split the title mid-intro (killing
-    // its tween and starting a new one), and a killed tween's promise never settles.
-    const settling = (t: gsap.core.Animation) => !t.paused() && t.repeat() >= 0 && t.totalProgress() < 1;
+    // Arrive only once the head's text has stopped moving (see settle.ts).
     let growTween: gsap.core.Tween | undefined;
-    let poll: gsap.core.Tween | undefined;
-    const check = () => {
-      if (!alive) return;
-      if (gsap.getTweensOf([host, ...host.querySelectorAll('*')]).some(settling)) { poll = gsap.delayedCall(0.1, check); return; }
-      growTween = gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 0.3 });
-    };
-    intro.then(() => { if (alive) poll = gsap.delayedCall(0.05, check); });
+    const cancelSettle = whenSettled(host, intro, () => { growTween = gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 0.3 }); });
     const st = ScrollTrigger.create({ trigger: host, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)) });
     if (st.isActive) gsap.ticker.add(tick);
     off.push(() => {
       gsap.ticker.remove(tick);
-      alive = false; resizeCall?.kill(); poll?.kill(); growTween?.kill();
+      alive = false; resizeCall?.kill(); cancelSettle(); growTween?.kill();
       removeEventListener('resize', onResize);
       twin.remove(); ring.remove();
     });
