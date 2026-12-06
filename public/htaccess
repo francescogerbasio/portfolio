@@ -19,9 +19,9 @@
     ExpiresByType image/jpeg                        "access plus 30 days"
 
     # Fonts — immutable
-    ExpiresByType font/woff2                        "access plus 1 year"
-    ExpiresByType font/woff                         "access plus 1 year"
-    ExpiresByType application/font-woff2            "access plus 1 year"
+    ExpiresByType font/woff2                        "access plus 30 days"
+    ExpiresByType font/woff                         "access plus 30 days"
+    ExpiresByType application/font-woff2            "access plus 30 days"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -43,10 +43,7 @@
         Header append Cache-Control "immutable"
     </FilesMatch>
 
-    # Immutable flag for woff2 fonts
-    <FilesMatch "\.(woff2|woff)$">
-        Header append Cache-Control "immutable"
-    </FilesMatch>
+    # Fonts live unhashed in /fonts: cached 30 days, not immutable (matches _headers)
 </IfModule>
 
 # Enable gzip compression for text assets

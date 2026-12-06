@@ -6,7 +6,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-HTML_FILES = list(DIST.glob("*.html"))
+HTML_FILES = list(DIST.rglob("*.html"))
 
 SRC_RE = re.compile(r'(?:src|href)="([^"]+)"')
 SRCSET_RE = re.compile(r'srcset="([^"]+)"')
