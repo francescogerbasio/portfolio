@@ -15,10 +15,12 @@ const year = new Date().getFullYear();
       {site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
-    <div class="foot__col">
-      <h2 class="mono">CV</h2>
-      {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">{c.label}, PDF</a>)}
-    </div>
+    {site.cv.length > 0 && (
+      <div class="foot__col">
+        <h2 class="mono">CV</h2>
+        {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">{c.label}, PDF</a>)}
+      </div>
+    )}
     <div class="foot__col">
       <h2 class="mono">Inspect</h2>
       <button class="qa-toggle" type="button" aria-pressed="false" data-qa-toggle>

@@ -105,15 +105,17 @@ const checks = ['Fonts', 'Images', 'Strings', 'Layout', 'Locale it-IT', 'Locale 
           <a href={href(n.path)} aria-current={current === n.path ? 'page' : undefined}><span class="roll"><span>{n.label}</span><span aria-hidden="true">{n.label}</span></span></a>
         ))}
         <button class="frame__qa" type="button" aria-pressed="false" data-qa-toggle title="Show string keys, lengths and sizes"><span class="frame__qa-dot" aria-hidden="true"></span><span class="roll"><span>QA pass</span><span aria-hidden="true">QA pass</span></span></button>
-        <button class="frame__cv" popovertarget="cv" type="button"><span class="roll"><span>CV ↓</span><span aria-hidden="true">CV ↓</span></span></button>
+        {site.cv.length > 0 && <button class="frame__cv" popovertarget="cv" type="button"><span class="roll"><span>CV ↓</span><span aria-hidden="true">CV ↓</span></span></button>}
       </nav>
       <button class="frame__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
     </header>
 
-    <div class="cv" id="cv" popover>
-      <p class="mono">Open CV in</p>
-      {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">{c.label} <span class="mono">PDF</span></a>)}
-    </div>
+    {site.cv.length > 0 && (
+      <div class="cv" id="cv" popover>
+        <p class="mono">Open CV in</p>
+        {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">{c.label} <span class="mono">PDF</span></a>)}
+      </div>
+    )}
 
     <nav class="menu" id="menu" aria-label="Menu" hidden data-menu>
       <div class="menu__top">
