@@ -5,6 +5,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, isTouch, prefersReducedMotion, ease } from '../engine';
+import { headerLens } from './headerLens';
 
 const TEXT = 'h1, h2, h3, p, dd, [data-qa]';
 const COPY = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'marginTop', 'marginBottom', 'marginLeft', 'maxWidth', 'textIndent', 'textWrap', 'gridColumn'] as const;
@@ -60,10 +61,14 @@ function twinOf(host: HTMLElement) {
   return twin;
 }
 
-export const inspect = () => onPage(() => {
+export const inspect = () => onPage(({ intro }) => {
   if (isTouch() || prefersReducedMotion()) return;
   const off: (() => void)[] = [];
-  document.querySelectorAll<HTMLElement>('[data-inspect]').forEach((host) => {
+  const hosts = [...document.querySelectorAll<HTMLElement>('[data-inspect]')];
+  if (!hosts.length) return;
+  const header = headerLens();
+  off.push(() => header.destroy());
+  hosts.forEach((host) => {
     let twin = twinOf(host);
     host.append(twin);
     const ring = document.createElement('div');
@@ -71,12 +76,17 @@ export const inspect = () => onPage(() => {
     ring.setAttribute('aria-hidden', 'true');
     ring.innerHTML = '<span class="mono">QA</span>';
     host.append(ring);
-    const box = { w: host.clientWidth, h: host.clientHeight };
+    const box = { w: 0, h: 0, left: 0, top: 0 };
+    const measure = () => {
+      const r = host.getBoundingClientRect();
+      box.w = host.clientWidth; box.h = host.clientHeight; box.left = r.left; box.top = r.top + scrollY;
+    };
+    measure();
     let alive = true;
     const sync = () => {
       if (!alive) return;
       twin.remove(); ring.remove(); twin = twinOf(host); host.append(twin, ring);
-      box.w = host.clientWidth; box.h = host.clientHeight;
+      measure();
     };
     document.fonts.ready.then(sync);
     let resizeCall: gsap.core.Tween | undefined;
@@ -107,9 +117,12 @@ export const inspect = () => onPage(() => {
       host.style.setProperty('--lx', `${pos.x}px`);
       host.style.setProperty('--ly', `${pos.y}px`);
       host.style.setProperty('--lr', `${size.r}px`);
+      header.set(pos.x + box.left, pos.y + box.top - scrollY, size.r);
       gsap.set(ring, { x: pos.x, y: pos.y, scale: size.r / R(), autoAlpha: size.r > 4 ? 1 : 0 });
     };
-    gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 1.4 });
+    // Arrive only after the head's own intro has finished, so the twin never shows finished text
+    // over copy that is still animating in.
+    intro.then(() => { if (alive) gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 0.3 }); });
     const st = ScrollTrigger.create({ trigger: host, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)) });
     if (st.isActive) gsap.ticker.add(tick);
     off.push(() => {

@@ -46,12 +46,15 @@
 .hero__stage.is-full .hero__surface .hero__hint { visibility: hidden; }
 .hero__stage.is-full .hero__surface .btn[aria-pressed='true'] { background: var(--c-qa-ink); border-color: var(--c-qa-ink); color: var(--c-ink); }
 .hero__stage.is-full .hero__surface .btn[aria-pressed='true'] .btn__fill { background: var(--c-red); } /* ink on red stays legible when filled */
-.qa-ghost { visibility: hidden; }
+/* The QA layer's copy of the Inspect control is the same button, inverted: under the lens the
+   control reads as inspected instead of disappearing (clicks fall through to the real one). */
+.hero__qa .hero__inspect .btn { border-color: var(--c-qa-ink); color: var(--c-qa-ink); }
+.hero__qa .hero__hint { color: var(--c-qa-muted); }
 .hero__fact .qa-tag { display: none; } /* overprinted the role line under the lens */
 .hero__qa [data-text]::before { content: attr(data-text); }
 
 /* QA layer furniture */
-.hero__qa .hero__line { outline: 1px dashed var(--c-red); outline-offset: 0; }
+.hero__qa .hero__line { outline: 1px dashed var(--c-red); outline-offset: 0; padding-right: 0.07em; } /* room for the last round glyph's overshoot past its advance */
 .hero__qa .hero__line::before, .hero__qa .hero__line::after { /* cap height and baseline */
   content: ''; position: absolute; left: -100vw; right: -100vw; height: 1px; background: rgb(255 46 77 / 0.55);
 }
@@ -153,8 +156,8 @@ html:not(.motion) .lens { display: none; }
   .credit:hover::before { scale: 1 1; }
   .credit:hover .credit__arrow { translate: 3px -3px; }
 }
-.credit:focus-within .credit__title { translate: 1em 0; }
-.credit:focus-within::before { scale: 1 1; }
+.credit:has(.credit__link:focus-visible) .credit__title { translate: 1em 0; }
+.credit:has(.credit__link:focus-visible)::before { scale: 1 1; }
 .credit__thumb { display: none; }
 /* Touch tablets: no hover preview, so covers sit inline at the row start (phones restack below). */
 @media (min-width: 768px) and (hover: none), (min-width: 768px) and (pointer: coarse) {

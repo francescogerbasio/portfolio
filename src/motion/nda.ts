@@ -146,7 +146,8 @@ export const nda = () => onPage(() => {
         // The Unlock button was replaced; land focus on the revealed credit instead of <body>.
         // After the browser's own focus restore (to the removed Unlock button, so <body>).
         const target = current?.querySelector<HTMLElement>('.credit__link') ?? current?.querySelector<HTMLElement>('[data-nda-title]');
-        requestAnimationFrame(() => target?.focus());
+        // No focus ring: the user just unlocked it, so it shouldn't look selected.
+        requestAnimationFrame(() => target?.focus({ focusVisible: false } as FocusOptions));
       } else {
         const msg = error.textContent;
         error.textContent = '';
