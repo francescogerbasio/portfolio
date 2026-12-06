@@ -106,17 +106,17 @@
      {
       "phase": "Define",
       "name": "Jobs to be done",
-      "body": "Synthesised research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job."
+      "body": "Synthesized research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job."
      },
      {
       "phase": "Explore",
       "name": "8 information architectures",
-      "body": "Low-fidelity IA sketches evaluated through heuristic review. Discarded movie-first nav in favour of dual entry, browse by film OR by showtime."
+      "body": "Low-fidelity IA sketches evaluated through heuristic review. Discarded movie-first nav in favor of dual entry, browse by film OR by showtime."
      },
      {
       "phase": "Build",
       "name": "Component system first",
-      "body": "Built an atomic design system in Figma before any screens. Tokens for spacing, type, and colour ensured any change cascaded across 40+ artboards. WCAG AA contrast ratios baked into every token. Touch targets audited against 44×44px minimum. Screen reader labels planned for every interactive element."
+      "body": "Built an atomic design system in Figma before any screens. Tokens for spacing, type, and color ensured any change cascaded across 40+ artboards. WCAG AA contrast ratios baked into every token. Touch targets audited against 44×44px minimum. Screen reader labels planned for every interactive element."
      },
      {
       "phase": "Multilingual",
@@ -160,7 +160,7 @@
     },
     {
      "num": "Ticket",
-     "desc": "Digital ticket redesign prioritises scannability and trust signals, timestamps, QR codes, and clear seat info"
+     "desc": "Digital ticket redesign prioritizes scannability and trust signals, timestamps, QR codes, and clear seat info"
     },
     {
      "num": "AA",
@@ -228,11 +228,11 @@
    },
    {
     "num": "2",
-    "desc": "Direct competitors analysed, Airbnb Experiences and Abruzzocosafare"
+    "desc": "Direct competitors analyzed, Airbnb Experiences and Abruzzocosafare"
    },
    {
     "num": "1",
-    "desc": "Platform centralising what was scattered across dozens of sites and social pages"
+    "desc": "Platform centralizing what was scattered across dozens of sites and social pages"
    }
   ],
   "sections": [
@@ -240,8 +240,8 @@
     "tag": "Problem",
     "heading": "Abruzzo has a lot to offer. None of it is easy to find.",
     "body": [
-     "As someone from Abruzzo, I have watched the region's experiences stay invisible online while Tuscany and the Amalfi Coast dominate every travel app. Events, activities, and local experiences are scattered across municipal websites, Facebook groups, WhatsApp chats, and niche organiser pages. For tourists, that means missed opportunities. For locals, it means never knowing what is happening in their own backyard.",
-     "The goal was a single platform connecting tourists, residents, and local businesses, centralising discovery without flattening the character of the region into a generic travel feed."
+     "As someone from Abruzzo, I have watched the region's experiences stay invisible online while Tuscany and the Amalfi Coast dominate every travel app. Events, activities, and local experiences are scattered across municipal websites, Facebook groups, WhatsApp chats, and niche organizer pages. For tourists, that means missed opportunities. For locals, it means never knowing what is happening in their own backyard.",
+     "The goal was a single platform connecting tourists, residents, and local businesses, centralizing discovery without flattening the character of the region into a generic travel feed."
     ],
     "insights": [],
     "steps": [],
@@ -257,15 +257,15 @@
     "insights": [
      {
       "title": "Scattered information",
-      "body": "Finding events meant checking multiple websites, social media pages, and organiser platforms separately. No single source of truth existed for what is actually happening."
+      "body": "Finding events meant checking multiple websites, social media pages, and organizer platforms separately. No single source of truth existed for what is actually happening."
      },
      {
       "title": "Missed opportunities",
-      "body": "Without a centralised source, both locals and tourists regularly miss events they would have attended. The problem is not interest, it is visibility."
+      "body": "Without a centralized source, both locals and tourists regularly miss events they would have attended. The problem is not interest, it is visibility."
      },
      {
       "title": "Invisible local businesses",
-      "body": "Small operators and event organisers had no scalable way to reach an audience. Word of mouth and Facebook posts were the primary distribution channels."
+      "body": "Small operators and event organizers had no scalable way to reach an audience. Word of mouth and Facebook posts were the primary distribution channels."
      },
      {
       "title": "Three distinct user needs",
@@ -284,12 +284,12 @@
     "steps": [
      {
       "phase": "Identity",
-      "name": "Colours from the Abruzzo flag",
+      "name": "Colors from the Abruzzo flag",
       "body": "The visual identity was grounded directly in Abruzzo's regional flag, not a generic travel palette. Green and white with red accents. The design immediately communicates where it belongs."
      },
      {
       "phase": "Structure",
-      "name": "Centralised discovery",
+      "name": "Centralized discovery",
       "body": "Events, activities, and local businesses in one feed. Filterable by category, date, and location, so both a tourist planning a weekend and a local checking what is on tonight find what they need."
      },
      {
@@ -347,7 +347,7 @@
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organisers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian, English, and German would ensure no truncation or cultural misalignment."
+    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organizers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian, English, and German would ensure no truncation or cultural misalignment."
    ]
   },
   "proto": {
@@ -448,7 +448,7 @@
      },
      {
       "title": "Accessibility failures",
-      "body": "The existing interface failed WCAG AA on contrast, touch target size, and screen reader labelling, alienating a significant user base."
+      "body": "The existing interface failed WCAG AA on contrast, touch target size, and screen reader labeling, alienating a significant user base."
      }
     ],
     "steps": [],
@@ -464,7 +464,7 @@
      {
       "phase": "Brand",
       "name": "Extracting identity from nothing",
-      "body": "Built a colour system, type hierarchy, and iconography language from scratch, rooted in the amber and terracotta palette of Abruzzo's landscape. Starting from the one asset Dicarlobus owned: the name."
+      "body": "Built a color system, type hierarchy, and iconography language from scratch, rooted in the amber and terracotta palette of Abruzzo's landscape. Starting from the one asset Dicarlobus owned: the name."
      },
      {
       "phase": "Structure",
@@ -479,7 +479,7 @@
      {
       "phase": "Accessibility",
       "name": "WCAG AA from the token level",
-      "body": "Rebuilt colour system with contrast ratios baked into design tokens. Every touch target audited against 44×44px minimum. Screen reader labels reviewed on every element. Colour never used as the only indicator."
+      "body": "Rebuilt color system with contrast ratios baked into design tokens. Every touch target audited against 44×44px minimum. Screen reader labels reviewed on every element. Color never used as the only indicator."
      }
     ],
     "media": [
@@ -506,7 +506,7 @@
    }
   ],
   "results": {
-   "headline": "From generic template to recognisable brand. Built from the ground up.",
+   "headline": "From generic template to recognizable brand. Built from the ground up.",
    "items": [
     {
      "num": "0→1",
@@ -658,7 +658,7 @@
      {
       "phase": "Accessibility",
       "name": "Kiosk-specific constraints",
-      "body": "Large touch targets (minimum 44×44px, ideally larger for public screens), high contrast for bright retail environments, and clear error states that do not rely on colour alone. Every screen was designed with these constraints in mind."
+      "body": "Large touch targets (minimum 44×44px, ideally larger for public screens), high contrast for bright retail environments, and clear error states that do not rely on color alone. Every screen was designed with these constraints in mind."
      }
     ],
     "media": [
@@ -697,7 +697,7 @@
     },
     {
      "num": "2",
-     "desc": "Countries studied to ground decisions in real behaviour"
+     "desc": "Countries studied to ground decisions in real behavior"
     },
     {
      "num": "1",
