@@ -14,10 +14,14 @@ const NDA_ITERATIONS = 600_000;
 const [mode] = process.argv.slice(2);
 
 if (mode === 'key') {
+  if (!process.stdin.isTTY) { console.error('needs an interactive terminal: run it in a normal terminal window'); process.exit(1); }
   const rl = createInterface({ input: process.stdin, output: process.stderr, terminal: true });
   rl._writeToOutput = () => {}; // don't echo the password
   process.stderr.write('Password: ');
+  let answered = false;
+  rl.on('close', () => { if (!answered) { console.error('\nno password entered'); process.exit(1); } });
   rl.question('', (pw) => {
+    answered = true;
     rl.close();
     process.stderr.write('\n');
     if (!pw) { console.error('empty password'); process.exit(1); }
