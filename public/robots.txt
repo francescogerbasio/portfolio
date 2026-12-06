@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /cs-*.html
-Disallow: /case-study-overlays.html
 
-Sitemap: https://gerbas.io/sitemap.xml
+Sitemap: https://gerbas.io/sitemap-index.xml
