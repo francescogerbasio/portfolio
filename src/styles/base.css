@@ -56,9 +56,10 @@ html.lenis, html.lenis body { height: auto; }
 .is-booted [data-split], .is-booted [data-reveal] { animation: none; }
 @keyframes failsafe-show { to { visibility: visible; } }
 @media (max-width: 767px) { .motion [data-intro] { visibility: visible; } }
-/* Masks get room for overshoot: tight negative tracking pushes round glyphs (o, e, s) past their advance. */
-.split-line-mask { padding: 0.08em 0.2em 0.14em; margin: -0.08em -0.2em -0.14em; }
-.split-line { padding-bottom: 0.02em; }
+/* Masks get room for overshoot: tight negative tracking pushes round glyphs (o, e, s) past their advance.
+   Flex column prevents adjacent masks' negative vertical margins from collapsing into phantom extra height. */
+[data-split]:has(> .split-line-mask) { display: flex; flex-direction: column; }
+.split-line-mask { padding: 0.08em 0.2em 0.16em; margin: -0.08em -0.2em -0.16em; }
 [data-split] > *, [data-split] > * > * { text-indent: 0; }
 [data-split] > :first-child, [data-split] > :first-child > :first-child { text-indent: inherit; }
 
@@ -76,15 +77,15 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 767px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- Links & buttons (one treatment per role) ---------- */
-/* Nav: letter roll. Markup: <a><span class="roll"><span>Label</span><span aria-hidden>Label</span></span></a> */
+/* Nav: letter roll — 120ms hover-intent delay and softer ease (--e-soft, 0.55s) so grazing links stays calm; focus stays instant. */
 .roll { display: inline-grid; overflow: clip; vertical-align: top; }
-.roll > span { grid-area: 1 / 1; transition: translate 0.5s var(--e-out); }
+.roll > span { grid-area: 1 / 1; transition: translate 0.55s var(--e-soft); }
 .roll > span + span { translate: 0 105%; }
 @media (hover: hover) {
-  :hover > .roll > span { translate: 0 -105%; }
+  :hover > .roll > span { translate: 0 -105%; transition-delay: 120ms; }
   :hover > .roll > span + span { translate: 0 0; }
 }
-:focus-visible > .roll > span { translate: 0 -105%; }
+:focus-visible > .roll > span { translate: 0 -105%; transition-delay: 0s; }
 :focus-visible > .roll > span + span { translate: 0 0; }
 
 /* Inline link: underline at rest that rises into a redline band */
@@ -299,6 +300,7 @@ html.qa [data-qa]::after {
 [data-inspect] { position: relative; overflow-x: clip; }
 .inspect-twin {
   position: absolute; inset: 0; margin: 0 !important; z-index: 2; pointer-events: none;
+  align-content: start;
   background: var(--c-qa); color: var(--c-qa-ink);
   clip-path: circle(var(--lr, 0px) at var(--lx, 50%) var(--ly, 50%));
 }
