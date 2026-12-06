@@ -21,7 +21,11 @@ function splitTween(el: HTMLElement, isIntro: boolean) {
   const type = (el.dataset.split || 'lines') as keyof typeof durations;
   const delay = parseFloat(el.dataset.delay || '0');
   const s = { tween: undefined as gsap.core.Tween | undefined, done: false, requested: false };
+  // aria-label is only valid on headings. Inside a heading that carries the label, hide the pieces;
+  // plain line splits keep words whole, so screen readers read them unchanged.
+  const aria = /^H[1-6]$/.test(el.tagName) ? 'auto' : el.closest('[aria-label]:is(h1,h2,h3,h4,h5,h6)') ? 'hidden' : type === 'lines' ? 'none' : 'auto';
   SplitText.create(el, {
+    aria,
     type: type === 'lines' ? 'lines' : `lines,${type}`,
     mask: 'lines',
     autoSplit: true,
@@ -77,15 +81,16 @@ export function initReveals(root: ParentNode = document) {
   // Phones: above-the-fold intro text paints with the HTML (no loader, LCP stays on first paint).
   const skipIntro = isMobile();
 
+  // Skipped intros get inline visibility so a later rotation past 767px doesn't hide them again.
   root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
     const isIntro = el.hasAttribute('data-intro');
-    if (isIntro && skipIntro) return;
+    if (isIntro && skipIntro) return void gsap.set(el, { visibility: 'visible' });
     const play = splitTween(el, isIntro);
     if (isIntro) intro.add(play, 0);
   });
   root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
     const isIntro = el.hasAttribute('data-intro');
-    if (isIntro && skipIntro) return;
+    if (isIntro && skipIntro) return void gsap.set(el, { visibility: 'visible' });
     const t = blockTween(el, isIntro);
     if (isIntro) intro.add(() => t.play(), 0);
   });

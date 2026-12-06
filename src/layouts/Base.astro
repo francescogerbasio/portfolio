@@ -100,7 +100,7 @@ const checks = ['Fonts', 'Images', 'Strings', 'Layout', 'Locale it-IT', 'Locale 
     </script>
 
     <header class="frame" data-frame>
-      <a class="frame__name" href={base} aria-label={`${site.name}, home`}><span class="roll"><span>Francesco Gerbasio</span><span aria-hidden="true">Francesco Gerbasio</span></span></a>
+      <a class="frame__name" href={base}><span class="roll"><span>Francesco Gerbasio<span class="sr-only">, home</span></span><span aria-hidden="true">Francesco Gerbasio</span></span></a>
       <nav class="frame__nav" aria-label="Main">
         {nav.map((n) => (
           <a href={href(n.path)} aria-current={current === n.path ? 'page' : undefined}><span class="roll"><span>{n.label}</span><span aria-hidden="true">{n.label}</span></span></a>
