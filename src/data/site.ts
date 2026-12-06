@@ -47,11 +47,12 @@ export type Credit = {
   studio: string;
   year: number;
   href?: string;
-  cover?: string; // file in src/assets/images
+  cover?: string; // file in src/assets/images (src/assets/unannounced for credits with `reveal`)
   /** NDA: title, studio, link and cover ship only encrypted (src/pages/nda/[id].json.ts) and unlock with the password. */
   nda?: { id: string };
   /** Unannounced: shown redacted with a countdown; the browser reveals it at this date. */
-  reveal?: { at: string; label: string };
+  /** id names its reveal/<id>.json, which only builds on or after `at`. */
+  reveal?: { id: string; at: string; label: string };
 };
 
 // Credited in-game: Italian Localization QA.
@@ -66,7 +67,7 @@ export const credited: Credit[] = [
     year: 2027,
     href: 'https://www.bandainamcoent.eu',
     cover: 'GundamRogueOrbit',
-    reveal: { at: '2027-03-05T00:00:00+01:00', label: 'Unannounced project' },
+    reveal: { id: 'u1', at: '2027-03-05T00:00:00+01:00', label: 'Unannounced project' },
   },
 ];
 
@@ -92,6 +93,9 @@ export const workedOn: Credit[] = [
 ];
 
 export const creditedCount = credited.length;
+
+/** An unannounced credit ships its title, studio, link and cover only in builds made on or after its date. */
+export const isAnnounced = (c: Credit, now = Date.now()) => !c.reveal || now >= Date.parse(c.reveal.at);
 
 /** Whole years since site.designSince, counted at build time (every deploy rebuilds). */
 export const yearsDesigning = (now = new Date()) => {

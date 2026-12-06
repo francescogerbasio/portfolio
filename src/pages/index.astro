@@ -2,17 +2,28 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HeroLayer from '../components/HeroLayer.astro';
-import { credited, workedOn, creditedCount, workedCount, cases, href, site, yearsDesigning } from '../data/site';
+import { credited, workedOn, creditedCount, workedCount, cases, href, site, yearsDesigning, isAnnounced } from '../data/site';
+import sharp from 'sharp';
+import { readFile } from 'node:fs/promises';
 import '../styles/home.css';
 
 // Case-study covers are unused here (project tiles use the case screens); keep them out of the bundle.
 const images = import.meta.glob<{ default: ImageMetadata }>(['../assets/images/*.webp', '!**/{AbruzzoExperience,CinesCallao,DicarlobusRedesign,QuickCheckout,Spiderman}.webp'], { eager: true });
 const img = (name: string) => images[`../assets/images/${name}.webp`].default;
 
+// Before its date an unannounced credit gets only a 24px, heavily blurred stand-in for its cover,
+// made here at build time: the real image, title, studio and link are not in the build at all.
+// Unannounced covers live in src/assets/unannounced (outside the image import above), so the real
+// file can't reach the build early; after the date pages/reveal/[id].webp.ts serves it.
+const standIn = async (cover: string) =>
+  `data:image/webp;base64,${(await sharp(await readFile(`src/assets/unannounced/${cover}.webp`)).resize({ width: 24 }).blur(3).webp({ quality: 40 }).toBuffer()).toString('base64')}`;
 const rows = await Promise.all(
   credited.map(async (c) => {
-    const preview = !c.nda && c.cover ? (await getImage({ src: img(c.cover), width: 480, format: 'webp' })).src : undefined;
-    return { ...c, preview };
+    const announced = isAnnounced(c);
+    const preview = c.nda || !c.cover ? undefined
+      : c.reveal ? (announced ? href(`reveal/${c.reveal.id}.webp`) : await standIn(c.cover))
+      : (await getImage({ src: img(c.cover), width: 480, format: 'webp' })).src;
+    return { ...c, preview, timed: !announced };
   }),
 );
 const years = yearsDesigning();
@@ -51,13 +62,13 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
             <span class="credit__year mono"></span>
             <button class="credit__unlock" type="button" data-nda-open aria-haspopup="dialog"><span class="credit__lock" aria-hidden="true"></span>Unlock</button>
           </li>
-        ) : c.reveal ? (
-          <li class="credit credit--timed" data-reveal-at={c.reveal.at} data-reveal-href={c.href} data-preview={c.preview} data-preview-blur="1" data-preview-label={c.reveal.label}>
-            <span class="credit__title" data-reveal-title={c.title}>
+        ) : c.timed && c.reveal ? (
+          <li class="credit credit--timed" data-reveal-at={c.reveal.at} data-reveal-src={href(`reveal/${c.reveal.id}.json`)} data-preview={c.preview} data-preview-blur="1" data-preview-label={c.reveal.label}>
+            <span class="credit__title" data-reveal-title>
               <span class="redact" aria-hidden="true"><span class="mono">Unannounced</span></span>
               <span class="sr-only">{c.reveal.label}, revealed on {fmtDate(c.reveal.at)}</span>
             </span>
-            <span class="credit__studio" data-reveal-studio={c.studio}><span class="redact redact--s" aria-hidden="true"></span><span class="sr-only">Studio not announced yet</span></span>
+            <span class="credit__studio" data-reveal-studio><span class="redact redact--s" aria-hidden="true"></span><span class="sr-only">Studio not announced yet</span></span>
             <span class="credit__role mono">Reveals <span data-countdown>on {fmtDate(c.reveal.at)}</span></span>
             <span class="credit__year mono">{c.year}</span>
             {c.preview && <img class="credit__thumb credit__thumb--blur" src={c.preview} alt="" width="480" height="720" loading="lazy" decoding="async" />}
