@@ -1,5 +1,6 @@
 // Makes the two NDA secrets. Nothing here is written to the repo.
-//   node scripts/nda-secret.mjs key       → prompts for a password, prints its NDA_KEYS entry
+//   node scripts/nda-secret.mjs key       → prompts for a password, writes its key to .nda/NDA_KEYS.txt
+//     (several passwords: join their keys with commas in the secret)
 //   node scripts/nda-secret.mjs credits   → reads .nda/credits.src.json, writes .nda/NDA_CREDITS.txt
 //     (plaintext, base64: upload with `gh secret set NDA_CREDITS < .nda/NDA_CREDITS.txt`)
 // .nda/credits.src.json (gitignored): [{ "id": "c1", "title": "…", "studio": "…", "year": 2025, "href": "…", "cover": ".nda/cover.webp" }]
@@ -26,7 +27,9 @@ if (mode === 'key') {
     rl.close();
     process.stderr.write('\n');
     if (!pw) { console.error('empty password'); process.exit(1); }
-    console.log(pbkdf2Sync(pw, NDA_SALT, NDA_ITERATIONS, 32, 'sha256').toString('hex'));
+    // The key decrypts the published payload without the password: keep it out of stdout/scrollback.
+    writeFileSync('.nda/NDA_KEYS.txt', pbkdf2Sync(pw, NDA_SALT, NDA_ITERATIONS, 32, 'sha256').toString('hex'));
+    console.error('wrote .nda/NDA_KEYS.txt; upload with: gh secret set NDA_KEYS < .nda/NDA_KEYS.txt');
   });
 } else if (mode === 'credits') {
   const src = JSON.parse(readFileSync('.nda/credits.src.json', 'utf8'));
