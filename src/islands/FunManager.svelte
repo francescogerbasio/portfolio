@@ -7,7 +7,7 @@
   const CATEGORY_SUBTITLES: Record<string, string> = {
     travel: "Places I've been and stories from the road. Every journey tells a story, and these are mine captured through moments and memories.",
     music: "Songs I've created and the artists who inspire me. Music has always been a passion, from producing my own tracks to discovering new sounds.",
-    gaming: "The games I'm playing and the worlds I'm exploring. Gaming isn't just a hobby—it's an art form, a story, and an experience."
+    gaming: "The games I'm playing and the worlds I'm exploring. Gaming isn't just a hobby, it's an art form, a story, and an experience."
   };
 
   const base = import.meta.env.BASE_URL;
@@ -16,7 +16,6 @@
   let currentCountry = $state('all');
   let photos = $state<TravelPhoto[]>([]);
   let shuffledPhotos = $state<TravelPhoto[]>([]);
-  let isWindows = $state(false);
   let flagNav: HTMLElement | null = $state(null);
   let flagPill: HTMLElement | null = $state(null);
   let flagResizeObserver: ResizeObserver | null = null;
@@ -52,8 +51,6 @@
   });
 
   onMount(() => {
-    isWindows = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase().includes('win');
-
     void scheduleMovePill();
     flagNav?.addEventListener('scroll', movePill);
     const handleResize = () => {
@@ -187,6 +184,9 @@
     }
   }
 
+  // The 315w file is the default src; browsers pick the 630w original from srcset when they need it.
+  const smallSrc = (path: string) => { const [b, q] = path.split('?'); return b.replace(/\.webp$/, '-315w.webp') + (q ? `?${q}` : ''); };
+
   function srcset(path: string, widths: number[], originalWidth?: number): string {
     if (widths.length === 1 && widths[0] === 315 && originalWidth === 630) return travelPhotoSrcset(path);
     const [base, query] = path.split('?');
@@ -318,7 +318,7 @@
     if (isFlipping) return;
     isFlipping = true;
     flipped = true;
-    if (typeof navigator !== 'undefined' && navigator.onLine && musicData.mySong.youtubeEmbedId) {
+    if (typeof navigator !== 'undefined' && navigator.onLine && musicData.mySong.youtubeEmbedId && musicData.mySong.embeddable !== false) {
       setTimeout(() => {
         previewSrc = `https://www.youtube.com/embed/${musicData.mySong.youtubeEmbedId}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1`;
       }, 350);
@@ -410,10 +410,13 @@
     'Lucho RK': 151322852
   };
 
+  let deezerDown = false; // set on the first 404: the Netlify function is not deployed here
+
   async function fetchDeezerArtist(artistName: string): Promise<DeezerArtist | null> {
     if (deezerCache.has(artistName)) {
       return deezerCache.get(artistName) || null;
     }
+    if (deezerDown) return null;
     try {
       const overrideId = DEEZER_ARTIST_OVERRIDES[artistName];
       const endpoint = overrideId
@@ -421,6 +424,7 @@
         : `/.netlify/functions/deezer-artist?name=${encodeURIComponent(artistName)}`;
       const response = await fetch(endpoint);
       if (!response.ok) {
+        if (response.status === 404) deezerDown = true;
         deezerCache.set(artistName, null);
         return null;
       }
@@ -550,9 +554,10 @@
   }
 
   async function fetchAlbumsById(deezerId: number, allowlist?: string[]): Promise<DeezerAlbum[]> {
+    if (deezerDown) return [];
     try {
       const res = await fetch(`/.netlify/functions/deezer-artist?albums_for=${deezerId}`);
-      if (!res.ok) return [];
+      if (!res.ok) { if (res.status === 404) deezerDown = true; return []; }
       const data = await res.json() as { data?: DeezerAlbumApiItem[] };
       const seen = new Set<string>();
       const allowed = allowlist ? new Set(allowlist.map(n => n.toLowerCase())) : null;
@@ -646,12 +651,14 @@
           <iframe id="youtubePreview" src={previewSrc} title="YouTube preview" frameborder="0"
                   allow="autoplay; encrypted-media" allowfullscreen tabindex="-1"></iframe>
         {:else}
-          <img src={`https://i.ytimg.com/vi/${song.youtubeEmbedId}/hqdefault.jpg`} alt={song.title} style="width:100%;height:100%;object-fit:cover;">
+          <img src={`https://i.ytimg.com/vi/${song.youtubeEmbedId}/hqdefault.jpg`} alt={song.title} width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
         {/if}
         <div class="song-card-back-overlay">
           <p class="song-card-back-title">{song.title}</p>
           {#if canPreview}
             <div class="preview-badge"><span class="preview-dot"></span>Preview</div>
+          {:else}
+            <a class="song-card-watch" href={song.youtubeUrl} target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
           {/if}
         </div>
       </div>
@@ -670,9 +677,9 @@
 <section class="category-section{currentCategory === 'travel' ? ' active' : ''}" id="travel-section" aria-labelledby="tab-travel" hidden={currentCategory !== 'travel'}>
   <div class="flag-navigation" id="flagNavigation" bind:this={flagNav} aria-label="Filter travel photos by country">
     <div class="flag-nav-pill" id="flagNavPill" bind:this={flagPill}></div>
-    <button class="flag-btn{currentCountry === 'all' ? ' active' : ''}" data-country="all" aria-pressed={currentCountry === 'all'} onclick={() => filterCountry('all')}>{isWindows ? 'All' : '🌍 All'}</button>
+    <button class="flag-btn{currentCountry === 'all' ? ' active' : ''}" data-country="all" aria-pressed={currentCountry === 'all'} onclick={() => filterCountry('all')}>All</button>
     {#each countries as c}
-      <button class="flag-btn{currentCountry === c.countryCode ? ' active' : ''}" data-country={c.countryCode} aria-pressed={currentCountry === c.countryCode} onclick={() => filterCountry(c.countryCode)}>{isWindows ? c.name : `${c.flag} ${c.name}`}</button>
+      <button class="flag-btn{currentCountry === c.countryCode ? ' active' : ''}" data-country={c.countryCode} aria-pressed={currentCountry === c.countryCode} onclick={() => filterCountry(c.countryCode)}>{c.name}</button>
     {/each}
   </div>
   <div class="masonry-grid" id="travelGrid">
@@ -682,12 +689,12 @@
              role="button" tabindex="0"
              use:makeKeyboardClickable={() => activateCountryFromCard(photo.country)}
              onclick={() => activateCountryFromCard(photo.country)}>
-          <img src={photo.image}
+          <img src={smallSrc(photo.image)}
                alt={photo.location} width="630" height="840"
                loading={i < 5 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async"
                srcset={srcset(photo.image, [315], 630)}
                sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, (max-width: 1400px) 31vw, 23vw">
-          <div class="travel-card-location">{#if !isWindows}<span class="flag">{photo.flag}</span>{/if}<span class="location-name">{photo.location}</span></div>
+          <div class="travel-card-location"><span class="location-name">{photo.location}</span></div>
         </div>
       {/each}
     {:else}
@@ -700,12 +707,12 @@
                role="button" tabindex="0"
                use:makeKeyboardClickable={() => activateCountryFromCard(photo.country)}
                onclick={() => activateCountryFromCard(photo.country)}>
-            <img src={photo.image}
+            <img src={smallSrc(photo.image)}
                  alt={photo.location} width="630" height="840"
                  loading={i < 5 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async"
                  srcset={srcset(photo.image, [315], 630)}
                  sizes={TRAVEL_IMAGE_SIZES}>
-            <div class="travel-card-location">{#if !isWindows}<span class="flag">{photo.flag}</span>{/if}<span class="location-name">{photo.location}</span></div>
+            <div class="travel-card-location"><span class="location-name">{photo.location}</span></div>
           </div>
         {/each}
       {/if}
@@ -715,13 +722,13 @@
 
 <section class="category-section{currentCategory === 'music' ? ' active' : ''}" id="music-section" aria-labelledby="tab-music" hidden={currentCategory !== 'music'}>
   <div class="music-category">
-    <h3 class="music-category-title">Music Production</h3>
+    <h2 class="music-category-title">Music Production</h2>
     <div class="my-music-container" id="myMusicContainer">
       {@render musicCard()}
     </div>
   </div>
   <div class="music-category">
-    <h3 class="music-category-title">Favorite Artists</h3>
+    <h2 class="music-category-title">Favorite Artists</h2>
     <div class="vinyl-shelf" id="vinylShelf" role="list" aria-label="Favorite artists">
       {#each musicData.artists as artist, i (artist.id)}
         {@const hiResImg = artistImages[artist.id] || artist.image}
@@ -742,7 +749,7 @@
             {/if}
             <div class="sleeve-overlay"></div>
             <div class="sleeve-meta">
-              <h4 class="sleeve-name">{artist.name}</h4>
+              <h3 class="sleeve-name">{artist.name}</h3>
               {#if albumCount > 0}
                 <span class="sleeve-album-count">{albumCount} album{albumCount > 1 ? 's' : ''}</span>
               {/if}
@@ -781,7 +788,7 @@
         <div class="vinyl-body">
           {#if expandedArtistLoading || (expandedArtistAlbums && expandedArtistAlbums.length > 0) || expandedArtist.albums.length > 0}
             <div class="vinyl-albums-section">
-              <h4 class="vinyl-section-label">Notable Albums</h4>
+              <h3 class="vinyl-section-label">Notable Albums</h3>
               {#if expandedArtistLoading}
                 <div class="vinyl-albums-row" aria-busy="true" aria-label="Loading albums">
                   {#each Array(3) as _, k (k)}
@@ -854,7 +861,7 @@
   </div>
 
   <div class="games-subsection">
-    <h3 class="games-subsection-title"><span class="games-subsection-dot playing"></span>Currently Playing</h3>
+    <h2 class="games-subsection-title"><span class="games-subsection-dot playing"></span>Currently Playing</h2>
     <div class="games-playing-row">
       {#each gamesData.currentlyPlaying as game, i (game.id)}
         <article class="playing-card" style="--i:{i}">
@@ -863,7 +870,7 @@
           </div>
           <div class="playing-info">
             <span class="playing-live"><span class="games-subsection-dot playing"></span>Now Playing</span>
-            <h4 class="playing-name">{game.title}</h4>
+            <h3 class="playing-name">{game.title}</h3>
             <span class="playing-genre">{game.genre}</span>
           </div>
         </article>
@@ -872,7 +879,7 @@
   </div>
 
   <div class="games-subsection">
-    <h3 class="games-subsection-title">All‑Time Favourites</h3>
+    <h2 class="games-subsection-title">All‑Time Favourites</h2>
     <div class="games-grid" id="gamesFavourites">
       {#each gamesData.favorites as game, i (game.id)}
         {#if game.isSaga}
@@ -886,7 +893,7 @@
             </div>
             <div class="game-meta">
               <span class="game-genre-tag">{game.genre}</span>
-              <h4 class="game-name">{game.title}<svg class="saga-chevron" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></h4>
+              <h3 class="game-name">{game.title}<svg class="saga-chevron" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></h3>
             </div>
             <div class="saga-drawer" id="drawer-{game.id}">
               <ul class="saga-list">
@@ -904,7 +911,7 @@
             </div>
             <div class="game-meta">
               <span class="game-genre-tag">{game.genre}</span>
-              <h4 class="game-name">{game.title}</h4>
+              <h3 class="game-name">{game.title}</h3>
             </div>
           </div>
         {/if}
