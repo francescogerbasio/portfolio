@@ -23,7 +23,6 @@
   let flagResizeObserver: ResizeObserver | null = null;
   let masonryResizeFrame: number | null = null;
   let flipped = $state(false);
-  let isFlipping = $state(false);
   let previewSrc = $state('');
   let artistDataRequested = false;
 
@@ -322,24 +321,21 @@
     startFeaturedAuto();
   }
 
+  // Hover flip is desktop only (CSS disables it at <=768px). No lock: the card follows the pointer.
   function flipSongCard() {
-    if (isFlipping) return;
-    isFlipping = true;
+    if (!matchMedia('(hover: hover) and (min-width: 769px)').matches) return;
     flipped = true;
     if (typeof navigator !== 'undefined' && navigator.onLine && musicData.mySong.youtubeEmbedId && musicData.mySong.embeddable !== false) {
       setTimeout(() => {
+        if (!flipped) return;
         previewSrc = `https://www.youtube.com/embed/${musicData.mySong.youtubeEmbedId}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1`;
       }, 350);
     }
-    setTimeout(() => { isFlipping = false; }, 700);
   }
 
   function unflipSongCard() {
-    if (isFlipping) return;
-    isFlipping = true;
     flipped = false;
     previewSrc = '';
-    setTimeout(() => { isFlipping = false; }, 700);
   }
 
   // Saga toggles
@@ -569,7 +565,7 @@
     if (deezerDown) return [];
     try {
       const res = await fetch(`/.netlify/functions/deezer-artist?albums_for=${deezerId}`);
-      if (!res.ok) { if (res.status === 404) deezerDown = true; return []; }
+      if (!res.ok) { if (res.status === 404 || res.status >= 500) deezerDown = true; return []; }
       const data = await res.json() as { data?: DeezerAlbumApiItem[] };
       const seen = new Set<string>();
       const allowed = allowlist ? new Set(allowlist.map(n => n.toLowerCase())) : null;
@@ -591,6 +587,7 @@
         }));
       return albums;
     } catch {
+      deezerDown = true; // network failure: skip the remaining album lookups
       return [];
     }
   }

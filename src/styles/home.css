@@ -33,6 +33,7 @@
 .hero__live { grid-column: 9 / span 4; display: grid; gap: 1rem; justify-items: start; position: relative; }
 .hero__live .mono { display: flex; gap: 1.2ch; flex-wrap: wrap; color: var(--c-muted); }
 .hero__qa .hero__live .mono { color: var(--c-qa-muted); }
+.hero__qa .hero__live .qa-tag { color: var(--c-ink); } /* ink on red, like every other tag */
 .hero__inspect { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .hero__hint { font-size: var(--t-s); color: var(--c-muted); max-width: 22ch; line-height: 1.35; }
 .hero__hint--touch { display: none; }
@@ -44,6 +45,7 @@
 .hero__stage.is-full .hero__surface .hero__live > .mono,
 .hero__stage.is-full .hero__surface .hero__hint { visibility: hidden; }
 .hero__stage.is-full .hero__surface .btn[aria-pressed='true'] { background: var(--c-qa-ink); border-color: var(--c-qa-ink); color: var(--c-ink); }
+.hero__stage.is-full .hero__surface .btn[aria-pressed='true'] .btn__fill { background: var(--c-red); } /* ink on red stays legible when filled */
 .qa-ghost { visibility: hidden; }
 .hero__fact .qa-tag { display: none; } /* overprinted the role line under the lens */
 .hero__qa [data-text]::before { content: attr(data-text); }
@@ -104,18 +106,17 @@ html:not(.motion) .lens { display: none; }
 .credits { padding-bottom: clamp(5rem, 12vw, 10rem); position: relative; }
 .credits__list { border-bottom: 1px solid var(--c-line); }
 .credit {
-  display: grid; grid-template-columns: 6fr 3fr 2fr 1fr; align-items: baseline; gap: var(--gutter);
+  display: grid; grid-template-columns: 6fr 3fr 2fr minmax(6.5rem, 1fr); align-items: baseline; gap: var(--gutter);
   padding-block: clamp(1rem, 1.8vw, 1.6rem); border-top: 1px solid var(--c-line); position: relative;
 }
 .credit:first-child { border-top: 0; }
-.credit__link { display: contents; }
+/* A real box (display: contents links can't take keyboard focus) that keeps the row's columns. */
+.credit__link { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
 .credit__arrow { display: inline-block; transition: translate 0.4s var(--e-out); }
 .credit:has(.credit__link:focus-visible) { outline: 2px solid var(--c-red); outline-offset: 4px; }
 .credit__link:focus-visible { outline: none; }
-.credit--nda, .credit--timed { grid-template-columns: 6fr 3fr 2fr 1fr; }
-/* Unlock sits in the year cell (the year is hidden until unlock) and sizes the column, so it can't overprint the role. */
+/* Unlock sits in the year cell (hidden until unlock); the 6.5rem column floor fits it, so it can't overprint the role. */
 @media (min-width: 768px) {
-  .credit--nda { grid-template-columns: 6fr 3fr 2fr minmax(max-content, 1fr); }
   .credit--nda .credit__year, .credit--nda .credit__unlock { grid-column: 4; grid-row: 1; }
   .credit--nda .credit__unlock { position: static; translate: none; justify-self: end; align-self: center; }
 }
@@ -132,8 +133,6 @@ html:not(.motion) .lens { display: none; }
 .credit__unlock:focus-visible { background: var(--c-ink); color: var(--c-ground); }
 .credit--nda .credit__year { visibility: hidden; }
 .credit--nda.is-unlocked .credit__year { visibility: visible; }
-.credit__ext { grid-column: 4; justify-self: end; font-size: var(--t-s); font-weight: 500; padding: 0.6rem 0; transition: translate 0.35s var(--e-out); }
-@media (hover: hover) { .credit__ext:hover { translate: 3px -3px; } }
 .credit--timed .credit__studio { color: var(--c-muted); }
 .credit__role { white-space: nowrap; }
 .credit--timed .credit__role { color: var(--c-red-ink); }
@@ -157,6 +156,11 @@ html:not(.motion) .lens { display: none; }
 .credit:focus-within .credit__title { translate: 1em 0; }
 .credit:focus-within::before { scale: 1 1; }
 .credit__thumb { display: none; }
+/* Touch tablets: no hover preview, so covers sit inline at the row start (phones restack below). */
+@media (min-width: 768px) and (hover: none), (min-width: 768px) and (pointer: coarse) {
+  .credit { padding-left: 4rem; min-height: 5.5rem; }
+  .credit__thumb { display: block; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 2.75rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+}
 .credit__thumb--blur { filter: blur(10px) saturate(0.6); }
 .is-revealed .credit__thumb--blur { filter: none; }
 .redact {
@@ -294,6 +298,6 @@ html:not(.motion) .lens { display: none; }
 .nda__cancel { font-size: var(--t-s); padding: 0.75rem 0; color: var(--c-qa-muted); transition: color 0.2s; }
 @media (hover: hover) { .nda__cancel:hover { color: var(--c-ground); } }
 @media (max-width: 767px) {
-  .credit__unlock, .credit__ext { position: static; translate: none; grid-column: 1 / -1; justify-self: start; margin-top: 0.5rem; }
+  .credit__unlock { position: static; translate: none; grid-column: 1 / -1; justify-self: start; margin-top: 0.5rem; }
   .credit--nda, .credit--timed { grid-template-columns: 1fr auto; }
 }

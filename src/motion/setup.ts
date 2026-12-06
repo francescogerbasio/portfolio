@@ -53,7 +53,7 @@ export function setupMotion() {
       return gsap.timeline()
         .set(c, { autoAlpha: 1 })
         .fromTo(panel, { yPercent: -100 }, { yPercent: 0, duration: 0.75, ease: ease.inOut })
-        .from(c.querySelector('.curtain__ticket'), { y: 30, autoAlpha: 0, duration: 0.5, ease: ease.out }, '-=0.3');
+        .fromTo(c.querySelector('.curtain__ticket'), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: ease.out }, '-=0.3');
     },
     enter: (c) => gsap.timeline()
       .to(c.querySelector('.curtain__ticket'), { y: -20, autoAlpha: 0, duration: 0.3, ease: ease.soft })

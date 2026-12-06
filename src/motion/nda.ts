@@ -26,7 +26,7 @@ async function open({ blobs }: Pack, keyHex: string) {
   for (const b of blobs) {
     try {
       const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(b.iv) }, key, fromB64(b.data));
-      return JSON.parse(new TextDecoder().decode(plain)) as { title: string; studio: string; href?: string; image?: string };
+      return JSON.parse(new TextDecoder().decode(plain)) as Payload;
     } catch { /* wrong key for this blob */ }
   }
   return null;
@@ -43,7 +43,20 @@ function decode(el: HTMLElement, text: string) {
   }, onComplete: () => { el.textContent = text; } });
 }
 
-function reveal(row: HTMLElement, p: { title: string; studio: string; href?: string; image?: string }) {
+/** Turn a revealed row into the same full-row link the other credits use. Returns the focus target. */
+function linkRow(row: HTMLElement, href: string) {
+  const a = Object.assign(document.createElement('a'), { className: 'credit__link', href, target: '_blank', rel: 'noopener' });
+  a.append(...row.querySelectorAll(':scope > .credit__title, :scope > .credit__studio, :scope > .credit__role, :scope > .credit__year'));
+  a.querySelector('.credit__title')?.insertAdjacentHTML('beforeend', '<span class="sr-only">, opens in a new tab</span>');
+  a.querySelector('.credit__year')?.insertAdjacentHTML('beforeend', ' <span class="credit__arrow" aria-hidden="true">↗</span>');
+  row.prepend(a);
+  return a;
+}
+
+type Payload = { title: string; studio: string; year?: number; href?: string; image?: string };
+
+function reveal(row: HTMLElement, p: Payload) {
+  if (row.classList.contains('is-unlocked')) return; // auto-unlock and a submit can race
   row.classList.add('is-unlocked');
   const title = row.querySelector<HTMLElement>('[data-nda-title]')!;
   title.innerHTML = '';
@@ -53,13 +66,10 @@ function reveal(row: HTMLElement, p: { title: string; studio: string; href?: str
   decode(t, p.title);
   const studio = row.querySelector<HTMLElement>('[data-nda-studio]');
   if (studio) decode(studio, p.studio);
-  const btn = row.querySelector<HTMLElement>('[data-nda-open]');
-  if (p.href && btn) {
-    const a = document.createElement('a');
-    a.href = p.href; a.target = '_blank'; a.rel = 'noopener';
-    a.className = 'credit__ext'; a.innerHTML = 'Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
-    btn.replaceWith(a);
-  } else btn?.remove();
+  const year = row.querySelector<HTMLElement>('.credit__year');
+  if (year && p.year) year.textContent = String(p.year);
+  row.querySelector('[data-nda-open]')?.remove();
+  if (p.href) linkRow(row, p.href);
   if (p.image) {
     row.dataset.preview = p.image; row.dataset.previewLabel = `${p.title} · ${p.studio}`;
     // Touch layouts show covers inline (the hover preview is desktop only).
@@ -81,10 +91,16 @@ export const nda = () => onPage(() => {
 
     const unavailable = 'FAIL · Can\'t verify right now. Try again later.';
     const wrong = error.textContent;
+    const packs = new Map<string, Promise<Pack>>(); // one fetch per payload per page
+    const packOf = (row: HTMLElement) => {
+      const url = row.dataset.nda!;
+      if (!packs.has(url)) packs.set(url, pack(url).catch((err) => { packs.delete(url); throw err; }));
+      return packs.get(url)!;
+    };
     const unlockAll = async (keyHex: string) => {
       let any = false;
       for (const row of rows) {
-        const p = await open(await pack(row.dataset.nda!), keyHex);
+        const p = await open(await packOf(row), keyHex);
         if (p) { reveal(row, p); any = true; }
       }
       return any;
@@ -100,23 +116,31 @@ export const nda = () => onPage(() => {
       stopScroll();
       dialog.showModal();
     };
+    const submit = form.querySelector<HTMLButtonElement>('button[value="unlock"]');
+    let busy = false;
     const onSubmit = async (e: SubmitEvent) => {
       e.preventDefault();
       if ((e.submitter as HTMLButtonElement | null)?.value === 'cancel') return dialog.close();
+      if (busy || !current) return;
+      // Key derivation takes a moment on phones: show it and ignore repeat submits.
+      busy = true; form.setAttribute('aria-busy', 'true'); if (submit) submit.disabled = true;
       let ok = false;
       let k = '';
       try {
-        const first = await pack(rows[0].dataset.nda!);
-        if (!first.blobs.length) throw new Error('nda: build has no keys');
-        k = await keyFor(input.value, first);
-        ok = Boolean(current) && await unlockAll(k);
+        const own = await packOf(current);
+        if (!own.blobs.length) throw new Error('nda: build has no keys');
+        k = await keyFor(input.value, own);
+        ok = await unlockAll(k);
         error.textContent = wrong;
       } catch { error.textContent = unavailable; }
+      busy = false; form.removeAttribute('aria-busy'); if (submit) submit.disabled = false;
       if (ok) {
         try { sessionStorage.setItem(SESSION, k); } catch {}
         dialog.close();
         // The Unlock button was replaced; land focus on the revealed credit instead of <body>.
-        (current?.querySelector<HTMLElement>('.credit__ext') ?? current?.querySelector<HTMLElement>('[data-nda-title]'))?.focus();
+        // After the browser's own focus restore (to the removed Unlock button, so <body>).
+        const target = current?.querySelector<HTMLElement>('.credit__link') ?? current?.querySelector<HTMLElement>('[data-nda-title]');
+        requestAnimationFrame(() => target?.focus());
       } else {
         error.hidden = false;
         input.select();
@@ -162,11 +186,7 @@ export const nda = () => onPage(() => {
             if (role) role.textContent = 'Italian LQA · Credited';
             row.dataset.previewLabel = `${t?.dataset.revealTitle} · ${s?.dataset.revealStudio}`;
             delete row.dataset.previewBlur;
-            if (row.dataset.revealHref) {
-              const a = Object.assign(document.createElement('a'), { href: row.dataset.revealHref, target: '_blank', rel: 'noopener', className: 'credit__ext' });
-              a.innerHTML = 'Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
-              row.append(a);
-            }
+            if (row.dataset.revealHref) linkRow(row, row.dataset.revealHref);
           }
           continue;
         }
