@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../data/site';
+---
+<Base path="404.html" title="Page not found" description="This page does not exist. The bug has been logged as BUG-404: string not found. Head back to the work of Francesco Gerbasio.">
+  <section class="bug wrap">
+    <div class="bug__ticket" data-inspect>
+      <p class="mono bug__id" data-reveal="fade" data-intro>BUG-404 · Severity: minor · Status: open</p>
+      <h1 class="bug__title display" data-split="chars" data-intro data-qa="STR_404_TITLE">String not found</h1>
+      <dl class="bug__fields" data-reveal="up" data-intro data-delay="0.3">
+        <div><dt class="mono">Expected</dt><dd>A page.</dd></div>
+        <div><dt class="mono">Actual</dt><dd>Nothing at this address.</dd></div>
+        <div><dt class="mono">Steps</dt><dd>Followed an old link, or typed one by hand.</dd></div>
+        <div><dt class="mono">Workaround</dt><dd><a class="link" href={href('')}>Go back to the work</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bug { min-height: 100svh; display: grid; align-content: end; padding-top: calc(var(--header-h) + 3rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+  .bug__id { color: var(--c-red-ink); margin-bottom: 1.5rem; }
+  .bug__title { font-size: clamp(3.2rem, 0.4rem + 13vw, 15rem); }
+  .bug__fields { margin-top: clamp(2.5rem, 6vw, 5rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .bug__fields div { border-top: 1px solid var(--c-ink); padding-top: 0.75rem; display: grid; gap: 0.4rem; }
+  .bug__fields dt { color: var(--c-muted); }
+  .bug__fields dd { font-size: var(--t-m); line-height: 1.25; letter-spacing: -0.015em; }
+  @media (max-width: 767px) { .bug__fields { grid-template-columns: 1fr 1fr; row-gap: 2rem; } }
+</style>
