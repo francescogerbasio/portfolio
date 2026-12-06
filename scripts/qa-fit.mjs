@@ -3,7 +3,9 @@
 // serving dist/ (npm run build, then node <awwwards>/scripts/serve.mjs dist --port 4400).
 import { chromium } from 'playwright';
 import { execSync } from 'node:child_process';
-const exe = execSync(`ls ${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell`).toString().trim().split('\n').pop();
+// Local macOS cache build when present; otherwise Playwright's default browser.
+let exe;
+try { exe = execSync(`ls ${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell 2>/dev/null`).toString().trim().split('\n').pop() || undefined; } catch {}
 const pages = ['/', '/about.html', '/career.html', '/fun.html', '/404.html', '/work/callao.html', '/work/abruzzo.html', '/work/dicarlobus.html', '/work/quickcheckout.html'];
 const b = await chromium.launch({ executablePath: exe });
 let bad = 0;
@@ -35,3 +37,4 @@ for (const motion of ['reduce', 'no-preference']) for (const w of [1920, 1440, 1
 }
 await b.close();
 console.log(bad ? `${bad} issues` : 'fit: 0 issues');
+if (bad) process.exitCode = 1;
