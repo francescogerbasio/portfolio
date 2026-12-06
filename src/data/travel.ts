@@ -15,13 +15,6 @@ export interface TravelPhoto {
   ar: number;
 }
 
-export interface TravelImagePreload {
-  href: string;
-  imagesrcset: string;
-  imagesizes: string;
-  fetchpriority: 'high' | 'low';
-}
-
 export const TRAVEL_IMG_VERSION = '3';
 export const TRAVEL_IMAGE_SIZES = '(max-width: 600px) 92vw, (max-width: 1024px) 46vw, (max-width: 1400px) 31vw, 23vw';
 
@@ -82,11 +75,3 @@ export function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
-export function travelImagePreloads(base: string, count = 4, firstPriority: 'high' | 'low' = 'low'): TravelImagePreload[] {
-  return shuffleArray(createTravelPhotos(base)).slice(0, count).map((photo, index) => ({
-    href: photo.image,
-    imagesrcset: travelPhotoSrcset(photo.image),
-    imagesizes: TRAVEL_IMAGE_SIZES,
-    fetchpriority: index === 0 ? firstPriority : 'low'
-  }));
-}

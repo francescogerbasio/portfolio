@@ -1,15 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import FunManager from '../islands/FunManager.svelte';
-import { travelImagePreloads } from '../data/travel';
 import '../styles/pages/fun.css';
-const base = import.meta.env.BASE_URL;
-const preloads = travelImagePreloads(base, 2, 'low');
 ---
 <Base path="fun.html" title="Fun" description="Travel photos, music I produce and love, and the games I play. The off the clock side of Francesco Gerbasio, a UX/UI designer based in Madrid.">
-  <Fragment slot="head">
-    {preloads.map((p) => <link rel="preload" as="image" href={p.href} imagesrcset={p.imagesrcset} imagesizes={p.imagesizes} fetchpriority={p.fetchpriority} />)}
-  </Fragment>
   <header class="page-head" data-inspect>
     <span class="page-head__key mono">/fun · travel, music, games</span>
     <h1 data-split="lines" data-intro data-qa="STR_FUN_TITLE">Off the clock.</h1>
