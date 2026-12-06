@@ -1,0 +1,66 @@
+---
+// One hero composition rendered twice: the interface (qa=false) and its QA pass (qa=true),
+// stacked so the inspector lens reveals the second exactly under the first.
+import { site, creditedCount, workedCount } from '../data/site';
+interface Props { qa?: boolean }
+const { qa = false } = Astro.props;
+const Name = qa ? 'div' : 'h1';
+const id = (s: string) => (qa ? `qa${s}` : `hero${s}`);
+// The QA copy paints sentences from data-text (CSS ::before) so crawlers and the audit read them once.
+const role = 'UX/UI designer and Italian localization QA tester.';
+const fact = `Italian LQA on ${workedCount} games, credited in ${creditedCount} of\u00a0them.`;
+---
+<div class:list={['hero__layer', qa ? 'hero__qa' : 'hero__surface']} aria-hidden={qa ? 'true' : undefined}>
+  {qa && (
+    <div class="qa-cols" aria-hidden="true">{Array.from({ length: 12 }, () => <span />)}</div>
+  )}
+  <div class="hero__grid" id={id('Grid')}>
+    <Name class="hero__name display">
+      <span class="hero__line hero__line--1" id={id('First')} data-split={qa ? undefined : 'chars'} data-intro={qa ? undefined : ''}>
+        {site.first}
+        {qa && <span class="qa-tag mono">STR_HERO_FIRST · <span data-m="size:#qaFirst" /> · <span data-m="chars:#qaFirst" /> · it-IT ✓</span>}
+      </span>
+      <span class="hero__line hero__line--2" id={id('Last')} data-lens-anchor={qa ? undefined : ''} data-split={qa ? undefined : 'chars'} data-intro={qa ? undefined : ''} data-delay={qa ? undefined : '0.08'}>
+        {site.last}
+        {qa && <span class="qa-tag qa-tag--right mono">STR_HERO_LAST · <span data-m="w:#qaLast" /> wide · tracking <span data-m="track:#qaLast" /></span>}
+      </span>
+    </Name>
+    {qa && (
+      <>
+        <span class="qa-gutter mono"><span data-m="gutter:#qaGrid" /></span>
+        <ul class="qa-checks mono">
+          <li><b>PASS</b> Contrast ink on ground <span data-m="contrast" /></li>
+          <li><b>PASS</b> Tap targets ≥ 44px</li>
+          <li><b>PASS</b> Truncation none</li>
+          <li><b>PASS</b> Heading order h1 → h2</li>
+        </ul>
+      </>
+    )}
+    <div class="hero__meta">
+      <p class="hero__role" id={id('Role')} data-text={qa ? role : undefined} data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay="0.5">
+        {!qa && role}
+        {qa && <span class="qa-tag mono">STR_ROLE · <span data-m="size:#qaRole" /> · <span data-m="chars:#qaRole" /></span>}
+      </p>
+      <p class="hero__fact" data-text={qa ? fact : undefined} data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay="0.58">
+        {!qa && fact}
+        {qa && <span class="qa-tag mono">STR_FACT · counts from data, not copy</span>}
+      </p>
+      <div class="hero__live" data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay="0.66">
+        <p class="mono">
+          <span>{site.city}</span>
+          <span data-time>--:--</span>
+          <span data-weather data-lat={site.coords.lat} data-lon={site.coords.lon}></span>
+        </p>
+        {/* Rendered in both layers so their layout is identical; the QA copy is an invisible ghost. */}
+        <div class:list={['hero__inspect', qa && 'qa-ghost']}>
+          <button class="btn" type="button" aria-pressed={qa ? undefined : 'false'} tabindex={qa ? -1 : undefined} data-lens-toggle={qa ? undefined : ''} data-fill={qa ? undefined : ''}>
+            <span class="btn__fill" aria-hidden="true"></span>Inspect
+          </button>
+          <span class="hero__hint hero__hint--pointer">Point at the name to see the QA pass.</span>
+          <span class="hero__hint hero__hint--touch">Press Inspect to see the QA pass.</span>
+        </div>
+        {qa && <span class="qa-tag mono qa-tag--live">Live · Europe/Madrid · open-meteo</span>}
+      </div>
+    </div>
+  </div>
+</div>

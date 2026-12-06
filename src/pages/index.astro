@@ -1,300 +1,172 @@
 ---
-import { getImage, Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import '../styles/pages/work.css';
-import '../styles/case-study.css';
-import WorkManager from '../islands/WorkManager.svelte';
-import WorkMotion from '../islands/WorkMotion.svelte';
-import WeatherLandscape from '../components/WeatherLandscape.astro';
-import { travelImagePreloads } from '../data/travel';
-import abruzzoImage from '../assets/images/AbruzzoExperience.webp';
-import callaoImage from '../assets/images/CinesCallao.webp';
-import deadTakeImage from '../assets/images/DeadTake.webp';
-import dicarlobusImage from '../assets/images/DicarlobusRedesign.webp';
-import francescoImage from '../assets/images/Francesco_Gerbasio.webp';
-import gundamImage from '../assets/images/GundamRogueOrbit.webp';
-import kilnImage from '../assets/images/Kiln.webp';
-import quickCheckoutImage from '../assets/images/QuickCheckout.webp';
-import NDA projectImage from '../assets/images/NDA project.webp';
-const base = import.meta.env.BASE_URL;
-const profileImagePreload = await getImage({ src: francescoImage, width: 110, height: 110, widths: [110, 220] });
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroLayer from '../components/HeroLayer.astro';
+import { credited, workedOn, creditedCount, workedCount, cases, href, site } from '../data/site';
+import '../styles/home.css';
+
+// NDA covers never enter the build in plain form (they ship encrypted, see pages/nda/[id].json.ts).
+const images = import.meta.glob<{ default: ImageMetadata }>(['../assets/images/*.webp', '!**/NDA project.webp'], { eager: true });
+const img = (name: string) => images[`../assets/images/${name}.webp`].default;
+
+const rows = await Promise.all(
+  credited.map(async (c) => {
+    const preview = !c.nda && c.cover ? (await getImage({ src: img(c.cover), width: 480, format: 'webp' })).src : undefined;
+    return { ...c, preview };
+  }),
+);
+const years = new Date().getFullYear() - new Date(site.designSince).getFullYear();
+const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date(d));
 ---
-<BaseLayout
-  title="Work — Francesco Gerbasio"
-  description="UX/UI Designer and LQA Specialist based in Madrid. Case studies in product design, accessibility, and interaction design."
-  canonical="/"
-  page="work"
-  preloadImages={[
-    { href: profileImagePreload.src, imagesrcset: profileImagePreload.srcSet.attribute, imagesizes: '110px', fetchpriority: 'high' },
-    ...travelImagePreloads(base)
-  ]}
-  dnsPrefetch={['https://www.linkedin.com', 'https://www.instagram.com']}
-  breadcrumbName="Work"
-  structuredDataType="person"
->
-  <main id="main-content" class="container">
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-content">
-        <h1 class="hero-title">Hello, I'm Francesco</h1>
-        <div class="phrase-container">
-          <p class="hero-subtitle" id="rotatingText">I spend more time choosing music than actually listening to it.</p>
-        </div>
-        <div class="hero-info">
-          <div class="info-block">
-            <h2>Currently</h2>
-            <p>Localization QA - Universally Speaking</p>
-          </div>
-          <div class="info-block">
-            <h2>Previously at</h2>
-            <p>UX/UI Designer - Independent Projects</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="sidebar">
-        <div class="profile-map-row">
-          <div class="profile-image">
-            <Image src={francescoImage} alt="Francesco Gerbasio"
-                   width={110} height={110} widths={[110, 220]} sizes="110px" priority />
-          </div>
-          <div class="location-widget-compact" role="region" aria-label="Location and weather">
-            <div class="location-mini">
-              <span class="location-city" id="locationCity">Madrid, Spain</span>
-              <span class="vacation-badge" id="vacationBadge">On vacation</span>
-            </div>
-            <div class="weather-info" id="weatherInfo" aria-live="polite">
-              <WeatherLandscape />
-            </div>
-          </div>
-        </div>
-        <h2 class="sidebar-title">Nice to meet ya!</h2>
-        <p class="sidebar-bio">UX/UI designer by day, quality-obsessed by habit. <br>Turning early ideas into polished interfaces and catching the details that shouldn't ship.</p>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/francesco-gerbasio" target="_blank" rel="noopener noreferrer" class="social-icon">
-            <img src={`${base}Assets/Images/LinkedIn.svg`} alt="LinkedIn" width="24" height="24" loading="eager" decoding="async">
-          </a>
-          <a href="https://www.instagram.com/gerbasio_francesco/" target="_blank" rel="noopener noreferrer" class="social-icon">
-            <img src={`${base}Assets/Images/Instagram.svg`} alt="Instagram" width="24" height="24" loading="eager" decoding="async">
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="work-section" aria-labelledby="lqa-heading">
-      <div class="lqa-heading">
-        <h2 class="section-title" id="lqa-heading">LQA</h2>
-      </div>
-      <div class="projects-grid lqa-grid">
-        <div class="project-card lqa-card clickable-card nda-protected" data-project-id="NDA project" role="button" tabindex="0" aria-label="Open protected NDA project project">
-          <div data-href="https://www.NDA studio.com/NDA project" class="project-image-link nda-link lqa-cover">
-            <div class="project-image lqa-card-thumb">
-              <Image src={NDA projectImage} alt="NDA project cover art" width={600} height={900} widths={[320, 480, 600]} sizes="(max-width: 360px) 100vw, (max-width: 560px) 50vw, (max-width: 1200px) 20vw, 220px" loading="eager" />
-              <span class="lqa-external-indicator" aria-hidden="true"><svg width="14" height="14"><use href="#icon-arrow-right" /></svg></span>
-              <span class="nda-overlay" aria-hidden="true">
-                <span class="nda-lock-icon" aria-hidden="true">🔒</span>
-                <span class="nda-text">NDA Protected Project</span>
-                <span class="nda-subtext">Click to unlock</span>
-              </span>
-            </div>
-          </div>
-          <div class="lqa-card-info">
-            <div class="lqa-title-row">
-              <h3 class="lqa-title project-title" aria-label="NDA project">NDA project</h3>
-            </div>
-            <p class="lqa-role"><span>Italian Localization QA</span><span class="lqa-role-divider" aria-hidden="true">·</span><span class="lqa-credit">Credited</span></p>
-            <p class="lqa-meta"><span class="nda-hidden-text">NDA studio</span><span>2025</span></p>
-          </div>
-        </div>
-
-        <div class="project-card lqa-card clickable-card nda-protected countdown-card" data-release-date="2027-03-05" data-href="https://www.bandainamcoent.eu" role="button" tabindex="0" aria-label="Unannounced project — revealed 5 March 2027">
-          <div class="project-image-link nda-link countdown-link lqa-cover">
-            <div class="project-image lqa-card-thumb">
-              <Image src={gundamImage} alt="Unannounced project cover art" width={600} height={900} widths={[320, 480, 600]} sizes="(max-width: 360px) 100vw, (max-width: 560px) 50vw, (max-width: 1200px) 20vw, 220px" loading="lazy" />
-              <span class="lqa-external-indicator" aria-hidden="true"><svg width="14" height="14"><use href="#icon-arrow-right" /></svg></span>
-              <span class="lqa-cover-note">Unannounced</span>
-              <span class="nda-overlay countdown-overlay" aria-hidden="true">
-                <span class="nda-lock-icon" aria-hidden="true">⏳</span>
-                <span class="nda-text">Unannounced project</span>
-                <span class="nda-subtext">Revealing in</span>
-                <span class="countdown-timer" id="countdownTimer" aria-live="off">--d --h --m --s</span>
-              </span>
-            </div>
-          </div>
-          <div class="lqa-card-info">
-            <div class="lqa-title-row">
-              <h3 class="lqa-title project-title nda-hidden-text" aria-label="Unannounced project">GUNDAM ROGUE ORBIT</h3>
-            </div>
-            <p class="lqa-role"><span>Italian Localization QA</span><span class="lqa-role-divider" aria-hidden="true">·</span><span class="lqa-credit">Credited</span></p>
-            <p class="lqa-meta"><span class="nda-hidden-text">Bandai Namco Studios Inc.</span><span>2027</span></p>
-            <span class="project-badge lqa-status">COMING SOON</span>
-          </div>
-        </div>
-
-        <a href="https://www.surgentstudios.com/projects/dead-take" target="_blank" rel="noopener noreferrer" class="project-card project-card-link lqa-card clickable-card" aria-label="Open Dead Take official website">
-          <div class="lqa-cover">
-            <div class="project-image lqa-card-thumb">
-              <Image src={deadTakeImage} alt="Dead Take cover art" width={600} height={900} widths={[320, 480, 600]} sizes="(max-width: 360px) 100vw, (max-width: 560px) 50vw, (max-width: 1200px) 20vw, 220px" loading="lazy" />
-              <span class="lqa-external-indicator" aria-hidden="true"><svg width="14" height="14"><use href="#icon-arrow-right" /></svg></span>
-            </div>
-          </div>
-          <div class="lqa-card-info">
-            <div class="lqa-title-row">
-              <h3 class="lqa-title">Dead Take</h3>
-            </div>
-            <p class="lqa-role"><span>Italian Localization QA</span><span class="lqa-role-divider" aria-hidden="true">·</span><span class="lqa-credit">Credited</span></p>
-            <p class="lqa-meta"><span>Surgent Studios</span><span>2025</span></p>
-          </div>
-        </a>
-
-        <a href="https://www.doublefine.com/games/kiln" target="_blank" rel="noopener noreferrer" class="project-card project-card-link lqa-card clickable-card" aria-label="Open Kiln official website">
-          <div class="lqa-cover">
-            <div class="project-image lqa-card-thumb">
-              <Image src={kilnImage} alt="Kiln cover art" width={600} height={900} widths={[320, 480, 600]} sizes="(max-width: 360px) 100vw, (max-width: 560px) 50vw, (max-width: 1200px) 20vw, 220px" loading="lazy" />
-              <span class="lqa-external-indicator" aria-hidden="true"><svg width="14" height="14"><use href="#icon-arrow-right" /></svg></span>
-            </div>
-          </div>
-          <div class="lqa-card-info">
-            <div class="lqa-title-row">
-              <h3 class="lqa-title">Kiln</h3>
-            </div>
-            <p class="lqa-role"><span>Italian Localization QA</span><span class="lqa-role-divider" aria-hidden="true">·</span><span class="lqa-credit">Credited</span></p>
-            <p class="lqa-meta"><span>Double Fine Productions</span><span>2026</span></p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="work-section" aria-label="Other projects">
-      <details class="other-projects-accordion" id="otherProjectsAccordion">
-        <summary class="accordion-trigger" id="accordionTrigger">
-          <span class="accordion-title">Other Projects I've Contributed To</span>
-          <span class="accordion-count">(17)</span>
-          <span class="accordion-icon" id="accordionIcon" aria-hidden="true"></span>
-        </summary>
-        <div class="accordion-content" id="accordionContent">
-          <div class="projects-list">
-            <a href="https://en.bandainamcoent.eu/elden-ring/elden-ring" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Elden Ring</span><span class="project-divider">·</span><span class="project-studio">FromSoftware</span><span class="project-year">2026</span></a>
-            <a href="https://7origin.netmarble.com/en/update" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">The Seven Deadly Sins: Origin</span><span class="project-divider">·</span><span class="project-studio">Netmarble</span><span class="project-year">2026</span></a>
-            <a href="https://en.bandainamcoent.eu/little-nightmares/little-nightmares-vr-altered-echoes" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Little Nightmares VR: Altered Echoes</span><span class="project-divider">·</span><span class="project-studio">Iconik Studio</span><span class="project-year">2026</span></a>
-            <a href="https://store.steampowered.com/app/3672400/Farever/" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Farever</span><span class="project-divider">·</span><span class="project-studio">Shiro Games</span><span class="project-year">2026</span></a>
-            <a href="https://nba.2k.com/en-US/2k26/" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">NBA 2K26</span><span class="project-divider">·</span><span class="project-studio">Visual Concepts</span><span class="project-year">2026</span></a>
-            <a href="https://pgatour.2k.com/2k25/" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">PGA Tour 2K25</span><span class="project-divider">·</span><span class="project-studio">HB Studios</span><span class="project-year">2026</span></a>
-            <a href="https://store.steampowered.com/app/1614440/B_Path_of_the_Teal_Lotus/" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Bō: Path of the Teal Lotus</span><span class="project-divider">·</span><span class="project-studio">Squid Shock Studios, Christopher Stair, Trevor Youngquist</span><span class="project-year">2025</span></a>
-            <a href="https://en.bandainamcoent.eu/dragon-ball/dragon-ball-sparking-zero" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Dragon Ball: Sparking! Zero</span><span class="project-divider">·</span><span class="project-studio">Spike Chunsoft</span><span class="project-year">2025</span></a>
-            <a href="https://www.paydaythegame.com/payday3/" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Payday 3</span><span class="project-divider">·</span><span class="project-studio">Starbreeze Studios</span><span class="project-year">2025</span></a>
-            <a href="https://en.bandainamcoent.eu/tamagotchi/tamagotchi-plaza" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Tamagotchi Plaza Nintendo Switch™ 2 Edition</span><span class="project-divider">·</span><span class="project-studio">Hyde, Inc.</span><span class="project-year">2025</span></a>
-            <a href="https://gameofthrones.netmarble.com/en" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Game of Thrones: Kingsroad</span><span class="project-divider">·</span><span class="project-studio">netmarbleNeo</span><span class="project-year">2025</span></a>
-            <a href="https://www.roblox.com/communities/5544719/Cartoon-Network-Games#!/about" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">Cartoon Network Games</span><span class="project-divider">·</span><span class="project-studio">Roblox Corporation</span><span class="project-year">2025</span></a>
-            <a href="https://7dsgc.netmarble.com/en" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">The Seven Deadly Sins: Grand Cross</span><span class="project-divider">·</span><span class="project-studio">Netmarble</span><span class="project-year">2025</span></a>
-            <a href="https://en.bandainamcoent.eu/synduality/synduality" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">SYNDUALITY Echo of Ada</span><span class="project-divider">·</span><span class="project-studio">Game Studio</span><span class="project-year">2025</span></a>
-            <a href="https://en.bandainamcoent.eu/bleach/bleach-rebirth-of-souls" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">BLEACH Rebirth of Souls</span><span class="project-divider">·</span><span class="project-studio">Tamsoft</span><span class="project-year">2025</span></a>
-            <a href="https://en.bandainamcoent.eu/pac-man/shadow-labyrinth" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">SHADOW LABYRINTH</span><span class="project-divider">·</span><span class="project-studio">Bandai Namco Studio Inc.</span><span class="project-year">2025</span></a>
-            <a href="https://en.bandainamcoent.eu/dragon-ball/dragon-ball-the-breakers" target="_blank" rel="noopener noreferrer" class="project-list-item clickable"><span class="project-name">DRAGON BALL: THE BREAKERS</span><span class="project-divider">·</span><span class="project-studio">Dimps</span><span class="project-year">2025</span></a>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <section class="work-section" aria-labelledby="uxui-heading">
-      <h2 class="section-title" id="uxui-heading">UX/UI Design</h2>
-      <div class="projects-grid">
-        <div class="project-card cs-card featured-release-card clickable-card" id="card-callao" role="button" tabindex="0" aria-label="Open Cines Callao case study">
-          <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#1a0a0c 0%,#2d0a0e 100%);">
-            <Image src={callaoImage} alt="Cines Callao" width={744} height={418} widths={[400, 800]} sizes="(max-width: 800px) 92vw, (max-width: 1200px) 46vw, 31vw" fetchpriority="low" />
-            <div class="cs-card-overlay">
-              <span class="cs-card-tag">UX/UI · iOS · 2025</span>
-              <span class="cs-card-open">View Case Study <svg width="13" height="13" aria-hidden="true" style="vertical-align:middle;display:inline-block;margin-left:1px"><use href="#icon-arrow-right"/></svg></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Cines Callao</h3>
-              <span class="project-badge cs-badge" style="border-color:#c1121f;color:#c1121f;">CASE STUDY</span>
-            </div>
-            <p class="project-description">A mobile-first redesign built on heuristic evaluation and competitive analysis. Dual-entry navigation, a component design system, and a digital ticket rebuilt for trust.</p>
-            <p class="project-meta">Personal Project · 2025</p>
-          </div>
-        </div>
-
-        <div class="project-card cs-card featured-release-card clickable-card" id="card-abruzzo" role="button" tabindex="0" aria-label="Open Abruzzo Experience case study">
-          <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#0a1a0f 0%,#0d2416 100%);">
-            <Image src={abruzzoImage} alt="Abruzzo Experience" width={744} height={418} widths={[400, 800]} sizes="(max-width: 800px) 92vw, (max-width: 1200px) 46vw, 31vw" fetchpriority="low" />
-            <div class="cs-card-overlay">
-              <span class="cs-card-tag">UX/UI · Travel App · 2024</span>
-              <span class="cs-card-open">View Case Study <svg width="13" height="13" aria-hidden="true" style="vertical-align:middle;display:inline-block;margin-left:1px"><use href="#icon-arrow-right"/></svg></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Abruzzo Experience</h3>
-              <span class="project-badge cs-badge" style="border-color:#2d6a4f;color:#2d6a4f;">CASE STUDY</span>
-            </div>
-            <p class="project-description">One app connecting residents and visitors to activities across Italy's most underrated region. Dual persona onboarding, offline-first experience detail.</p>
-            <p class="project-meta">Personal Project · 2024</p>
-          </div>
-        </div>
-
-        <div class="project-card cs-card featured-release-card clickable-card" id="card-dicarlobus" role="button" tabindex="0" aria-label="Open Dicarlobus case study">
-          <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#1a0e00 0%,#261500 100%);">
-            <Image src={dicarlobusImage} alt="Dicarlobus Redesign" width={744} height={418} widths={[400, 800]} sizes="(max-width: 800px) 92vw, (max-width: 1200px) 46vw, 31vw" fetchpriority="low" />
-            <div class="cs-card-overlay">
-              <span class="cs-card-tag">UX/UI · Transport · 2024</span>
-              <span class="cs-card-open">View Case Study <svg width="13" height="13" aria-hidden="true" style="vertical-align:middle;display:inline-block;margin-left:1px"><use href="#icon-arrow-right"/></svg></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">Dicarlobus Redesign</h3>
-              <span class="project-badge cs-badge" style="border-color:#f77f00;color:#f77f00;">CASE STUDY</span>
-            </div>
-            <p class="project-description">Built a distinct brand identity from a generic shared template. Redesigned schedule visibility and ticket flow to WCAG AA accessibility standards.</p>
-            <p class="project-meta">Personal Project · 2024</p>
-          </div>
-        </div>
-
-        <div class="project-card cs-card featured-release-card clickable-card" id="card-quickcheckout" role="button" tabindex="0" aria-label="Open QuickCheckout case study">
-          <div class="project-image cs-card-thumb" style="background:linear-gradient(135deg,#040c1a 0%,#0a1a2e 100%);">
-            <Image src={quickCheckoutImage} alt="QuickCheckout" width={744} height={418} widths={[400, 800]} sizes="(max-width: 800px) 92vw, (max-width: 1200px) 46vw, 31vw" fetchpriority="low" />
-            <div class="cs-card-overlay">
-              <span class="cs-card-tag">UX/UI · E-Commerce · 2024</span>
-              <span class="cs-card-open">View Case Study <svg width="13" height="13" aria-hidden="true" style="vertical-align:middle;display:inline-block;margin-left:1px"><use href="#icon-arrow-right"/></svg></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-header">
-              <h3 class="project-title">QuickCheckout</h3>
-              <span class="project-badge cs-badge" style="border-color:#2563eb;color:#2563eb;">CASE STUDY</span>
-            </div>
-            <p class="project-description">A kiosk redesign grounded in observation across Italian and American supermarkets. Error recovery, card-first payment hierarchy, and accessibility built for public screens.</p>
-            <p class="project-meta">Personal Project · 2024</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <dialog class="nda-modal" id="ndaModal" aria-labelledby="ndaModalTitle">
-    <div class="nda-modal-content">
-      <h2 class="nda-modal-title" id="ndaModalTitle">🔒 Protected Project</h2>
-      <p class="nda-modal-description">This project is under NDA. Please enter the password provided to view the full details.</p>
-      <div class="nda-password-wrapper">
-        <label for="ndaPasswordInput" class="visually-hidden">Password</label>
-        <input type="password" class="nda-password-input" id="ndaPasswordInput" placeholder="Enter password" autocomplete="off">
-        <button type="button" class="nda-password-toggle" id="ndaPasswordToggle" aria-label="Toggle password visibility">
-          <svg class="eye-open" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </button>
-      </div>
-      <div class="nda-error-message" id="ndaErrorMessage" role="alert" aria-live="assertive">Incorrect password. Please try again.</div>
-      <div class="nda-modal-buttons">
-        <button class="nda-btn nda-btn-secondary" id="ndaCancelBtn">Cancel</button>
-        <button class="nda-btn nda-btn-primary" id="ndaSubmitBtn">Unlock</button>
-      </div>
+<Base path="" description={`Francesco Gerbasio designs apps and tests game localization in Italian. UX/UI designer and LQA tester in Madrid: ${workedCount} games tested, ${creditedCount} credited.`}>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero__stage" data-lens-stage>
+      <HeroLayer />
+      <HeroLayer qa />
+      <div class="lens" data-lens-ring aria-hidden="true"><span class="mono">QA</span></div>
     </div>
+  </section>
+
+  <section class="statement wrap" aria-label="What I do">
+    <p class="statement__text" data-split="lines" data-qa="STR_STATEMENT">
+      Two jobs, one habit. I design interfaces for apps, and I test games in Italian until the last string fits.
+    </p>
+  </section>
+
+  <section class="credits wrap" aria-labelledby="credits-title">
+    <div class="section-title">
+      <h2 id="credits-title" data-qa="STR_CREDITS_H">Credited in Italian</h2>
+      <span class="mono">{creditedCount} in-game credits · Localization QA</span>
+    </div>
+    <ul class="credits__list" data-index>
+      {rows.map((c) => (
+        c.nda ? (
+          <li class="credit credit--nda" data-nda={href(`nda/${c.nda.id}.json`)}>
+            <span class="credit__title" data-nda-title>
+              <span class="redact" aria-hidden="true"><span class="mono">Redacted · NDA</span></span>
+              <span class="sr-only">Project under NDA</span>
+            </span>
+            <span class="credit__studio" data-nda-studio><span class="redact redact--s" aria-hidden="true"></span><span class="sr-only">Studio under NDA</span></span>
+            <span class="credit__role mono">Italian LQA · Credited</span>
+            <span class="credit__year mono">{c.year}</span>
+            <button class="credit__unlock" type="button" data-nda-open aria-haspopup="dialog"><span class="credit__lock" aria-hidden="true"></span>Unlock</button>
+          </li>
+        ) : c.reveal ? (
+          <li class="credit credit--timed" data-reveal-at={c.reveal.at} data-preview={c.preview} data-preview-blur="1" data-preview-label={c.reveal.label}>
+            <span class="credit__title" data-reveal-title={c.title}>
+              <span class="redact" aria-hidden="true"><span class="mono">Unannounced</span></span>
+              <span class="sr-only">{c.reveal.label}, revealed on {fmtDate(c.reveal.at)}</span>
+            </span>
+            <span class="credit__studio" data-reveal-studio={c.studio}><span class="redact redact--s" aria-hidden="true"></span><span class="sr-only">Studio not announced yet</span></span>
+            <span class="credit__role mono">Reveals in <span data-countdown>{fmtDate(c.reveal.at)}</span></span>
+            <span class="credit__year mono">{c.year}</span>
+            {c.preview && <img class="credit__thumb credit__thumb--blur" src={c.preview} alt="" width="480" height="720" loading="lazy" decoding="async" />}
+          </li>
+        ) : (
+          <li class="credit" data-preview={c.preview} data-preview-label={`${c.title} · ${c.studio}`}>
+            <a class="credit__link" href={c.href} target="_blank" rel="noopener">
+              <span class="credit__title">{c.title}<span class="sr-only">, opens in a new tab</span></span>
+              <span class="credit__studio">{c.studio}</span>
+              <span class="credit__role mono">Italian LQA · Credited</span>
+              <span class="credit__year mono">{c.year} <span class="credit__arrow" aria-hidden="true">↗</span></span>
+            </a>
+            {c.preview && <img class="credit__thumb" src={c.preview} alt="" width="480" height="720" loading="lazy" decoding="async" />}
+          </li>
+        )
+      ))}
+    </ul>
+    <details class="credits__more">
+      <summary>
+        <span class="credits__more-label">Also worked on <span class="mono">{workedOn.length} titles · Italian LQA, not credited in-game</span></span>
+        <span class="credits__plus" aria-hidden="true"></span>
+      </summary>
+      <ul class="credits__grid">
+        {workedOn.map((c) => (
+          <li><a href={c.href} target="_blank" rel="noopener"><span>{c.title}<span class="sr-only">, opens in a new tab</span></span><span class="mono">{c.studio} · {c.year}</span></a></li>
+        ))}
+      </ul>
+    </details>
+    <div class="preview" data-preview-box aria-hidden="true">
+      <img alt="" width="480" height="720" />
+      <span class="preview__label mono" data-preview-label></span>
+    </div>
+  </section>
+
+  <dialog class="nda" data-nda-dialog aria-labelledby="nda-title">
+    <form method="dialog" class="nda__form">
+      <p class="mono nda__key">NDA · Protected project</p>
+      <h2 id="nda-title" class="nda__title">This credit is under NDA.</h2>
+      <p class="nda__body">Enter the password you were given to see the project.</p>
+      <label class="nda__field">
+        <span class="mono">Password</span>
+        <span class="nda__input">
+          <input type="password" name="password" autocomplete="off" required />
+          <button type="button" class="nda__show mono" data-nda-show aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <p class="nda__error mono" data-nda-error role="alert" hidden>FAIL · Wrong password</p>
+      <div class="nda__actions">
+        <button class="btn" type="submit" value="unlock" data-fill><span class="btn__fill" aria-hidden="true"></span>Unlock</button>
+        <button class="nda__cancel" type="submit" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
   </dialog>
 
-  <WorkManager client:load />
-  <WorkMotion client:load />
-</BaseLayout>
+  <section class="work wrap" aria-labelledby="work-title">
+    <div class="section-title">
+      <h2 id="work-title" data-qa="STR_WORK_H">Design work</h2>
+      <span class="mono">{cases.length} case studies · 2024 to 2025</span>
+    </div>
+    <ol class="work__list">
+      {cases.map((c, i) => (
+        <li class:list={['project', i % 2 && 'project--flip']}>
+          <a href={href(`work/${c.slug}.html`)} class="project__link" data-spec-host data-ticket={c.title} style={`--accent:${c.accent}`}>
+            <div class="project__media spec">
+              <div class="project__clip" data-reveal="clip">
+                <div class:list={['project__screens', c.hero[0].w > c.hero[0].h && 'project__screens--wide']}>
+                  {c.hero.slice(0, c.hero[0].w > c.hero[0].h ? 2 : 3).map((im, j) => (
+                    <img src={href(im.src)} alt={`${c.title}: ${im.alt.replace(new RegExp(`^${c.title}\\s*`, 'i'), '').toLowerCase()} screen`} width={im.w} height={im.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  ))}
+                </div>
+              </div>
+              <span class="spec__dim mono" aria-hidden="true"></span>
+            </div>
+            <div class="project__text">
+              <span class="project__meta mono">{c.discipline} · {c.year}</span>
+              <h3 class="project__title" data-qa={`STR_CASE_${c.slug.toUpperCase()}`}>{c.title}</h3>
+              <p class="project__summary">{c.summary}</p>
+              <span class="project__cta">Read the case study <span class="project__arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="facts wrap" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="sr-only">In numbers</h2>
+    <dl class="facts__grid">
+      <div><dt>Games tested in Italian</dt><dd>{workedCount}</dd></div>
+      <div><dt>Credited in-game</dt><dd>{creditedCount}</dd></div>
+      <div><dt>Languages I work in</dt><dd>3</dd></div>
+      <div><dt>App redesigns, research to prototype</dt><dd>{cases.length}</dd></div>
+      <div><dt>Years designing</dt><dd>{years}</dd></div>
+    </dl>
+  </section>
+
+  <section class="tester wrap" aria-labelledby="tester-title">
+    <div class="tester__card" data-reveal="up">
+      <Image src={img('Francesco_Gerbasio')} alt="Portrait of Francesco Gerbasio" width={220} height={220} class="tester__photo" />
+      <dl class="tester__fields mono">
+        <div><dt>Tester</dt><dd>F. Gerbasio</dd></div>
+        <div><dt>Locale</dt><dd>it-IT · es-ES · en-US</dd></div>
+        <div><dt>Based</dt><dd>Madrid, from Abruzzo</dd></div>
+        <div><dt>Status</dt><dd class="tester__status">Open to roles</dd></div>
+      </dl>
+    </div>
+    <div class="tester__text">
+      <h2 id="tester-title" data-split="lines" data-qa="STR_TESTER_H">Half my week is spent breaking games in Italian. The other half, drawing apps that shouldn’t break.</h2>
+      <a class="btn" href={href('about.html')} data-fill data-ticket="About"><span class="btn__fill" aria-hidden="true"></span>More about me <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
