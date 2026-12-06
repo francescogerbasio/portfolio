@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cases, href, site, type CaseStudy } from '../../data/site';
+import '../../styles/case.css';
+
+export function getStaticPaths() {
+  return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
+}
+const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
+const asset = (src: string) => href(src);
+const alt = (a: string) => (a.toLowerCase().includes(c.title.toLowerCase().split(' ')[0].toLowerCase()) ? a : `${c.title}, ${a.toLowerCase()} screen`);
+const wide = c.hero[0] && c.hero[0].w > c.hero[0].h;
+const [problem, research, decisions] = c.sections;
+const key = c.slug.toUpperCase();
+const jsonLd = {
+  '@type': 'CreativeWork',
+  name: c.title,
+  headline: `${c.title}: ${c.summary}`,
+  dateCreated: String(c.year),
+  creator: { '@type': 'Person', name: site.name, url: site.url },
+  genre: 'UX/UI case study',
+};
+---
+<Base path={`work/${c.slug}.html`} title={`${c.title} case study`} description={c.summary} jsonLd={jsonLd}>
+  <article class="case" style={`--accent:${c.accent}`}>
+    <header class="case-head wrap" data-inspect>
+      <p class="case-head__key mono" data-reveal="fade" data-intro>{c.eyebrow}</p>
+      <h1 class="case-head__title display" style={`--chars:${c.title.length};--longest:${Math.max(...c.title.split(' ').map((w) => w.length))}`} data-split="chars" data-intro data-qa={`STR_CASE_${key}_TITLE`}>{c.title}</h1>
+      <p class="case-head__lede" data-split="lines" data-intro data-delay="0.2">{c.summary}</p>
+      <dl class="case-meta" data-reveal="up" data-intro data-delay="0.35">
+        {c.meta.map((m) => <div><dt class="mono">{m.label}</dt><dd>{m.value}</dd></div>)}
+      </dl>
+    </header>
+
+    <section class:list={['case-stage', wide && 'case-stage--wide']} aria-label="Key screens">
+      <div class="case-stage__field" data-reveal="clip" data-intro data-delay="0.25">
+        {c.hero.map((im, i) => (
+          <figure class:list={['case-phone', wide && 'case-phone--wide']} data-spec-host>
+            <div class="spec case-phone__frame" data-parallax={i === 1 ? '-0.06' : '0.06'}>
+              <img src={asset(im.src)} alt={alt(im.alt)} width={im.w} height={im.h} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            </div>
+            <span class="spec__dim mono" aria-hidden="true"></span>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="case-stats wrap" aria-label="In numbers">
+      <dl>
+        {c.stats.map((s) => <div data-reveal="up"><dd>{s.num}</dd><dt>{s.desc}</dt></div>)}
+      </dl>
+    </section>
+
+    {problem && (
+      <section class="case-problem wrap" aria-labelledby="problem-h">
+        <p class="case-tag mono">{problem.tag}</p>
+        <h2 id="problem-h" class="case-h2" data-split="lines" data-qa={`STR_${key}_PROBLEM`}>{problem.heading}</h2>
+        <div class="case-problem__body">{problem.body.map((b) => <p>{b}</p>)}</div>
+      </section>
+    )}
+
+    {research && (
+      <section class="case-findings wrap" data-tone="dark" aria-labelledby="research-h">
+        <p class="case-tag mono">{research.tag}</p>
+        <h2 id="research-h" class="case-h2" data-split="lines" data-qa={`STR_${key}_RESEARCH`}>{research.heading}</h2>
+        {research.body.map((b) => <p class="case-findings__lede">{b}</p>)}
+        <ul class="case-findings__list">
+          {research.insights.map((f) => (
+            <li data-reveal="up"><span class="mono case-findings__state">Finding</span><h3 data-qa="STR_FINDING">{f.title}</h3><p>{f.body}</p></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {decisions && (
+      <section class="case-decisions wrap" aria-labelledby="decisions-h">
+        <div class="case-decisions__text">
+          <p class="case-tag mono">{decisions.tag}</p>
+          <h2 id="decisions-h" class="case-h2" data-split="lines" data-qa={`STR_${key}_DECISIONS`}>{decisions.heading}</h2>
+          {decisions.body.map((b) => <p class="case-decisions__lede">{b}</p>)}
+          <ol class="case-steps">
+            {decisions.steps.map((s) => (
+              <li data-reveal="up"><span class="mono">{s.phase}</span><h3>{s.name}</h3><p>{s.body}</p></li>
+            ))}
+          </ol>
+        </div>
+        {decisions.media.length > 0 && (
+          <figure class="case-decisions__media">
+            <div class="case-decisions__sticky">
+              {decisions.media.map((im, i) => (
+                <div class:list={['case-shot', im.w > im.h && 'case-shot--wide']} data-reveal="up" data-delay={String(i * 0.08)}>
+                  <img src={asset(im.src)} alt={alt(im.alt)} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                </div>
+              ))}
+            </div>
+            {decisions.caption && <figcaption class="mono">{decisions.caption}</figcaption>}
+          </figure>
+        )}
+      </section>
+    )}
+
+    {c.results && (
+      <section class="case-results wrap" aria-labelledby="results-h">
+        <h2 id="results-h" class="case-h2" data-split="lines" data-qa={`STR_${key}_RESULTS`}>{c.results.headline}</h2>
+        <ul class="case-results__list">
+          {c.results.items.map((r) => <li><span class="case-results__num">{r.num}</span><p>{r.desc}</p></li>)}
+        </ul>
+        {c.results.body.map((b) => <p class="case-results__note">{b}</p>)}
+      </section>
+    )}
+
+    {c.proto && (
+      <section class="case-proto wrap" aria-labelledby="proto-h">
+        <h2 id="proto-h" class="case-h2">{c.proto.heading}</h2>
+        <p>{c.proto.sub}</p>
+        {c.proto.href && (
+          <a class="btn" href={c.proto.href} target="_blank" rel="noopener" data-fill><span class="btn__fill" aria-hidden="true"></span>{c.proto.label || 'View Figma prototype'} <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        )}
+      </section>
+    )}
+
+    <nav class="case-next" data-tone="dark" aria-label="Next project">
+      <a href={href(`work/${next.slug}.html`)} data-ticket={next.title} style={`--next:${next.accent}`}>
+        <span class="mono">Next project</span>
+        <span class="case-next__title display"><span class="roll"><span>{next.title}</span><span aria-hidden="true">{next.title}</span></span></span>
+        <span class="case-next__meta">{next.discipline} · {next.year}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
