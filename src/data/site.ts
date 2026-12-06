@@ -1,5 +1,5 @@
 // Every visible string of the redesign lives here (case studies: cases.json, fun page: travel/music/games.ts).
-// Assumptions (owner to confirm): single light theme; the NDA gate and its link are not shown;
+// Assumptions (owner to confirm): single light theme; the NDA credit and its link are not shown;
 // the unannounced Bandai Namco title stays redacted until a build after its release date.
 import casesJson from './cases.json';
 

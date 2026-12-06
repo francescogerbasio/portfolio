@@ -3,10 +3,12 @@
 import { boot, cleanup, enter, leave, syncFlags } from './index';
 
 let navigating = false;
+let traverse = false; // back/forward: the router restores scroll, so enter() must not reset it
 
 export function start(setup?: () => void) {
   document.addEventListener('astro:before-preparation', (e) => {
     navigating = true;
+    traverse = e.navigationType === 'traverse';
     const load = e.loader;
     e.loader = async () => { await Promise.all([leave(), load()]); };
   });
@@ -18,7 +20,7 @@ export function start(setup?: () => void) {
   document.addEventListener('astro:page-load', () => {
     if (!navigating) return void boot(setup);
     navigating = false;
-    enter();
+    enter({ scrollTop: !traverse });
   });
   boot(setup);
 }

@@ -52,7 +52,9 @@ html.lenis, html.lenis body { height: auto; }
 #main { position: relative; z-index: var(--z-content); display: block; }
 
 /* Hidden-until-revealed (only when motion is allowed and JS runs) */
-.motion [data-split], .motion [data-reveal] { visibility: hidden; }
+.motion [data-split], .motion [data-reveal] { visibility: hidden; animation: failsafe-show 0s 4s forwards; }
+.is-booted [data-split], .is-booted [data-reveal] { animation: none; }
+@keyframes failsafe-show { to { visibility: visible; } }
 @media (max-width: 767px) { .motion [data-intro] { visibility: visible; } }
 /* Masks get room for overshoot: tight negative tracking pushes round glyphs (o, e, s) past their advance. */
 .split-line-mask { padding: 0.08em 0.2em 0.14em; margin: -0.08em -0.2em -0.14em; }
@@ -123,11 +125,11 @@ html.lenis, html.lenis body { height: auto; }
 }
 .frame > * { pointer-events: auto; }
 html.frame-away .frame { translate: 0 -100%; }
-html.frame-dark .frame { color: var(--c-ground); }
+html:is(.frame-dark, .lens-full) .frame { color: var(--c-ground); }
 /* Once scrolled, the bar gets its own ground so it never overprints photos or text. */
 .frame::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c-ground); border-bottom: 1px solid var(--c-line); opacity: 0; transition: opacity 0.35s var(--e-soft), background 0.35s; pointer-events: none; }
 html.frame-solid .frame::before { opacity: 1; }
-html.frame-solid.frame-dark .frame::before { background: var(--c-ink); border-color: rgb(231 233 236 / 0.14); }
+html.frame-solid:is(.frame-dark, .lens-full) .frame::before { background: var(--c-ink); border-color: rgb(231 233 236 / 0.14); }
 .frame__name { font-weight: 800; letter-spacing: -0.03em; font-size: 1rem; line-height: 1; padding-block: 0.5rem; }
 .frame__nav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.25rem); font-size: var(--t-s); font-weight: 500; }
 .frame__nav a, .frame__nav button { padding-block: 0.6rem; position: relative; min-width: 28px; text-align: center; }
@@ -187,6 +189,9 @@ html.frame-solid.frame-dark .frame::before { background: var(--c-ink); border-co
   background: var(--c-ink); color: var(--c-ground);
 }
 #loader[hidden], html:not(.js) #loader { display: none; }
+/* Failsafe: if the motion module never boots, the loader gets out of the way. */
+html.js:not(.is-booted) #loader { animation: failsafe-hide 0s 6s forwards; }
+@keyframes failsafe-hide { to { visibility: hidden; } }
 .loader__checks { align-self: center; display: grid; gap: 0.35rem; color: var(--c-qa-muted); }
 .loader__checks li { display: flex; gap: 1ch; opacity: 0.25; transition: opacity 0.2s, color 0.2s; }
 .loader__checks li.is-pass { opacity: 1; color: var(--c-ground); }
@@ -309,10 +314,11 @@ html.qa [data-qa]::after {
   :focus-visible > .roll { text-decoration: underline; text-underline-offset: 0.2em; }
   .btn:focus-visible { color: var(--c-ground); }
   .btn:focus-visible .btn__fill { clip-path: none; }
+  .btn--light:focus-visible, .nda .btn:focus-visible { color: var(--c-ink); }
 }
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
   :hover > .roll { text-decoration: underline; text-underline-offset: 0.2em; }
   .btn:hover { color: var(--c-ground); }
   .btn:hover .btn__fill { clip-path: none; }
-  .btn--light:hover, .btn--light:focus-visible { color: var(--c-ink); }
+  .btn--light:hover, .btn--light:focus-visible, .nda .btn:hover { color: var(--c-ink); }
 }

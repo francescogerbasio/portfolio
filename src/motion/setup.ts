@@ -20,6 +20,11 @@ document.addEventListener('click', (e) => {
   const title = a.dataset.ticket || (a.querySelector('.roll > span') ?? a).textContent?.trim() || '';
   ticket = { key: a.dataset.ticketKey || `PASS · ${new URL(a.href).pathname.replace(/\.html$/, '') || '/'}`, title };
 }, true);
+// Navigations without a click (back/forward, scripted): label the ticket from the destination.
+document.addEventListener('astro:before-preparation', (e) => {
+  if (e.sourceElement) return;
+  ticket = { key: `PASS · ${e.to.pathname.replace(/\.html$/, '') || '/'}`, title: '' };
+});
 
 export function setupMotion() {
   // Loader: real progress drives the counter and ticks the checklist.

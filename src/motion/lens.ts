@@ -61,7 +61,7 @@ export const lens = () => onPage(() => {
     full = on;
     toggle?.setAttribute('aria-pressed', String(on));
     stage.classList.toggle('is-full', on);
-    document.documentElement.classList.toggle('frame-dark', on);
+    document.documentElement.classList.toggle('lens-full', on);
     if (reduced) setVars(stage.clientWidth / 2, stage.clientHeight / 2, on ? diag() : 0);
   };
   const onToggle = () => setFull(!full);
@@ -131,7 +131,7 @@ export const lens = () => onPage(() => {
   if (st.isActive) gsap.ticker.add(tick);
 
   return () => {
-    document.documentElement.classList.remove('frame-dark');
+    document.documentElement.classList.remove('lens-full');
     gsap.ticker.remove(tick);
     removeEventListener('resize', remeasure);
     toggle?.removeEventListener('click', onToggle);
