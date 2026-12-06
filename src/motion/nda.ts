@@ -60,7 +60,12 @@ function reveal(row: HTMLElement, p: { title: string; studio: string; href?: str
     a.className = 'credit__ext'; a.innerHTML = 'Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
     btn.replaceWith(a);
   } else btn?.remove();
-  if (p.image) { row.dataset.preview = p.image; row.dataset.previewLabel = `${p.title} · ${p.studio}`; }
+  if (p.image) {
+    row.dataset.preview = p.image; row.dataset.previewLabel = `${p.title} · ${p.studio}`;
+    // Touch layouts show covers inline (the hover preview is desktop only).
+    const img = Object.assign(document.createElement('img'), { className: 'credit__thumb', src: p.image, alt: '', width: 480, height: 720, decoding: 'async' });
+    row.append(img);
+  }
 }
 
 export const nda = () => onPage(() => {
@@ -123,7 +128,12 @@ export const nda = () => onPage(() => {
       input.type = show ? 'text' : 'password';
       toggle!.setAttribute('aria-pressed', String(show));
     };
-    const onBackdrop = (e: MouseEvent) => { if (e.target === dialog) dialog.close(); };
+    // Close only on clicks outside the dialog box (its own padding also targets <dialog>).
+    const onBackdrop = (e: MouseEvent) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    };
     const onClose = () => startScroll();
     dialog.addEventListener('close', onClose);
     document.addEventListener('click', onOpen);
@@ -148,15 +158,25 @@ export const nda = () => onPage(() => {
             if (t) decode(t, t.dataset.revealTitle!);
             const s = row.querySelector<HTMLElement>('[data-reveal-studio]');
             if (s) s.textContent = s.dataset.revealStudio!;
+            const role = row.querySelector<HTMLElement>('.credit__role');
+            if (role) role.textContent = 'Italian LQA · Credited';
+            row.dataset.previewLabel = `${t?.dataset.revealTitle} · ${s?.dataset.revealStudio}`;
+            delete row.dataset.previewBlur;
+            if (row.dataset.revealHref) {
+              const a = Object.assign(document.createElement('a'), { href: row.dataset.revealHref, target: '_blank', rel: 'noopener', className: 'credit__ext' });
+              a.innerHTML = 'Visit <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
+              row.append(a);
+            }
           }
           continue;
         }
         const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
-        if (out) out.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+        if (out) out.textContent = `in ${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
       }
     };
     tick();
-    const loop = gsap.delayedCall(1, function again() { tick(); loop.restart(true); });
+    const done = () => timed.every((r) => r.classList.contains('is-revealed'));
+    const loop = gsap.delayedCall(1, function again() { tick(); if (!done()) loop.restart(true); });
     off.push(() => loop.kill());
   }
   return () => off.forEach((f) => f());

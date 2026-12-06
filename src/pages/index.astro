@@ -51,13 +51,13 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
             <button class="credit__unlock" type="button" data-nda-open aria-haspopup="dialog"><span class="credit__lock" aria-hidden="true"></span>Unlock</button>
           </li>
         ) : c.reveal ? (
-          <li class="credit credit--timed" data-reveal-at={c.reveal.at} data-preview={c.preview} data-preview-blur="1" data-preview-label={c.reveal.label}>
+          <li class="credit credit--timed" data-reveal-at={c.reveal.at} data-reveal-href={c.href} data-preview={c.preview} data-preview-blur="1" data-preview-label={c.reveal.label}>
             <span class="credit__title" data-reveal-title={c.title}>
               <span class="redact" aria-hidden="true"><span class="mono">Unannounced</span></span>
               <span class="sr-only">{c.reveal.label}, revealed on {fmtDate(c.reveal.at)}</span>
             </span>
             <span class="credit__studio" data-reveal-studio={c.studio}><span class="redact redact--s" aria-hidden="true"></span><span class="sr-only">Studio not announced yet</span></span>
-            <span class="credit__role mono">Reveals in <span data-countdown>{fmtDate(c.reveal.at)}</span></span>
+            <span class="credit__role mono">Reveals <span data-countdown>on {fmtDate(c.reveal.at)}</span></span>
             <span class="credit__year mono">{c.year}</span>
             {c.preview && <img class="credit__thumb credit__thumb--blur" src={c.preview} alt="" width="480" height="720" loading="lazy" decoding="async" />}
           </li>

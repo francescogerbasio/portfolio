@@ -38,6 +38,12 @@
 .hero__hint--touch { display: none; }
 @media (hover: none), (pointer: coarse) { .hero__hint--pointer { display: none; } .hero__hint--touch { display: inline; } }
 .hero .btn[aria-pressed='true'] { background: var(--c-ink); color: var(--c-ground); }
+/* Full QA pass: the real toggle rides above the dark layer so it can be turned off again;
+   the rest of its column steps aside for the QA copy underneath. */
+.hero__stage.is-full .hero__surface .hero__live { z-index: 2; }
+.hero__stage.is-full .hero__surface .hero__live > .mono,
+.hero__stage.is-full .hero__surface .hero__hint { visibility: hidden; }
+.hero__stage.is-full .hero__surface .btn[aria-pressed='true'] { background: var(--c-qa-ink); border-color: var(--c-qa-ink); color: var(--c-ink); }
 .qa-ghost { visibility: hidden; }
 .hero__fact .qa-tag { display: none; } /* overprinted the role line under the lens */
 .hero__qa [data-text]::before { content: attr(data-text); }
@@ -107,6 +113,12 @@ html:not(.motion) .lens { display: none; }
 .credit:has(.credit__link:focus-visible) { outline: 2px solid var(--c-red); outline-offset: 4px; }
 .credit__link:focus-visible { outline: none; }
 .credit--nda, .credit--timed { grid-template-columns: 6fr 3fr 2fr 1fr; }
+/* Unlock sits in the year cell (the year is hidden until unlock) and sizes the column, so it can't overprint the role. */
+@media (min-width: 768px) {
+  .credit--nda { grid-template-columns: 6fr 3fr 2fr minmax(max-content, 1fr); }
+  .credit--nda .credit__year, .credit--nda .credit__unlock { grid-column: 4; grid-row: 1; }
+  .credit--nda .credit__unlock { position: static; translate: none; justify-self: end; align-self: center; }
+}
 .redact--s { width: 6em; height: 0.8em; display: inline-block; vertical-align: middle; }
 .credit__unlock {
   position: absolute; right: 0; top: 50%; translate: 0 -50%;
@@ -125,7 +137,7 @@ html:not(.motion) .lens { display: none; }
 .credit--timed .credit__studio { color: var(--c-muted); }
 .credit__role { white-space: nowrap; }
 .credit--timed .credit__role { color: var(--c-red-ink); }
-.credit--timed.is-revealed .credit__role { visibility: hidden; }
+.credit--timed.is-revealed .credit__role { color: var(--c-muted); }
 .credit__title {
   font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95;
   transition: translate 0.55s var(--e-out);
@@ -193,7 +205,6 @@ html:not(.motion) .lens { display: none; }
   .credit__studio { grid-column: 1; }
   .credit__role { display: none; }
   .credit--timed .credit__role { display: block; grid-column: 1 / -1; }
-  .credit--timed.is-revealed .credit__role { display: none; }
   .credit__thumb { display: block; grid-column: 1 / -1; grid-row: 1; width: 5.5rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; margin-bottom: 0.5rem; }
   .credits__grid { grid-template-columns: 1fr; }
   .preview { display: none; }
