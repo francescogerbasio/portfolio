@@ -432,7 +432,7 @@
         : `/.netlify/functions/deezer-artist?name=${encodeURIComponent(artistName)}`;
       const response = await fetch(endpoint);
       if (!response.ok) {
-        if (response.status === 404) deezerDown = true;
+        if (response.status === 404 || response.status >= 500) deezerDown = true;
         deezerCache.set(artistName, null);
         return null;
       }
@@ -461,6 +461,7 @@
       deezerCache.set(artistName, bestMatch);
       return bestMatch;
     } catch {
+      deezerDown = true; // network failure: don't fan out to every other artist
       deezerCache.set(artistName, null);
       return null;
     }
@@ -651,7 +652,7 @@
             <p class="song-card-artist">{song.artist}</p>
             <p class="song-card-producer">{song.producer}</p>
           </div>
-          <button type="button" class="song-card-play-btn" aria-label="Open on YouTube"
+          <button type="button" class="song-card-play-btn" tabindex={flipped ? -1 : undefined} aria-label="Open on YouTube"
                   onclick={() => window.open(song.youtubeUrl, '_blank', 'noopener,noreferrer')}>
             <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </button>
