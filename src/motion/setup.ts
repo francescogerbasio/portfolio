@@ -70,7 +70,29 @@ export function setupMotion() {
     document.documentElement.classList.toggle('frame-solid', y > 80);
     last = y;
   });
-  document.addEventListener('astro:after-swap', () => document.documentElement.classList.remove('frame-away', 'frame-solid'));
+  // After every navigation (including back/forward, where the router restores scroll), resync
+  // the frame to where the page actually is.
+  document.addEventListener('astro:page-load', () => {
+    last = scrollY;
+    document.documentElement.classList.remove('frame-away');
+    document.documentElement.classList.toggle('frame-solid', last > 80);
+  });
+
+  // Content that changes height without a resize (details, Fun tabs, "Show more photos")
+  // moves every trigger below it: re-measure once it settles.
+  onPage(() => {
+    const main = document.getElementById('main');
+    if (!main) return;
+    let h = main.offsetHeight;
+    let call: gsap.core.Tween | undefined;
+    const ro = new ResizeObserver(() => {
+      if (main.offsetHeight === h) return;
+      h = main.offsetHeight;
+      call?.kill(); call = gsap.delayedCall(0.2, () => ScrollTrigger.refresh());
+    });
+    ro.observe(main);
+    return () => { ro.disconnect(); call?.kill(); };
+  });
 
   // Header ink flips over dark sections (footer, findings, the full QA layer).
   const html = document.documentElement;

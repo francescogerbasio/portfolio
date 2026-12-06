@@ -1,4 +1,5 @@
 // Site-wide QA pass: every [data-qa] element shows its string key, real length and rendered size.
+import { gsap } from 'gsap';
 import { onPage } from '../engine';
 
 const KEY = 'qa-mode';
@@ -29,9 +30,12 @@ export function qaMode() {
       sync();
     };
     btns.forEach((b) => b.addEventListener('click', toggle));
-    document.fonts.ready.then(sync);
-    addEventListener('resize', sync);
+    let alive = true;
+    document.fonts.ready.then(() => alive && sync());
+    let resizeCall: gsap.core.Tween | undefined;
+    const onResize = () => { resizeCall?.kill(); resizeCall = gsap.delayedCall(0.15, sync); };
+    addEventListener('resize', onResize);
     sync();
-    return () => removeEventListener('resize', sync);
+    return () => { alive = false; resizeCall?.kill(); removeEventListener('resize', onResize); };
   });
 }

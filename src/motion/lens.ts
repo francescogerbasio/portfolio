@@ -35,6 +35,9 @@ function measure(stage: HTMLElement) {
   });
 }
 
+// The loader runs on first load only; it's removed on client navigation and hidden on revisits.
+const loaderShown = () => { const l = document.getElementById('loader'); return Boolean(l && !l.hidden); };
+
 export const lens = () => onPage(() => {
   const stage = document.querySelector<HTMLElement>('[data-lens-stage]');
   if (!stage) return;
@@ -43,13 +46,29 @@ export const lens = () => onPage(() => {
   const reduced = prefersReducedMotion();
   const touch = isTouch();
 
-  const remeasure = () => measure(stage);
+  // Layout is read here only (init, fonts, debounced resize), never inside the per-frame tick.
+  const anchor = stage.querySelector<HTMLElement>('[data-lens-anchor]');
+  const box = { w: 0, h: 0, hx: 0, hy: 0 };
+  const layout = () => {
+    const s = stage.getBoundingClientRect();
+    const a = anchor?.getBoundingClientRect();
+    box.w = stage.clientWidth; box.h = stage.clientHeight;
+    // Start over "Gerbasio": the first frame after the loader is the screenshot frame.
+    box.hx = a ? a.left - s.left + a.width * 0.62 : s.width * 0.6;
+    box.hy = a ? a.top - s.top + a.height * 0.5 : s.height * 0.6;
+  };
+  layout();
+  let alive = true;
+  const remeasure = () => { if (!alive) return; layout(); measure(stage); };
   document.fonts.ready.then(remeasure);
-  addEventListener('resize', remeasure);
+  let resizeCall: gsap.core.Tween | undefined;
+  const onResize = () => { resizeCall?.kill(); resizeCall = gsap.delayedCall(0.15, remeasure); };
+  addEventListener('resize', onResize);
+  const unbind = () => { alive = false; resizeCall?.kill(); removeEventListener('resize', onResize); };
 
   let full = false;
-  const diag = () => Math.hypot(stage.clientWidth, stage.clientHeight);
-  const R = () => Math.min(Math.max(stage.clientWidth * 0.13, 96), 210);
+  const diag = () => Math.hypot(box.w, box.h);
+  const R = () => Math.min(Math.max(box.w * 0.13, 96), 210);
   const setVars = (x: number, y: number, r: number) => {
     stage.style.setProperty('--lx', `${x}px`);
     stage.style.setProperty('--ly', `${y}px`);
@@ -62,7 +81,7 @@ export const lens = () => onPage(() => {
     toggle?.setAttribute('aria-pressed', String(on));
     stage.classList.toggle('is-full', on);
     document.documentElement.classList.toggle('lens-full', on);
-    if (reduced) setVars(stage.clientWidth / 2, stage.clientHeight / 2, on ? diag() : 0);
+    if (reduced) setVars(box.w / 2, box.h / 2, on ? diag() : 0);
   };
   const onToggle = () => setFull(!full);
   toggle?.addEventListener('click', onToggle);
@@ -73,21 +92,14 @@ export const lens = () => onPage(() => {
     if (touch && !reduced) {
       const flood = { r: 0 };
       const onTouchToggle = () => gsap.to(flood, { r: full ? diag() : 0, duration: 0.9, ease: ease.inOut,
-        onUpdate: () => setVars(stage.clientWidth / 2, stage.clientHeight * 0.4, flood.r) });
+        onUpdate: () => setVars(box.w / 2, box.h * 0.4, flood.r) });
       toggle?.addEventListener('click', onTouchToggle);
-      return () => { removeEventListener('resize', remeasure); toggle?.removeEventListener('click', onToggle); toggle?.removeEventListener('click', onTouchToggle); };
+      return () => { unbind(); toggle?.removeEventListener('click', onToggle); toggle?.removeEventListener('click', onTouchToggle); };
     }
-    return () => { removeEventListener('resize', remeasure); toggle?.removeEventListener('click', onToggle); };
+    return () => { unbind(); toggle?.removeEventListener('click', onToggle); };
   }
 
-  // Start over "Gerbasio": the first frame after the loader is the screenshot frame.
-  const anchor = stage.querySelector<HTMLElement>('[data-lens-anchor]');
-  const home = () => {
-    const s = stage.getBoundingClientRect();
-    const a = anchor?.getBoundingClientRect();
-    return a ? { x: a.left - s.left + a.width * 0.62, y: a.top - s.top + a.height * 0.5 } : { x: s.width * 0.6, y: s.height * 0.6 };
-  };
-  const pos = home();
+  const pos = { x: box.hx, y: box.hy };
   const target = { ...pos };
   const size = { r: 0 };
   let lastMove = -10;
@@ -108,9 +120,8 @@ export const lens = () => onPage(() => {
     const idle = touch || !pointerIn || t - lastMove > 2.5;
     if (idle) {
       // Idle: the inspector keeps checking the name on a slow, readable path.
-      const h = home();
-      target.x = h.x + Math.sin(t * 0.32) * stage.clientWidth * 0.28 - stage.clientWidth * 0.08;
-      target.y = h.y + Math.sin(t * 0.47 + 1.2) * stage.clientHeight * 0.16;
+      target.x = box.hx + Math.sin(t * 0.32) * box.w * 0.28 - box.w * 0.08;
+      target.y = box.hy + Math.sin(t * 0.47 + 1.2) * box.h * 0.16;
     }
     const k = 1 - Math.pow(idle ? 0.975 : 0.82, gsap.ticker.deltaRatio());
     pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
@@ -121,7 +132,7 @@ export const lens = () => onPage(() => {
 
   // Grow in after the intro, so the lens arrives as the second beat.
   const grow = { v: 0 };
-  gsap.to(grow, { v: 1, duration: 1.1, ease: ease.out, delay: touch ? 2.2 : document.getElementById('loader')?.hidden ? 0.6 : 1.6 });
+  gsap.to(grow, { v: 1, duration: 1.1, ease: ease.out, delay: touch ? 2.2 : loaderShown() ? 1.6 : 0.6 });
   setVars(pos.x, pos.y, 0);
 
   const st = ScrollTrigger.create({
@@ -133,7 +144,7 @@ export const lens = () => onPage(() => {
   return () => {
     document.documentElement.classList.remove('lens-full');
     gsap.ticker.remove(tick);
-    removeEventListener('resize', remeasure);
+    unbind();
     toggle?.removeEventListener('click', onToggle);
   };
 });
