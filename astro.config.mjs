@@ -12,7 +12,7 @@ export default defineConfig({
   compressHTML: true,
   output: 'static',
   // build.format 'file' emits /about.html; match the canonicals.
-  integrations: [svelte(), sitemap({ serialize: (item) => ({ ...item, url: item.url.replace(/([^/])$/, '$1.html') }) })],
+  integrations: [svelte(), sitemap({ serialize: (item) => ({ ...item, url: item.url.replace('/portfolio/', '/').replace(/([^/])$/, '$1.html') }) })],
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   build: {
     format: 'file',
