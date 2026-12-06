@@ -23,10 +23,10 @@ export const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/francesco-gerbasio' },
     { label: 'Instagram', href: 'https://www.instagram.com/gerbasio_francesco/' },
   ],
-  cv: [
-    { label: 'English', lang: 'en', href: href('Assets/CV/Francesco_Gerbasio_CV_EN.pdf') },
-    { label: 'Español', lang: 'es', href: href('Assets/CV/Francesco_Gerbasio_CV_ES.pdf') },
-  ],
+  // CV PDFs removed (they named the NDA credit). Add redacted files under public/Assets/CV/ and list
+  // them here, e.g. { label: 'English', lang: 'en', href: href('Assets/CV/Francesco_Gerbasio_CV_EN.pdf') };
+  // every CV link and the header CV button render only while this list is non-empty.
+  cv: [] as { label: string; lang: string; href: string }[],
   languages: [
     { name: 'Italian', level: 'Native', code: 'it-IT' },
     { name: 'English', level: 'Fluent', code: 'en-US' },
