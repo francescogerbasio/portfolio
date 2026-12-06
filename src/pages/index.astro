@@ -5,8 +5,7 @@ import HeroLayer from '../components/HeroLayer.astro';
 import { credited, workedOn, creditedCount, workedCount, cases, href, site } from '../data/site';
 import '../styles/home.css';
 
-// NDA covers never enter the build in plain form (they ship encrypted, see pages/nda/[id].json.ts).
-const images = import.meta.glob<{ default: ImageMetadata }>(['../assets/images/*.webp', '!**/NDA project.webp'], { eager: true });
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.webp', { eager: true });
 const img = (name: string) => images[`../assets/images/${name}.webp`].default;
 
 const rows = await Promise.all(
@@ -92,7 +91,7 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
     </div>
   </section>
 
-  <dialog class="nda" data-nda-dialog aria-labelledby="nda-title">
+  <dialog class="nda" data-nda-dialog aria-labelledby="nda-title" data-lenis-prevent>
     <form method="dialog" class="nda__form">
       <p class="mono nda__key">NDA · Protected project</p>
       <h2 id="nda-title" class="nda__title">This credit is under NDA.</h2>
