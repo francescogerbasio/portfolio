@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { timeline, skills, certifications, creditedCount, workedCount, site } from '../data/site';
+import { timeline, skills, certifications, creditedCount, workedCount, site, yearsDesigning } from '../data/site';
 import '../styles/pages/career-new.css';
 
-const years = new Date().getFullYear() - new Date(site.designSince).getFullYear();
+const years = yearsDesigning();
 const external = (h: string) => /^https?:/.test(h);
 ---
 <Base

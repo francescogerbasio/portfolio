@@ -32,14 +32,19 @@ async function open({ blobs }: Pack, keyHex: string) {
   return null;
 }
 
-/** Type the real text in over the redaction, like a decoded string. */
+/** Type the real text in over the redaction, like a decoded string. Screen readers get the real
+ *  text at once; the scrambling copy is hidden from them until it settles. */
 function decode(el: HTMLElement, text: string) {
   if (prefersReducedMotion()) { el.textContent = text; return; }
+  const sr = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: text });
+  const shown = document.createElement('span');
+  shown.setAttribute('aria-hidden', 'true');
+  el.replaceChildren(sr, shown);
   const glyphs = '█▓▒░#*+=';
   const o = { p: 0 };
   gsap.to(o, { p: 1, duration: 0.9, ease: 'none', onUpdate: () => {
     const n = Math.floor(o.p * text.length);
-    el.textContent = text.slice(0, n) + [...text.slice(n)].map((ch) => (ch === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0])).join('');
+    shown.textContent = text.slice(0, n) + [...text.slice(n)].map((ch) => (ch === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0])).join('');
   }, onComplete: () => { el.textContent = text; } });
 }
 
@@ -89,7 +94,7 @@ export const nda = () => onPage(() => {
     const error = dialog.querySelector<HTMLElement>('[data-nda-error]')!;
     let current: HTMLElement | null = null;
 
-    const unavailable = 'FAIL · Can\'t verify right now. Try again later.';
+    const unavailable = 'FAIL · This credit can\'t be unlocked right now.';
     const wrong = error.textContent;
     const packs = new Map<string, Promise<Pack>>(); // one fetch per payload per page
     const packOf = (row: HTMLElement) => {
@@ -124,6 +129,7 @@ export const nda = () => onPage(() => {
       if (busy || !current) return;
       // Key derivation takes a moment on phones: show it and ignore repeat submits.
       busy = true; form.setAttribute('aria-busy', 'true'); if (submit) submit.disabled = true;
+      error.hidden = true; error.textContent = ''; // re-announce the alert on every failed attempt
       let ok = false;
       let k = '';
       try {
@@ -142,7 +148,10 @@ export const nda = () => onPage(() => {
         const target = current?.querySelector<HTMLElement>('.credit__link') ?? current?.querySelector<HTMLElement>('[data-nda-title]');
         requestAnimationFrame(() => target?.focus());
       } else {
+        const msg = error.textContent;
+        error.textContent = '';
         error.hidden = false;
+        requestAnimationFrame(() => { error.textContent = msg; });
         input.select();
         if (!prefersReducedMotion()) gsap.fromTo(input, { x: -6 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
       }
@@ -179,7 +188,7 @@ export const nda = () => onPage(() => {
           if (!row.classList.contains('is-revealed')) {
             row.classList.add('is-revealed');
             const t = row.querySelector<HTMLElement>('[data-reveal-title]');
-            if (t) decode(t, t.dataset.revealTitle!);
+            if (t) { const inner = document.createElement('span'); t.replaceChildren(inner); decode(inner, t.dataset.revealTitle!); }
             const s = row.querySelector<HTMLElement>('[data-reveal-studio]');
             if (s) s.textContent = s.dataset.revealStudio!;
             const role = row.querySelector<HTMLElement>('.credit__role');

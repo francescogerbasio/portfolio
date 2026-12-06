@@ -59,7 +59,12 @@ export const lens = () => onPage(() => {
   };
   layout();
   let alive = true;
-  const remeasure = () => { if (!alive) return; layout(); measure(stage); };
+  const remeasure = () => {
+    if (!alive) return;
+    layout(); measure(stage);
+    // Touch/reduced full reveal is a fixed circle: grow it to the new size.
+    if (full && (reduced || touch)) setVars(box.w / 2, reduced ? box.h / 2 : box.h * 0.4, diag());
+  };
   document.fonts.ready.then(remeasure);
   let resizeCall: gsap.core.Tween | undefined;
   const onResize = () => { resizeCall?.kill(); resizeCall = gsap.delayedCall(0.15, remeasure); };

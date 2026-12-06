@@ -171,12 +171,6 @@
   // Runs at init (server + client) so the travel grid ships in the initial HTML.
   loadTravel();
 
-  onMount(() => {
-    // Warm Deezer artist photos on page load so they're ready before the
-    // Music tab is opened (decode-before-swap keeps the change invisible).
-    void loadArtistImages();
-  });
-
   function switchCategory(category: string) {
     if (currentCategory === category) return;
     currentCategory = category;

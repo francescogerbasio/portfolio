@@ -1,7 +1,8 @@
-// Makes the two NDA secrets. Nothing here is written to the repo; values print to stdout.
+// Makes the two NDA secrets. Nothing here is written to the repo.
 //   node scripts/nda-secret.mjs key       → prompts for a password, prints its NDA_KEYS entry
-//   node scripts/nda-secret.mjs credits   → reads .nda/credits.src.json, prints NDA_CREDITS
-// .nda/credits.src.json (gitignored): [{ "id": "c1", "title": "…", "studio": "…", "href": "…", "cover": ".nda/cover.webp" }]
+//   node scripts/nda-secret.mjs credits   → reads .nda/credits.src.json, writes .nda/NDA_CREDITS.txt
+//     (plaintext, base64: upload with `gh secret set NDA_CREDITS < .nda/NDA_CREDITS.txt`)
+// .nda/credits.src.json (gitignored): [{ "id": "c1", "title": "…", "studio": "…", "year": 2025, "href": "…", "cover": ".nda/cover.webp" }]
 // The cover is resized to 360px so NDA_CREDITS stays under GitHub's 48 KB secret limit.
 // Keep in sync with src/data/nda.ts.
 import { pbkdf2Sync } from 'node:crypto';
@@ -37,7 +38,8 @@ if (mode === 'key') {
   writeFileSync('.nda/credits.json', JSON.stringify(out)); // local builds read this
   const secret = Buffer.from(JSON.stringify(out)).toString('base64');
   if (secret.length > 48_000) console.error(`warning: ${secret.length} bytes, over GitHub's 48 KB secret limit`);
-  console.log(secret);
+  writeFileSync('.nda/NDA_CREDITS.txt', secret); // not stdout: keeps the plaintext out of terminal scrollback
+  console.error(`wrote .nda/NDA_CREDITS.txt (${secret.length} bytes)`);
 } else {
   console.error('usage: node scripts/nda-secret.mjs key|credits');
   process.exit(1);
