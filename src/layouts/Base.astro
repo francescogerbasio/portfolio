@@ -1,0 +1,146 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site, nav, href } from '../data/site';
+import Footer from '../components/Footer.astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path: string; // '' for home, 'about.html', 'work/callao.html'…
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  footer?: boolean;
+}
+const { title, description = site.description, path, image = 'og.png', jsonLd, footer = true } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const base = href();
+const current = path.startsWith('work/') ? '' : path;
+const person = {
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'ES' },
+  worksFor: { '@type': 'Organization', name: 'Universally Speaking' },
+  knowsLanguage: ['it', 'en', 'es'],
+  sameAs: site.socials.map((s) => s.href),
+};
+const ld = { '@context': 'https://schema.org', ...(jsonLd ?? person) };
+const checks = ['Fonts', 'Images', 'Strings', 'Layout', 'Locale it-IT', 'Locale es-ES', 'Locale en-US', 'Focus order'];
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#e7e9ec" />
+    <meta name="author" content={site.name} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon-32.png`} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={`${base}Assets/Images/apple-touch-icon.png`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <link rel="preload" href={`${base}fonts/supreme-800-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}fonts/supreme-500-normal.woff2`} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      try { if (sessionStorage.getItem('qa-mode') === '1') document.documentElement.classList.add('qa'); } catch (e) {}
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">
+      <div class="curtain__panel"><div class="curtain__ticket"><span class="mono" data-curtain-key>PASS</span><strong data-curtain-title></strong></div></div>
+    </div>
+
+    <div id="loader" role="status" aria-label="Loading">
+      <ol class="loader__checks mono" aria-hidden="true">
+        {checks.map((c) => <li data-check><b>····</b>{c}</li>)}
+      </ol>
+      <div>
+        <div class="loader__row">
+          <span class="loader__label" data-loader-out>Running QA pass</span>
+          <span class="loader__count" data-loader-out data-loader-count>000</span>
+        </div>
+        <div class="loader__bar" data-loader-bar></div>
+      </div>
+    </div>
+    <script is:inline>
+      try {
+        // First visit on desktop only: phones paint the hero immediately (LCP), revisits skip it.
+        if (sessionStorage.getItem('qa-seen') === '1' || matchMedia('(max-width: 767px)').matches) document.getElementById('loader').hidden = true;
+        sessionStorage.setItem('qa-seen', '1');
+      } catch (e) {}
+    </script>
+
+    <header class="frame" data-frame>
+      <a class="frame__name" href={base} aria-label={`${site.name}, home`}><span class="roll"><span>Francesco Gerbasio</span><span aria-hidden="true">Francesco Gerbasio</span></span></a>
+      <nav class="frame__nav" aria-label="Main">
+        {nav.map((n) => (
+          <a href={href(n.path)} aria-current={current === n.path ? 'page' : undefined}><span class="roll"><span>{n.label}</span><span aria-hidden="true">{n.label}</span></span></a>
+        ))}
+        <button class="frame__qa" type="button" aria-pressed="false" data-qa-toggle title="Show string keys, lengths and sizes"><span class="frame__qa-dot" aria-hidden="true"></span><span class="roll"><span>QA pass</span><span aria-hidden="true">QA pass</span></span></button>
+        <button class="frame__cv" popovertarget="cv" type="button"><span class="roll"><span>CV ↓</span><span aria-hidden="true">CV ↓</span></span></button>
+      </nav>
+      <button class="frame__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu</button>
+    </header>
+
+    <div class="cv" id="cv" popover>
+      <p class="mono">Open CV in</p>
+      {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">{c.label} <span class="mono">PDF</span></a>)}
+    </div>
+
+    <nav class="menu" id="menu" aria-label="Menu" hidden data-menu>
+      <div class="menu__top">
+        <span class="frame__name">Francesco Gerbasio</span>
+        <button class="menu__close" type="button" data-menu-close>Close</button>
+      </div>
+      <ul class="menu__links">
+        {nav.map((n, i) => (
+          <li><a href={href(n.path)} aria-current={current === n.path ? 'page' : undefined}><span class="mono">0{i + 1}</span>{n.label}</a></li>
+        ))}
+      </ul>
+      <div class="menu__foot">
+        {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">CV {c.label}</a>)}
+        <a href={`mailto:${site.email}`}>Email me</a>
+        <button class="qa-toggle" type="button" aria-pressed="false" data-qa-toggle><span class="qa-toggle__box" aria-hidden="true"></span><span>QA pass</span></button>
+      </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {footer && <Footer />}
+
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

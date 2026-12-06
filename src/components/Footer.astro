@@ -1,0 +1,34 @@
+---
+import { site, nav, href } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="foot" data-tone="dark">
+  <p class="foot__lead">Designing something, or shipping a game in Italian? I’d like to hear about it.</p>
+  <a class="foot__mail" href={`mailto:${site.email}`} data-qa="CTA_EMAIL"><span class="roll"><span>Email me</span><span aria-hidden="true">Email me</span></span></a>
+  <div class="foot__grid">
+    <div class="foot__col">
+      <h2 class="mono">Pages</h2>
+      {nav.map((n) => <a href={href(n.path)}>{n.label}</a>)}
+    </div>
+    <div class="foot__col">
+      <h2 class="mono">Elsewhere</h2>
+      {site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div class="foot__col">
+      <h2 class="mono">CV</h2>
+      {site.cv.map((c) => <a href={c.href} hreflang={c.lang} target="_blank" rel="noopener">{c.label}, PDF</a>)}
+    </div>
+    <div class="foot__col">
+      <h2 class="mono">Inspect</h2>
+      <button class="qa-toggle" type="button" aria-pressed="false" data-qa-toggle>
+        <span class="qa-toggle__box" aria-hidden="true"></span><span>QA pass</span>
+      </button>
+      <span class="mono" style="color:var(--c-qa-muted)">Shows string keys, lengths and sizes</span>
+    </div>
+    <div class="foot__base mono">
+      <span>© {year} {site.name} · Madrid</span>
+      <span>Set in Supreme and Martian Mono · Built with Astro</span>
+    </div>
+  </div>
+</footer>

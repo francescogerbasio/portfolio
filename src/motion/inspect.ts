@@ -1,0 +1,110 @@
+// The inspector lens on every page head ([data-inspect]): a QA twin of the header is built from
+// the live DOM (same classes, so identical layout), annotated with each text's real key, size and
+// length, and revealed through a circle that follows the pointer, or drifts when it is still.
+// Touch and reduced motion: off (the header QA pass toggle still annotates everything).
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { onPage, isTouch, prefersReducedMotion, ease } from '../engine';
+
+const TEXT = 'h1, h2, h3, p, dd, [data-qa]';
+const COPY = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'marginTop', 'marginBottom', 'marginLeft', 'maxWidth', 'textIndent', 'textWrap', 'gridColumn'] as const;
+
+/** Build the twin from the live header: same classes (same layout), headings as styled divs (one h1 per page). */
+function twinOf(host: HTMLElement) {
+  const twin = host.cloneNode(true) as HTMLElement;
+  twin.removeAttribute('style'); // the host's lens vars must inherit, not be frozen on the copy
+  const orig = [...host.querySelectorAll<HTMLElement>('*')];
+  const copy = [...twin.querySelectorAll<HTMLElement>('*')];
+  orig.forEach((el, i) => {
+    let t = copy[i];
+    t.removeAttribute('style'); // drop reveal/intro inline states: the twin is always the finished frame
+    if (el.closest('[aria-hidden="true"]') && !el.hasAttribute('data-split')) return;
+    if (el.matches('[data-split]')) t.textContent = el.getAttribute('aria-label') || el.textContent;
+    if (/^H[1-6]$/.test(el.tagName)) {
+      const d = document.createElement('div');
+      d.className = t.className;
+      d.append(...t.childNodes);
+      const cs = getComputedStyle(el);
+      COPY.forEach((k) => { (d.style as any)[k] = cs[k]; });
+      t.replaceWith(d);
+      copy[i] = t = d;
+    }
+    if (el.matches(TEXT) && !el.closest('.qa-tag')) {
+      const cs = getComputedStyle(el);
+      const text = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (text) {
+        const tag = document.createElement('span');
+        tag.className = 'qa-tag mono';
+        tag.textContent = `${el.dataset.qa || el.tagName} · ${Math.round(parseFloat(cs.fontSize))}px · ${text.length} chars · en-US ✓`;
+        t.style.position = 'relative';
+        t.append(tag);
+      }
+    }
+  });
+  twin.classList.add('inspect-twin');
+  twin.setAttribute('aria-hidden', 'true');
+  twin.setAttribute('inert', '');
+  twin.removeAttribute('data-inspect');
+  twin.querySelectorAll<HTMLElement>('*').forEach((el) => {
+    el.removeAttribute('id');
+    ['data-split', 'data-reveal', 'data-intro', 'data-delay', 'data-qa', 'data-qa-label', 'aria-label', 'aria-hidden'].forEach((a) => el.removeAttribute(a));
+  });
+  const cols = document.createElement('div');
+  cols.className = 'qa-cols';
+  cols.innerHTML = '<span></span>'.repeat(12);
+  twin.prepend(cols);
+  return twin;
+}
+
+export const inspect = () => onPage(() => {
+  if (isTouch() || prefersReducedMotion()) return;
+  const off: (() => void)[] = [];
+  document.querySelectorAll<HTMLElement>('[data-inspect]').forEach((host) => {
+    let twin = twinOf(host);
+    host.append(twin);
+    const ring = document.createElement('div');
+    ring.className = 'lens lens--sm';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span class="mono">QA</span>';
+    host.append(ring);
+    const sync = () => { twin.remove(); ring.remove(); twin = twinOf(host); host.append(twin, ring); };
+    document.fonts.ready.then(sync);
+    addEventListener('resize', sync);
+
+    const R = () => Math.min(Math.max(host.clientWidth * 0.09, 80), 150);
+    const pos = { x: host.clientWidth * 0.3, y: host.clientHeight * 0.55 };
+    const target = { ...pos };
+    const size = { r: 0 };
+    let pointerIn = false, last = -10;
+    const move = (e: PointerEvent) => {
+      const r = host.getBoundingClientRect();
+      target.x = e.clientX - r.left; target.y = e.clientY - r.top; pointerIn = true; last = gsap.ticker.time;
+    };
+    const leave = () => { pointerIn = false; };
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
+    const tick = () => {
+      const t = gsap.ticker.time;
+      const idle = !pointerIn || t - last > 2.5;
+      if (idle) {
+        target.x = host.clientWidth * (0.42 + Math.sin(t * 0.27) * 0.3);
+        target.y = host.clientHeight * (0.58 + Math.sin(t * 0.41 + 0.8) * 0.18);
+      }
+      const k = 1 - Math.pow(idle ? 0.975 : 0.82, gsap.ticker.deltaRatio());
+      pos.x += (target.x - pos.x) * k; pos.y += (target.y - pos.y) * k;
+      host.style.setProperty('--lx', `${pos.x}px`);
+      host.style.setProperty('--ly', `${pos.y}px`);
+      host.style.setProperty('--lr', `${size.r}px`);
+      gsap.set(ring, { x: pos.x, y: pos.y, scale: size.r / R(), autoAlpha: size.r > 4 ? 1 : 0 });
+    };
+    gsap.to(size, { r: R(), duration: 1.1, ease: ease.out, delay: 1.4 });
+    const st = ScrollTrigger.create({ trigger: host, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)) });
+    if (st.isActive) gsap.ticker.add(tick);
+    off.push(() => {
+      gsap.ticker.remove(tick);
+      removeEventListener('resize', sync);
+      twin.remove(); ring.remove();
+    });
+  });
+  return () => off.forEach((f) => f());
+});

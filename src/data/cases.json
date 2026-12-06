@@ -1,0 +1,713 @@
+[
+ {
+  "slug": "callao",
+  "accent": "#c1121f",
+  "title": "Cines Callao",
+  "eyebrow": "Personal Project · UX/UI · iOS App · 2025",
+  "meta": [
+   {
+    "label": "Role",
+    "value": "UX/UI Designer"
+   },
+   {
+    "label": "Platform",
+    "value": "iOS Mobile"
+   },
+   {
+    "label": "Duration",
+    "value": "8 weeks"
+   },
+   {
+    "label": "Tools",
+    "value": "Figma · Maze"
+   }
+  ],
+  "hero": [
+   {
+    "src": "Assets/Images/CaseStudies/Callao/hero-1.webp",
+    "alt": "Browse",
+    "w": 402,
+    "h": 874
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Callao/hero-2.webp",
+    "alt": "Detail",
+    "w": 402,
+    "h": 874
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Callao/hero-3.webp",
+    "alt": "Ticket",
+    "w": 402,
+    "h": 874
+   }
+  ],
+  "stats": [
+   {
+    "num": "4",
+    "desc": "Insight patterns identified from heuristic evaluation"
+   },
+   {
+    "num": "3",
+    "desc": "Primary jobs to be done defined"
+   },
+   {
+    "num": "40+",
+    "desc": "Components in the Figma design system"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "Problem",
+    "heading": "A beloved cinema, a frustrating experience.",
+    "body": [
+     "Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. As a Madrid resident and regular cinema-goer, I kept running into the same frustrations: showtimes buried behind multiple taps, a booking flow that felt transactional rather than exciting, and digital tickets nobody trusted.",
+     "This personal project explores how a mobile-first redesign could address those pain points through simplified navigation, improved schedule visibility, and a booking experience that feels like it belongs to a premium cinema, not a generic template."
+    ],
+    "insights": [],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Research & Insights",
+    "heading": "4 patterns that shaped everything.",
+    "body": [
+     "Rather than conducting formal user interviews, I relied on heuristic evaluation of the existing app, competitive analysis of cinema apps in Spain and abroad, and my own experience as a regular user. The patterns that emerged were consistent with common usability failures in entertainment booking apps."
+    ],
+    "insights": [
+     {
+      "title": "Navigation paralysis",
+      "body": "Finding showtimes took more than 3 taps. Most users opened Google instead, the app had lost the first moment of intent."
+     },
+     {
+      "title": "No discovery mode",
+      "body": "\"I don't always know what I want to watch.\" The app assumed decision-made users. Most weren't."
+     },
+     {
+      "title": "Checkout as chore",
+      "body": "Seat selection and payment felt transactional, not anticipatory. The excitement of going to the cinema was absent."
+     },
+     {
+      "title": "Digital ticket distrust",
+      "body": "Users printed paper backups \"just in case.\" Zero confidence in the digital ticket meant zero adoption."
+     }
+    ],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Design decisions",
+    "heading": "From sticky notes to flows that breathe.",
+    "body": [],
+    "insights": [],
+    "steps": [
+     {
+      "phase": "Define",
+      "name": "Jobs to be done",
+      "body": "Synthesised research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job."
+     },
+     {
+      "phase": "Explore",
+      "name": "8 information architectures",
+      "body": "Low-fidelity IA sketches evaluated through heuristic review. Discarded movie-first nav in favour of dual entry, browse by film OR by showtime."
+     },
+     {
+      "phase": "Build",
+      "name": "Component system first",
+      "body": "Built an atomic design system in Figma before any screens. Tokens for spacing, type, and colour ensured any change cascaded across 40+ artboards. WCAG AA contrast ratios baked into every token. Touch targets audited against 44×44px minimum. Screen reader labels planned for every interactive element."
+     },
+     {
+      "phase": "Multilingual",
+      "name": "Designed for Spanish, English, and Italian",
+      "body": "Cinema terminology varies significantly across languages, \"butaca\" (ES) vs. \"seat\" (EN) vs. \"posto\" (IT). Labels and date formats account for text expansion and locale conventions. Time formats use 24h for Spanish/Italian, 12h for English."
+     }
+    ],
+    "media": [
+     {
+      "src": "Assets/Images/CaseStudies/Callao/process-1.webp",
+      "alt": "Callao browse screen",
+      "w": 402,
+      "h": 874
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Callao/process-2.webp",
+      "alt": "Callao showtimes screen",
+      "w": 402,
+      "h": 874
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Callao/process-3.webp",
+      "alt": "Callao digital ticket",
+      "w": 402,
+      "h": 874
+     }
+    ],
+    "caption": "Browse · Showtimes · Digital ticket"
+   }
+  ],
+  "results": {
+   "headline": "Key design decisions and what I'd validate next.",
+   "items": [
+    {
+     "num": "Dual",
+     "desc": "Dual-entry navigation lets users browse by film or showtime, reducing decision points from the original app's linear flow"
+    },
+    {
+     "num": "40+",
+     "desc": "Component design system ensures consistency and speeds up iteration across all screens"
+    },
+    {
+     "num": "Ticket",
+     "desc": "Digital ticket redesign prioritises scannability and trust signals, timestamps, QR codes, and clear seat info"
+    },
+    {
+     "num": "AA",
+     "desc": "WCAG AA accessibility compliance built into every design token from day one"
+    }
+   ],
+   "body": [
+    "In a real-world scenario, I would validate these designs with moderated usability testing with regular cinema-goers in Madrid, A/B testing the dual-entry navigation against the original linear flow, and accessibility audits with screen reader users. I would also test the multilingual interface with native Spanish, English, and Italian speakers to catch truncation and cultural misalignment."
+   ]
+  },
+  "proto": {
+   "heading": "See it in motion.",
+   "sub": "The interactive Figma prototype walks the full booking journey, browse, seat selection, payment, and digital ticket.",
+   "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
+   "label": "View Figma Prototype ·"
+  }
+ },
+ {
+  "slug": "abruzzo",
+  "accent": "#2d6a4f",
+  "title": "Abruzzo Experience",
+  "eyebrow": "Personal Project · UX/UI · iOS App · 2024",
+  "meta": [
+   {
+    "label": "Role",
+    "value": "UX/UI Designer"
+   },
+   {
+    "label": "Platform",
+    "value": "iOS · Android"
+   },
+   {
+    "label": "Duration",
+    "value": "1 month"
+   },
+   {
+    "label": "Period",
+    "value": "Sep to Oct 2024"
+   }
+  ],
+  "hero": [
+   {
+    "src": "Assets/Images/CaseStudies/Abruzzo/hero-1.webp",
+    "alt": "Abruzzo discovery feed",
+    "w": 393,
+    "h": 852
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Abruzzo/hero-2.webp",
+    "alt": "Abruzzo experience detail",
+    "w": 393,
+    "h": 852
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Abruzzo/hero-3.webp",
+    "alt": "Abruzzo map exploration",
+    "w": 393,
+    "h": 852
+   }
+  ],
+  "stats": [
+   {
+    "num": "3",
+    "desc": "User groups defined as core audience, tourists, locals, and local businesses"
+   },
+   {
+    "num": "2",
+    "desc": "Direct competitors analysed, Airbnb Experiences and Abruzzocosafare"
+   },
+   {
+    "num": "1",
+    "desc": "Platform centralising what was scattered across dozens of sites and social pages"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "Problem",
+    "heading": "Abruzzo has a lot to offer. None of it is easy to find.",
+    "body": [
+     "As someone from Abruzzo, I have watched the region's experiences stay invisible online while Tuscany and the Amalfi Coast dominate every travel app. Events, activities, and local experiences are scattered across municipal websites, Facebook groups, WhatsApp chats, and niche organiser pages. For tourists, that means missed opportunities. For locals, it means never knowing what is happening in their own backyard.",
+     "The goal was a single platform connecting tourists, residents, and local businesses, centralising discovery without flattening the character of the region into a generic travel feed."
+    ],
+    "insights": [],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Research",
+    "heading": "The gap wasn't in Abruzzo. It was in the infrastructure around it.",
+    "body": [
+     "Competitive analysis of Airbnb Experiences and Abruzzocosafare, combined with personal experience as someone from the region. The gap wasn't in Abruzzo itself, it was in the digital infrastructure around it. No single app serves tourists, locals, and businesses together."
+    ],
+    "insights": [
+     {
+      "title": "Scattered information",
+      "body": "Finding events meant checking multiple websites, social media pages, and organiser platforms separately. No single source of truth existed for what is actually happening."
+     },
+     {
+      "title": "Missed opportunities",
+      "body": "Without a centralised source, both locals and tourists regularly miss events they would have attended. The problem is not interest, it is visibility."
+     },
+     {
+      "title": "Invisible local businesses",
+      "body": "Small operators and event organisers had no scalable way to reach an audience. Word of mouth and Facebook posts were the primary distribution channels."
+     },
+     {
+      "title": "Three distinct user needs",
+      "body": "Tourists need curation and guidance. Residents want to discover what is nearby. Businesses need a channel. One app, three different jobs to support."
+     }
+    ],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Design decisions",
+    "heading": "One app. Three audiences. One visual identity rooted in the region.",
+    "body": [],
+    "insights": [],
+    "steps": [
+     {
+      "phase": "Identity",
+      "name": "Colours from the Abruzzo flag",
+      "body": "The visual identity was grounded directly in Abruzzo's regional flag, not a generic travel palette. Green and white with red accents. The design immediately communicates where it belongs."
+     },
+     {
+      "phase": "Structure",
+      "name": "Centralised discovery",
+      "body": "Events, activities, and local businesses in one feed. Filterable by category, date, and location, so both a tourist planning a weekend and a local checking what is on tonight find what they need."
+     },
+     {
+      "phase": "Audience",
+      "name": "Wireframes across three user journeys",
+      "body": "Low-fidelity wireframes were built separately for each of the three user groups before moving to hi-fi, to ensure the same architecture served different entry points and goals. Accessibility designed in from the start: WCAG AA contrast ratios, large touch targets for one-handed outdoor use, and screen reader labels on every interactive element."
+     },
+     {
+      "phase": "Multilingual",
+      "name": "Built for Italian, English, and German",
+      "body": "Abruzzo's audience spans multiple languages. The UI was designed with text expansion in mind, Italian labels are ~20% longer than English equivalents, and German compound nouns require even more space. Layouts flex without truncation. Date and time formats follow locale conventions."
+     }
+    ],
+    "media": [
+     {
+      "src": "Assets/Images/CaseStudies/Abruzzo/process-1.webp",
+      "alt": "Discover experiences screen",
+      "w": 393,
+      "h": 852
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Abruzzo/process-2.webp",
+      "alt": "Event detail screen",
+      "w": 393,
+      "h": 852
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Abruzzo/process-3.webp",
+      "alt": "Nearby map screen",
+      "w": 1179,
+      "h": 2556
+     }
+    ],
+    "caption": "Discover · Event detail · Explore nearby"
+   }
+  ],
+  "results": {
+   "headline": "One platform designed to serve three audiences. Here's what I'd validate next.",
+   "items": [
+    {
+     "num": "3",
+     "desc": "User groups served by a single unified architecture"
+    },
+    {
+     "num": "2",
+     "desc": "Direct competitors benchmarked during research"
+    },
+    {
+     "num": "1",
+     "desc": "Regional identity system built from the Abruzzo flag"
+    },
+    {
+     "num": "0",
+     "desc": "Existing apps that cover tourists, locals, and businesses together"
+    }
+   ],
+   "body": [
+    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organisers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian, English, and German would ensure no truncation or cultural misalignment."
+   ]
+  },
+  "proto": {
+   "heading": "Explore the app.",
+   "sub": "Prototype covers discovery, event detail, and the local business view across all three user journeys.",
+   "href": "https://www.figma.com/proto/SfANddsMfisBDcyyWKor8F/AbruzzoExperience-App-iOS?page-id=0%3A1&node-id=84-852&starting-point-node-id=2%3A3&t=pW0iDZgQi16NpGdq-1",
+   "label": "View Figma Prototype ·"
+  }
+ },
+ {
+  "slug": "dicarlobus",
+  "accent": "#f77f00",
+  "title": "Dicarlobus",
+  "eyebrow": "Personal Project · UX/UI · Transport · 2024",
+  "meta": [
+   {
+    "label": "Role",
+    "value": "UX/UI Designer"
+   },
+   {
+    "label": "Platform",
+    "value": "Mobile · Web"
+   },
+   {
+    "label": "Duration",
+    "value": "5 weeks"
+   },
+   {
+    "label": "Tools",
+    "value": "Figma · FigJam"
+   }
+  ],
+  "hero": [
+   {
+    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-1.webp",
+    "alt": "Dicarlobus home screen",
+    "w": 393,
+    "h": 852
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-2.webp",
+    "alt": "Dicarlobus live schedule",
+    "w": 393,
+    "h": 852
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-3.webp",
+    "alt": "Dicarlobus digital ticket",
+    "w": 393,
+    "h": 852
+   }
+  ],
+  "stats": [
+   {
+    "num": "0→1",
+    "desc": "Brand identity built from scratch, extracted from a generic shared template"
+   },
+   {
+    "num": "2",
+    "desc": "Distinct user needs addressed, commuters and tourists"
+   },
+   {
+    "num": "AA",
+    "desc": "WCAG accessibility compliance targeted from the design token level"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "Problem",
+    "heading": "Same template. Different company. No one could tell.",
+    "body": [
+     "Dicarlobus is a regional bus operator in Abruzzo serving both local commuters and tourists. Their existing app was built on a generic public transport template shared with other operators, same layout, same components, barely differentiated branding.",
+     "The significant challenge: extracting a distinct brand identity from an application that shared a generic template with other public transportation services. Every design decision had to earn its place: it had to mean something to the people who relied on this service daily."
+    ],
+    "insights": [],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Research & Insights",
+    "heading": "Commuters and tourists. One app. Completely different urgency levels.",
+    "body": [
+     "Heuristic evaluation of the existing app, competitive analysis of transit apps in Italy and abroad, and personal observation as a regular user. Two distinct user groups emerged: daily commuters who needed speed, and tourists who needed guidance and confidence. The existing app served neither, it was built for an abstract transit user who does not exist."
+    ],
+    "insights": [
+     {
+      "title": "Commuters need speed",
+      "body": "Daily users needed their route in one tap, not buried under content meant for first-timers. The current app treated every user as a tourist."
+     },
+     {
+      "title": "Tourists need reassurance",
+      "body": "Visitors could not tell if the schedule was live or outdated. Trust signals, timestamps, real-time indicators, were completely absent."
+     },
+     {
+      "title": "Generic means invisible",
+      "body": "Multiple users thought they had used the same app for different bus companies. Zero brand recall eroded trust before the service was even evaluated."
+     },
+     {
+      "title": "Accessibility failures",
+      "body": "The existing interface failed WCAG AA on contrast, touch target size, and screen reader labelling, alienating a significant user base."
+     }
+    ],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Design decisions",
+    "heading": "Identity first. Interface second.",
+    "body": [],
+    "insights": [],
+    "steps": [
+     {
+      "phase": "Brand",
+      "name": "Extracting identity from nothing",
+      "body": "Built a colour system, type hierarchy, and iconography language from scratch, rooted in the amber and terracotta palette of Abruzzo's landscape. Starting from the one asset Dicarlobus owned: the name."
+     },
+     {
+      "phase": "Structure",
+      "name": "Context-aware homepage",
+      "body": "Commuters see saved routes immediately. Tourists see curated routes and onboarding. Same architecture, different surface, adapts to returning vs. first-time users."
+     },
+     {
+      "phase": "Clarity",
+      "name": "Schedules as the product",
+      "body": "Redesigned the schedule view as the primary product surface. Realtime status, departure countdown, and platform info scannable in under 2 seconds, a design hypothesis to test with real users."
+     },
+     {
+      "phase": "Accessibility",
+      "name": "WCAG AA from the token level",
+      "body": "Rebuilt colour system with contrast ratios baked into design tokens. Every touch target audited against 44×44px minimum. Screen reader labels reviewed on every element. Colour never used as the only indicator."
+     }
+    ],
+    "media": [
+     {
+      "src": "Assets/Images/CaseStudies/Dicarlobus/process-1.webp",
+      "alt": "Context-aware home",
+      "w": 393,
+      "h": 852
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Dicarlobus/process-2.webp",
+      "alt": "Real-time schedule view",
+      "w": 393,
+      "h": 852
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Dicarlobus/process-3.webp",
+      "alt": "Ticket validation screen",
+      "w": 393,
+      "h": 852
+     }
+    ],
+    "caption": "Context-aware home · Real-time schedule · Digital ticket"
+   }
+  ],
+  "results": {
+   "headline": "From generic template to recognisable brand. Built from the ground up.",
+   "items": [
+    {
+     "num": "0→1",
+     "desc": "Distinct brand identity extracted from a shared template"
+    },
+    {
+     "num": "−3",
+     "desc": "Taps reduced from 5 to 2 in the path to schedule information, a hypothesis to validate"
+    },
+    {
+     "num": "AA",
+     "desc": "WCAG AA compliance targeted from the design token level"
+    },
+    {
+     "num": "IT",
+     "desc": "Multilingual layout designed for Italian, English, and German text expansion"
+    }
+   ],
+   "body": [
+    "In a real-world scenario, I would validate these designs with moderated usability testing with both commuter and tourist personas, A/B testing the context-aware homepage against the original, and accessibility audits with assistive technology users. I would also test the multilingual interface with native speakers of each language to catch truncation and layout issues."
+   ]
+  },
+  "proto": {
+   "heading": "Ride the route.",
+   "sub": "Interactive prototype covers both commuter and visitor flows, from route search to digital ticket, including the real-time schedule view.",
+   "href": "https://www.figma.com/proto/jH5fTnwgC5xnkMW7GPUPNJ/Dicarlo-Bus-Redesign-App-iOS?page-id=0%3A1&node-id=115-1628&p=f&viewport=195%2C176%2C0.09&t=PcGWeQT0xejdsURO-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=115%3A1578",
+   "label": "View Figma Prototype ·"
+  }
+ },
+ {
+  "slug": "quickcheckout",
+  "accent": "#2563eb",
+  "title": "QuickCheckout",
+  "eyebrow": "Personal Project · UX/UI · Kiosk · 2024",
+  "meta": [
+   {
+    "label": "Role",
+    "value": "UX/UI Designer"
+   },
+   {
+    "label": "Platform",
+    "value": "Kiosk · Tablet"
+   },
+   {
+    "label": "Duration",
+    "value": "1 month"
+   },
+   {
+    "label": "Period",
+    "value": "Aug to Sep 2024"
+   }
+  ],
+  "hero": [
+   {
+    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-1.webp",
+    "alt": "QuickCheckout cart step",
+    "w": 1366,
+    "h": 1024
+   },
+   {
+    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-2.webp",
+    "alt": "QuickCheckout payment step",
+    "w": 1366,
+    "h": 1024
+   },
+   {
+    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-3.webp",
+    "alt": "QuickCheckout order confirmation",
+    "w": 1366,
+    "h": 1024
+   }
+  ],
+  "stats": [
+   {
+    "num": "2",
+    "desc": "Countries studied, Italian and American supermarket self-checkout systems"
+   },
+   {
+    "num": "4",
+    "desc": "Core pain points identified through observation and heuristic evaluation"
+   },
+   {
+    "num": "2",
+    "desc": "Distinct user personas defined for the kiosk context"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "Problem",
+    "heading": "Self-checkout promises speed. Usually delivers frustration.",
+    "body": [
+     "Supermarket self-checkout machines are everywhere, and almost universally disliked. As someone who has used them across Italy and the US, I kept encountering the same friction points: scanner errors with no recovery path, frozen screens with no context, unclear payment hierarchies, and error states that required staff intervention.",
+     "This personal project explores how a kiosk redesign could address those pain points through clear feedback, honest error recovery, and a payment flow that reflects how people actually pay, not how systems assume they do."
+    ],
+    "insights": [],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Research",
+    "heading": "Tested in real supermarkets. Observed in two countries.",
+    "body": [
+     "Research combined heuristic evaluation of self-checkout interfaces in Italian and American supermarkets, a survey on checkout experiences and payment preferences, and direct personal testing across multiple stores. The problems that surfaced were consistent regardless of brand or country, suggesting systemic design failures, not isolated bugs."
+    ],
+    "insights": [
+     {
+      "title": "Frequent technical failures",
+      "body": "Scanner malfunctions, frozen screens, and software errors were encountered across every system tested. Each one breaks the promise of a faster checkout and leaves the user without a next step."
+     },
+     {
+      "title": "Interfaces designed for no one",
+      "body": "Navigation logic that confused first-time users and offered nothing faster for experienced ones. The interface assumed a middle-ground user that does not exist."
+     },
+     {
+      "title": "Payment step as a dead end",
+      "body": "Limited or unclear payment options disrupted the final step. Survey data showed cards are the dominant preference, but the UI rarely reflected that priority."
+     },
+     {
+      "title": "No way back from errors",
+      "body": "When something went wrong, the machine offered no path forward without staff assistance. The system failed without a recovery mechanism, turning self-checkout into assisted checkout."
+     }
+    ],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Design decisions",
+    "heading": "Every screen answers one question: what does the user need right now?",
+    "body": [],
+    "insights": [],
+    "steps": [
+     {
+      "phase": "Clarity",
+      "name": "Item illustrations + photo confirmation",
+      "body": "Each scanned item displays its photo and name. Visual confirmation reduces mis-scans and gives users real-time confidence in what is in their cart."
+     },
+     {
+      "phase": "Recovery",
+      "name": "Errors with a next step",
+      "body": "Every error state tells the user exactly what to do next. No dead ends, no waiting, the system guides recovery without requiring staff involvement."
+     },
+     {
+      "phase": "Payment",
+      "name": "Card-first, options visible",
+      "body": "Payment method hierarchy reflects actual usage: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment, before payment, not after."
+     },
+     {
+      "phase": "Accessibility",
+      "name": "Kiosk-specific constraints",
+      "body": "Large touch targets (minimum 44×44px, ideally larger for public screens), high contrast for bright retail environments, and clear error states that do not rely on colour alone. Every screen was designed with these constraints in mind."
+     }
+    ],
+    "media": [
+     {
+      "src": "Assets/Images/CaseStudies/QuickCheckout/process-1.webp",
+      "alt": "Cart scanning interface",
+      "w": 1366,
+      "h": 1024
+     },
+     {
+      "src": "Assets/Images/CaseStudies/QuickCheckout/process-2.webp",
+      "alt": "Error recovery flow",
+      "w": 1024,
+      "h": 655
+     },
+     {
+      "src": "Assets/Images/CaseStudies/QuickCheckout/process-3.webp",
+      "alt": "Payment completion screen",
+      "w": 1366,
+      "h": 1024
+     }
+    ],
+    "caption": "Scan · Error recovery · Payment"
+   }
+  ],
+  "results": {
+   "headline": "Design decisions built on observation, not assumptions.",
+   "items": [
+    {
+     "num": "4",
+     "desc": "Pain points addressed end-to-end in the redesign"
+    },
+    {
+     "num": "0",
+     "desc": "Error states designed without a clear next step"
+    },
+    {
+     "num": "2",
+     "desc": "Countries studied to ground decisions in real behaviour"
+    },
+    {
+     "num": "1",
+     "desc": "Unified kiosk UI that scales across store formats"
+    }
+   ],
+   "body": [
+    "In a real-world scenario, I would validate these designs with moderated usability testing in actual supermarket environments, A/B testing the error recovery flow against the current interface, and accessibility testing with users who have motor and visual impairments. I would also run card-sorting exercises to confirm the payment hierarchy reflects real user priorities."
+   ]
+  },
+  "proto": null
+ }
+]
