@@ -1,0 +1,52 @@
+/* "The QA pass" tokens. See DESIGN.md. */
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('/fonts/supreme-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Martian'; src: url('/fonts/martian-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+/* Metric-matched fallbacks keep CLS near zero while the webfonts swap in. */
+@font-face { font-family: 'Supreme Fallback'; src: local('Arial'); size-adjust: 101%; ascent-override: 92%; descent-override: 24%; }
+
+:root {
+  --c-ground: #e7e9ec;
+  --c-ink: #0c0d10;
+  --c-muted: #565c66;
+  --c-line: rgb(12 13 16 / 0.14);
+  --c-red: #ff2e4d;      /* redline: marks and fills, never small text on ground */
+  --c-red-ink: #c40d2b;  /* redline when it must be text on ground (AA ≥ 4.5) */
+  --c-qa: #0c0d10;       /* QA layer ground */
+  --c-qa-ink: #e7e9ec;
+  --c-qa-muted: #9aa1ad;
+
+  /* engine contract names */
+  --c-bg: var(--c-ground);
+  --c-fg: var(--c-ink);
+  --c-accent: var(--c-red);
+  --c-curtain: var(--c-ink);
+
+  --f-display: 'Supreme', 'Supreme Fallback', system-ui, sans-serif;
+  --f-body: 'Supreme', 'Supreme Fallback', system-ui, sans-serif;
+  --f-mono: 'Martian', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --t-mega: clamp(4.25rem, 0.6rem + 15.6vw, 17.5rem);
+  --t-xl: clamp(2.6rem, 1.2rem + 5.4vw, 7rem);
+  --t-l: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  --t-m: clamp(1.25rem, 1.08rem + 0.7vw, 1.75rem);
+  --t-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
+  --t-mono: 0.6875rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --header-h: 4.5rem;
+  --radius: 0px;
+
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  --z-content: 1;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-curtain: 90;
+  --z-loader: 100;
+}
