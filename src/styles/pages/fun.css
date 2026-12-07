@@ -243,6 +243,9 @@
   border-top: 2px solid var(--c-red);
 }
 .fun .song-card-waveform { display: flex; align-items: flex-end; gap: 2px; height: 18px; flex-shrink: 0; }
+/* Hidden while the card flips to the video, so the meter doesn't slide across as the card widens. */
+.fun .song-card-waveform { transition: opacity 0.2s var(--e-out); }
+.fun .song-card.flipped .song-card-waveform { opacity: 0; }
 .fun .song-card-waveform span {
   display: block;
   width: 3px;
@@ -826,8 +829,6 @@
 /* client:only island: reserve the fold so the footer does not jump up before hydration */
 .fun { min-height: 100svh; }
 
-.fun .song-card-watch { display: inline-flex; gap: 0.4rem; margin-top: 0.75rem; min-height: 44px; align-items: center; padding: 0 1rem; background: var(--c-ground); color: var(--c-ink); font-size: var(--t-s); font-weight: 500; pointer-events: auto; transition: translate 0.35s var(--e-out); }
-@media (hover: hover) { .fun .song-card-watch:hover { translate: 3px 0; } }
 
 .fun .travel-more { display: flex; align-items: baseline; gap: 1rem; margin: 2rem auto 0; min-height: 48px; padding: 0 1.5rem; border: 1.5px solid var(--c-ink); font-weight: 500; transition: background 0.3s var(--e-soft), color 0.3s var(--e-soft); }
 .fun .travel-more .mono { color: var(--c-muted); }
