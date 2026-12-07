@@ -660,8 +660,6 @@
           <p class="song-card-back-title">{song.title}</p>
           {#if canPreview}
             <div class="preview-badge"><span class="preview-dot"></span>Preview</div>
-          {:else}
-            <a class="song-card-watch" tabindex={flipped ? 0 : -1} href={song.youtubeUrl} target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
           {/if}
         </div>
       </div>
