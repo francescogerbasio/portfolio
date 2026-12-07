@@ -141,7 +141,7 @@ export const lens = () => onPage(({ intro }) => {
   // Grow in as the second beat, once the name has stopped moving (first load, reload or a click).
   const grow = { v: 0 };
   let growTween: gsap.core.Tween | undefined;
-  const cancelSettle = whenSettled(stage, intro, () => { growTween = gsap.to(grow, { v: 1, duration: 1.1, ease: ease.out, delay: 0.2 }); });
+  const cancelSettle = whenSettled(stage, intro, () => { growTween = gsap.to(grow, { v: 1, duration: 0.75, ease: ease.out, delay: 0.05 }); });
   setVars(pos.x, pos.y, 0);
 
   const st = ScrollTrigger.create({
