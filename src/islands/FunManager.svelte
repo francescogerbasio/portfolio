@@ -652,7 +652,7 @@
       <div class="song-card-back">
         {#if canPreview}
           <iframe id="youtubePreview" src={previewSrc} title="YouTube preview" frameborder="0"
-                  allow="autoplay; encrypted-media" allowfullscreen tabindex="-1"></iframe>
+                  allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen tabindex="-1"></iframe>
         {:else}
           <img src={`https://i.ytimg.com/vi/${song.youtubeEmbedId}/hqdefault.jpg`} alt={song.title} width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
         {/if}

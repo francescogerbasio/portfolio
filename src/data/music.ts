@@ -33,8 +33,7 @@ export const musicData: MusicData = {
     artwork: img('/Assets/Images/Music/Bronx.webp'),
     youtubeUrl: 'https://youtu.be/d2nUN5jcyfE?si=RycWPCsKHkMKrIsQ',
     youtubeEmbedId: 'd2nUN5jcyfE',
-    // Checked 2026-12-06: the embed shows "video unavailable" while other videos embed fine. Set to true once embedding works again.
-    embeddable: false
+    embeddable: true
   },
   artists: [
     {
