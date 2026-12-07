@@ -45,11 +45,13 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="case-stats wrap" aria-label="In numbers">
-      <dl>
-        {c.stats.map((s) => <div data-reveal="up"><dt>{s.desc}</dt><dd>{s.num}</dd></div>)}
-      </dl>
-    </section>
+    {c.stats.length > 0 && (
+      <section class="case-stats wrap" aria-label="In numbers">
+        <dl>
+          {c.stats.map((s) => <div data-reveal="up"><dt>{s.desc}</dt><dd>{s.num}</dd></div>)}
+        </dl>
+      </section>
+    )}
 
     {problem && (
       <section class="case-problem wrap" aria-labelledby="problem-h">

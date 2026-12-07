@@ -114,7 +114,7 @@ export type CaseStudy = (typeof casesJson)[number] & {
 const caseMeta: Record<string, { summary: string; discipline: string; year: number; cover: string }> = {
   callao: {
     summary:
-      'A mobile-first redesign for a Madrid landmark cinema. Dual-entry navigation, a component system, and a digital ticket people trust.',
+      'A mobile-first redesign for a Madrid landmark cinema. Dual-entry navigation, screens built on Apple’s design system components, and a digital ticket people trust.',
     discipline: 'iOS app',
     year: 2025,
     cover: 'CinesCallao',
@@ -128,14 +128,14 @@ const caseMeta: Record<string, { summary: string; discipline: string; year: numb
   },
   dicarlobus: {
     summary:
-      'A regional bus company rebuilt from a shared template into its own identity, with schedules and tickets redesigned to WCAG AA.',
+      'A regional bus company rebuilt from a shared template into its own identity, with schedules and tickets redesigned and contrast and text size checked against WCAG.',
     discipline: 'Transport app',
     year: 2024,
     cover: 'DicarlobusRedesign',
   },
   quickcheckout: {
     summary:
-      'A self-checkout kiosk designed from observation in Italian and American supermarkets. Error recovery first, card-first payment.',
+      'A self-checkout kiosk designed from observation in supermarkets. Error recovery first, card-first payment.',
     discipline: 'Kiosk',
     year: 2024,
     cover: 'QuickCheckout',
@@ -167,16 +167,16 @@ export const about = {
 
 export const timeline = [
   { years: '2025', role: 'Localization QA Tester', org: 'Universally Speaking', place: 'Madrid', body: 'Italian LQA on console, PC and mobile titles. Bugs logged in JIRA, strings checked in Bonsai.' },
-  { years: '2024', role: 'UX/UI Designer', org: 'Independent projects', place: 'Italy', body: 'Four app redesigns from research to prototype. One cut navigation time by 30%.' },
+  { years: '2024', role: 'UX/UI Designer', org: 'Independent projects', place: 'Italy', body: 'Three app redesigns and one kiosk, from research to prototype.' },
   { years: '2024', role: 'UX/UI Design', org: 'Talent Garden', place: 'Italy', body: 'Formal UX training, followed by the Google UX and W3C accessibility courses.' },
-  { years: '2019 to 2022', role: 'Music Producer', org: 'BeatStars, independent', place: 'Italy', body: 'Original tracks and placements. SAE Urban Music Production certificate.' },
+  { years: '2019 to 2022', role: 'Music Producer', org: 'BeatStars, independent', place: 'Italy', body: 'Original tracks, one official release. SAE Urban Music Production certificate.' },
   { years: '2014 to 2019', role: 'Computer Science & Telecommunications', org: 'I.I.S. E. Alessandrini', place: 'Abruzzo', body: 'Where the habit of opening things up to see how they work started.' },
 ];
 
 export const skills = [
-  { group: 'UX & product design', items: ['UX research', 'User interviews', 'Wireframing & prototyping', 'Figma', 'Information architecture', 'Design systems', 'Usability testing', 'Responsive design'] },
-  { group: 'Quality & localization', items: ['Localization QA', 'Functional QA', 'JIRA, Confluence', 'WCAG 2.1 accessibility', 'Italian ↔ English', 'Spanish', 'Multilingual UX'] },
-  { group: 'Development & AI', items: ['HTML, CSS', 'JavaScript', 'Prompt engineering', 'AI workflow design', 'Framer', 'Adobe Creative Suite', 'Design thinking'] },
+  { group: 'UX & product design', items: ['UX research', 'Heuristic evaluation', 'Competitive analysis', 'Personas & journey maps', 'Wireframing & prototyping', 'Figma, FigJam', 'Information architecture', 'Design systems', 'Responsive design'] },
+  { group: 'Quality & localization', items: ['Localization QA', 'Functional QA', 'JIRA, Bonsai', 'WCAG 2.1 accessibility', 'Italian ↔ English', 'Spanish', 'Multilingual UX'] },
+  { group: 'Development & AI', items: ['HTML, CSS', 'JavaScript', 'Prompt engineering', 'AI workflow design', 'Design thinking'] },
 ];
 
 export const certifications = [
