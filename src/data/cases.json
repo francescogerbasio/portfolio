@@ -14,12 +14,8 @@
     "value": "iOS Mobile"
    },
    {
-    "label": "Duration",
-    "value": "8 weeks"
-   },
-   {
     "label": "Tools",
-    "value": "Figma · Maze"
+    "value": "Figma · FigJam"
    }
   ],
   "hero": [
@@ -52,8 +48,8 @@
     "desc": "Primary jobs to be done defined"
    },
    {
-    "num": "40+",
-    "desc": "Components in the Figma design system"
+    "num": "25",
+    "desc": "Hi-fi mockups, built on Apple's design system components"
    }
   ],
   "sections": [
@@ -78,7 +74,7 @@
     "insights": [
      {
       "title": "Navigation paralysis",
-      "body": "Finding showtimes took more than 3 taps. Most users opened Google instead, the app had lost the first moment of intent."
+      "body": "Finding showtimes took more than 3 taps. The app lost the first moment of intent."
      },
      {
       "title": "No discovery mode",
@@ -90,7 +86,7 @@
      },
      {
       "title": "Digital ticket distrust",
-      "body": "Users printed paper backups \"just in case.\" Zero confidence in the digital ticket meant zero adoption."
+      "body": "The digital ticket lacked the trust signals needed to rely on it."
      }
     ],
     "steps": [],
@@ -110,13 +106,13 @@
      },
      {
       "phase": "Explore",
-      "name": "8 information architectures",
-      "body": "Low-fidelity IA sketches evaluated through heuristic review. Discarded movie-first nav in favor of dual entry, browse by film OR by showtime."
+      "name": "Information architecture",
+      "body": "IA sitemap mapped in FigJam and evaluated through heuristic review. Discarded movie-first nav in favor of dual entry, browse by film OR by showtime."
      },
      {
       "phase": "Build",
-      "name": "Component system first",
-      "body": "Built an atomic design system in Figma before any screens. Tokens for spacing, type, and color ensured any change cascaded across 40+ artboards. WCAG AA contrast ratios baked into every token. Touch targets audited against 44×44px minimum. Screen reader labels planned for every interactive element."
+      "name": "Built on Apple's design system",
+      "body": "Screens were assembled from Apple's design system components instead of a custom system, carried through 25 hi-fi mockups and an interactive Figma prototype. Contrast and text size checked against WCAG."
      },
      {
       "phase": "Multilingual",
@@ -155,16 +151,16 @@
      "desc": "Dual-entry navigation lets users browse by film or showtime, reducing decision points from the original app's linear flow"
     },
     {
-     "num": "40+",
-     "desc": "Component design system ensures consistency and speeds up iteration across all screens"
+     "num": "25",
+     "desc": "Hi-fi mockups built with Apple's design system components for consistency across all screens"
     },
     {
      "num": "Ticket",
      "desc": "Digital ticket redesign prioritizes scannability and trust signals, timestamps, QR codes, and clear seat info"
     },
     {
-     "num": "AA",
-     "desc": "WCAG AA accessibility compliance built into every design token from day one"
+     "num": "WCAG",
+     "desc": "Contrast and text size checked against WCAG"
     }
    ],
    "body": [
@@ -198,7 +194,7 @@
    },
    {
     "label": "Period",
-    "value": "Sep to Oct 2024"
+    "value": "Aug 2024"
    }
   ],
   "hero": [
@@ -295,12 +291,12 @@
      {
       "phase": "Audience",
       "name": "Wireframes across three user journeys",
-      "body": "Low-fidelity wireframes were built separately for each of the three user groups before moving to hi-fi, to ensure the same architecture served different entry points and goals. Accessibility designed in from the start: WCAG AA contrast ratios, large touch targets for one-handed outdoor use, and screen reader labels on every interactive element."
+      "body": "Low-fidelity wireframes were built separately for each of the three user groups before moving to hi-fi, to ensure the same architecture served different entry points and goals. Accessibility considered from the start: contrast and text size checked against WCAG, and large touch targets for one-handed outdoor use."
      },
      {
       "phase": "Multilingual",
-      "name": "Built for Italian, English, and German",
-      "body": "Abruzzo's audience spans multiple languages. The UI was designed with text expansion in mind, Italian labels are ~20% longer than English equivalents, and German compound nouns require even more space. Layouts flex without truncation. Date and time formats follow locale conventions."
+      "name": "Built for Italian and English",
+      "body": "Abruzzo's audience spans multiple languages. The UI was designed with text expansion in mind, Italian labels are ~20% longer than English equivalents. Layouts flex without truncation. Date and time formats follow locale conventions."
      }
     ],
     "media": [
@@ -347,7 +343,7 @@
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organizers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian, English, and German would ensure no truncation or cultural misalignment."
+    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organizers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian and English would ensure no truncation or cultural misalignment."
    ]
   },
   "proto": {
@@ -370,10 +366,6 @@
    {
     "label": "Platform",
     "value": "Mobile · Web"
-   },
-   {
-    "label": "Duration",
-    "value": "5 weeks"
    },
    {
     "label": "Tools",
@@ -410,8 +402,8 @@
     "desc": "Distinct user needs addressed, commuters and tourists"
    },
    {
-    "num": "AA",
-    "desc": "WCAG accessibility compliance targeted from the design token level"
+    "num": "WCAG",
+    "desc": "Contrast and text size checked against WCAG"
    }
   ],
   "sections": [
@@ -444,11 +436,11 @@
      },
      {
       "title": "Generic means invisible",
-      "body": "Multiple users thought they had used the same app for different bus companies. Zero brand recall eroded trust before the service was even evaluated."
+      "body": "Zero brand recall eroded trust before the service was even evaluated."
      },
      {
-      "title": "Accessibility failures",
-      "body": "The existing interface failed WCAG AA on contrast, touch target size, and screen reader labeling, alienating a significant user base."
+      "title": "Accessibility checks",
+      "body": "Contrast and text size in the existing interface were checked against WCAG, and the same checks carried into the redesign."
      }
     ],
     "steps": [],
@@ -478,8 +470,8 @@
      },
      {
       "phase": "Accessibility",
-      "name": "WCAG AA from the token level",
-      "body": "Rebuilt color system with contrast ratios baked into design tokens. Every touch target audited against 44×44px minimum. Screen reader labels reviewed on every element. Color never used as the only indicator."
+      "name": "Contrast and text size checked against WCAG",
+      "body": "The rebuilt color system and type hierarchy were checked against WCAG for contrast and text size."
      }
     ],
     "media": [
@@ -513,16 +505,12 @@
      "desc": "Distinct brand identity extracted from a shared template"
     },
     {
-     "num": "−3",
-     "desc": "Taps reduced from 5 to 2 in the path to schedule information, a hypothesis to validate"
-    },
-    {
-     "num": "AA",
-     "desc": "WCAG AA compliance targeted from the design token level"
+     "num": "WCAG",
+     "desc": "Contrast and text size checked against WCAG"
     },
     {
      "num": "IT",
-     "desc": "Multilingual layout designed for Italian, English, and German text expansion"
+     "desc": "Multilingual layout designed for Italian and English text expansion"
     }
    ],
    "body": [
@@ -553,10 +541,6 @@
    {
     "label": "Duration",
     "value": "1 month"
-   },
-   {
-    "label": "Period",
-    "value": "Aug to Sep 2024"
    }
   ],
   "hero": [
@@ -579,26 +563,13 @@
     "h": 1024
    }
   ],
-  "stats": [
-   {
-    "num": "2",
-    "desc": "Countries studied, Italian and American supermarket self-checkout systems"
-   },
-   {
-    "num": "4",
-    "desc": "Core pain points identified through observation and heuristic evaluation"
-   },
-   {
-    "num": "2",
-    "desc": "Distinct user personas defined for the kiosk context"
-   }
-  ],
+  "stats": [],
   "sections": [
    {
     "tag": "Problem",
     "heading": "Self-checkout promises speed. Usually delivers frustration.",
     "body": [
-     "Supermarket self-checkout machines are everywhere, and almost universally disliked. As someone who has used them across Italy and the US, I kept encountering the same friction points: scanner errors with no recovery path, frozen screens with no context, unclear payment hierarchies, and error states that required staff intervention.",
+     "Supermarket self-checkout machines are everywhere, and almost universally disliked. As someone who has used them, I kept encountering the same friction points: scanner errors with no recovery path, frozen screens with no context, unclear payment hierarchies, and error states that required staff intervention.",
      "This personal project explores how a kiosk redesign could address those pain points through clear feedback, honest error recovery, and a payment flow that reflects how people actually pay, not how systems assume they do."
     ],
     "insights": [],
@@ -608,9 +579,9 @@
    },
    {
     "tag": "Research",
-    "heading": "Tested in real supermarkets. Observed in two countries.",
+    "heading": "Tested in real supermarkets.",
     "body": [
-     "Research combined heuristic evaluation of self-checkout interfaces in Italian and American supermarkets, a survey on checkout experiences and payment preferences, and direct personal testing across multiple stores. The problems that surfaced were consistent regardless of brand or country, suggesting systemic design failures, not isolated bugs."
+     "Research combined heuristic evaluation of self-checkout interfaces and direct personal testing across multiple stores. The problems that surfaced were consistent regardless of brand, suggesting systemic design failures, not isolated bugs."
     ],
     "insights": [
      {
@@ -623,7 +594,7 @@
      },
      {
       "title": "Payment step as a dead end",
-      "body": "Limited or unclear payment options disrupted the final step. Survey data showed cards are the dominant preference, but the UI rarely reflected that priority."
+      "body": "Limited or unclear payment options disrupted the final step."
      },
      {
       "title": "No way back from errors",
@@ -653,12 +624,12 @@
      {
       "phase": "Payment",
       "name": "Card-first, options visible",
-      "body": "Payment method hierarchy reflects actual usage: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment, before payment, not after."
+      "body": "Payment method hierarchy: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment, before payment, not after."
      },
      {
       "phase": "Accessibility",
       "name": "Kiosk-specific constraints",
-      "body": "Large touch targets (minimum 44×44px, ideally larger for public screens), high contrast for bright retail environments, and clear error states that do not rely on color alone. Every screen was designed with these constraints in mind."
+      "body": "Large touch targets for public screens, high contrast for bright retail environments, and clear error states that do not rely on color alone. Every screen was designed with these constraints in mind."
      }
     ],
     "media": [
@@ -688,16 +659,8 @@
    "headline": "Design decisions built on observation, not assumptions.",
    "items": [
     {
-     "num": "4",
-     "desc": "Pain points addressed end-to-end in the redesign"
-    },
-    {
      "num": "0",
      "desc": "Error states designed without a clear next step"
-    },
-    {
-     "num": "2",
-     "desc": "Countries studied to ground decisions in real behavior"
     },
     {
      "num": "1",
