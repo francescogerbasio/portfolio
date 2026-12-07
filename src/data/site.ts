@@ -51,8 +51,8 @@ export type Credit = {
   /** NDA: title, studio, link and cover ship only encrypted (src/pages/nda/[id].json.ts) and unlock with the password. */
   nda?: { id: string };
   /** Unannounced: shown redacted with a countdown; the browser reveals it at this date. */
-  /** id names its reveal/<id>.json, which only builds on or after `at`. */
-  reveal?: { id: string; at: string; label: string };
+  /** id names its reveal/<id>.json, which only builds on or after `at`. No `at`: stays redacted, no countdown. */
+  reveal?: { id: string; at?: string; label: string };
 };
 
 // Credited in-game: Italian Localization QA.
@@ -69,33 +69,40 @@ export const credited: Credit[] = [
     cover: 'GundamRogueOrbit',
     reveal: { id: 'u1', at: '2027-03-05T00:00:00+01:00', label: 'Unannounced project' },
   },
+  // No release date yet: title, studio and link stay out of the repo until it is announced.
+  { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u2', label: 'Unannounced project' } },
+  { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u3', label: 'Unannounced project' } },
 ];
 
 // Worked on as Italian LQA tester, not credited in-game.
 export const workedOn: Credit[] = [
   { title: "Elden Ring", studio: "FromSoftware", year: 2026, href: "https://en.bandainamcoent.eu/elden-ring/elden-ring" },
+  { title: "Civilization VII", studio: "Firaxis Games", year: 2026, href: "https://civilization.2k.com/civ-vii/" },
+  { title: "NBA 2K26", studio: "Visual Concepts", year: 2026, href: "https://nba.2k.com/en-US/2k26/" },
+  { title: "Saros: Zenith", studio: "Housemarque", year: 2026, href: "https://www.playstation.com/en-us/games/saros/" },
+  { title: "RuneScape: Dragonwilds", studio: "Jagex", year: 2026, href: "https://dragonwilds.runescape.com/" },
+  { title: "PGA Tour 2K25", studio: "HB Studios", year: 2026, href: "https://pgatour.2k.com/2k25/" },
   { title: "The Seven Deadly Sins: Origin", studio: "Netmarble", year: 2026, href: "https://7origin.netmarble.com/en/update" },
   { title: "Little Nightmares VR: Altered Echoes", studio: "Iconik Studio", year: 2026, href: "https://en.bandainamcoent.eu/little-nightmares/little-nightmares-vr-altered-echoes" },
+  { title: "Hillthorn", studio: "Fool Moon, Finnegan Motors", year: 2026, href: "https://store.steampowered.com/app/3504050/Hillthorn/" },
   { title: "Farever", studio: "Shiro Games", year: 2026, href: "https://store.steampowered.com/app/3672400/Farever/" },
-  { title: "NBA 2K26", studio: "Visual Concepts", year: 2026, href: "https://nba.2k.com/en-US/2k26/" },
-  { title: "PGA Tour 2K25", studio: "HB Studios", year: 2026, href: "https://pgatour.2k.com/2k25/" },
-  { title: "Bō: Path of the Teal Lotus", studio: "Squid Shock Studios, Christopher Stair, Trevor Youngquist", year: 2025, href: "https://store.steampowered.com/app/1614440/B_Path_of_the_Teal_Lotus/" },
   { title: "Dragon Ball: Sparking! Zero", studio: "Spike Chunsoft", year: 2025, href: "https://en.bandainamcoent.eu/dragon-ball/dragon-ball-sparking-zero" },
   { title: "Payday 3", studio: "Starbreeze Studios", year: 2025, href: "https://www.paydaythegame.com/payday3/" },
-  { title: "Tamagotchi Plaza Nintendo Switch™ 2 Edition", studio: "Hyde, Inc.", year: 2025, href: "https://en.bandainamcoent.eu/tamagotchi/tamagotchi-plaza" },
   { title: "Game of Thrones: Kingsroad", studio: "netmarbleNeo", year: 2025, href: "https://gameofthrones.netmarble.com/en" },
-  { title: "Cartoon Network Games", studio: "Roblox Corporation", year: 2025, href: "https://www.roblox.com/communities/5544719/Cartoon-Network-Games#!/about" },
-  { title: "The Seven Deadly Sins: Grand Cross", studio: "Netmarble", year: 2025, href: "https://7dsgc.netmarble.com/en" },
-  { title: "SYNDUALITY Echo of Ada", studio: "Game Studio", year: 2025, href: "https://en.bandainamcoent.eu/synduality/synduality" },
   { title: "BLEACH Rebirth of Souls", studio: "Tamsoft", year: 2025, href: "https://en.bandainamcoent.eu/bleach/bleach-rebirth-of-souls" },
+  { title: "The Seven Deadly Sins: Grand Cross", studio: "Netmarble", year: 2025, href: "https://7dsgc.netmarble.com/en" },
+  { title: "Tamagotchi Plaza Nintendo Switch™ 2 Edition", studio: "Hyde, Inc.", year: 2025, href: "https://en.bandainamcoent.eu/tamagotchi/tamagotchi-plaza" },
   { title: "SHADOW LABYRINTH", studio: "Bandai Namco Studio Inc.", year: 2025, href: "https://en.bandainamcoent.eu/pac-man/shadow-labyrinth" },
+  { title: "SYNDUALITY Echo of Ada", studio: "Game Studio", year: 2025, href: "https://en.bandainamcoent.eu/synduality/synduality" },
   { title: "DRAGON BALL: THE BREAKERS", studio: "Dimps", year: 2025, href: "https://en.bandainamcoent.eu/dragon-ball/dragon-ball-the-breakers" },
+  { title: "Cartoon Network Games", studio: "Roblox Corporation", year: 2025, href: "https://www.roblox.com/communities/5544719/Cartoon-Network-Games#!/about" },
+  { title: "Bō: Path of the Teal Lotus", studio: "Squid Shock Studios, Christopher Stair, Trevor Youngquist", year: 2025, href: "https://store.steampowered.com/app/1614440/B_Path_of_the_Teal_Lotus/" },
 ];
 
 export const creditedCount = credited.length;
 
 /** An unannounced credit ships its title, studio, link and cover only in builds made on or after its date. */
-export const isAnnounced = (c: Credit, now = Date.now()) => !c.reveal || now >= Date.parse(c.reveal.at);
+export const isAnnounced = (c: Credit, now = Date.now()) => !c.reveal || (!!c.reveal.at && now >= Date.parse(c.reveal.at));
 
 /** Whole years since site.designSince, counted at build time (every deploy rebuilds). */
 export const yearsDesigning = (now = new Date()) => {
@@ -180,6 +187,7 @@ export const skills = [
 ];
 
 export const certifications = [
+  { year: 2026, title: 'AI Foundations', issuer: 'OpenAI', href: 'https://oaiacademy.credential.net/ba4a982e-3f34-4b11-85e5-4a9bf053b270' },
   { year: 2026, title: 'Claude Code in Action', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/ofmedfi8drx2' },
   { year: 2026, title: 'AI Fluency: Framework & Foundations', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/6xugt8e5ypmg' },
   { year: 2026, title: 'Claude 101', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/xtz5jmetku9d' },
