@@ -78,7 +78,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Links & buttons (one treatment per role) ---------- */
 /* Nav: letter roll — 120ms hover-intent delay and softer ease (--e-soft, 0.55s) so grazing links stays calm; focus stays instant. */
-.roll { display: inline-grid; overflow: clip; vertical-align: top; }
+.roll { display: inline-grid; overflow-x: visible; overflow-y: clip; vertical-align: top; }
 .roll > span { grid-area: 1 / 1; transition: translate 0.55s var(--e-soft); }
 .roll > span + span { translate: 0 105%; }
 @media (hover: hover) {
