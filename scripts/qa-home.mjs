@@ -24,14 +24,17 @@ try {
     }
     await inspect.click();
     assert.equal(await page.locator('.project__link').count(), 4);
-    const sections = await page.locator('.work, #playground, .credits').evaluateAll(
+    const sections = await page.locator('main > section[aria-labelledby]').evaluateAll(
       nodes => nodes.map(node => node.getAttribute('aria-labelledby'))
     );
-    assert.deepEqual(sections, ['work-title', 'playground-title', 'credits-title']);
+    assert.deepEqual(sections, ['work-title', 'credits-title', 'facts-title', 'tester-title', 'playground-title']);
 
     await page.getByRole('link', { name: 'Try the QA demo' }).click();
     const demo = page.locator('#playground');
     await page.waitForFunction(() => document.querySelector('#playground').getBoundingClientRect().top <= 90, null, { timeout: 5000 });
+    const { y, height } = await demo.boundingBox();
+    const footer = await page.getByRole('contentinfo').boundingBox();
+    assert.ok(Math.abs(footer.y - (y + height)) < 1, 'demo meets the footer without a blank strip');
     assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth), 'demo fits the viewport');
     const fit = demo.getByRole('checkbox', { name: 'Fit to text' });
     assert.ok(await demo.getByRole('radio', { name: 'Italian' }).isChecked());
