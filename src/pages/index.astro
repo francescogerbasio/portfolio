@@ -1,8 +1,9 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import LocalizationDemo from '../components/LocalizationDemo.astro';
 import HeroLayer from '../components/HeroLayer.astro';
-import { credited, workedOn, creditedCount, workedCount, cases, href, site, yearsDesigning, isAnnounced } from '../data/site';
+import { credited, workedOn, creditedCount, workedCount, cases, href, yearsDesigning, isAnnounced } from '../data/site';
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 import '../styles/home.css';
@@ -27,6 +28,13 @@ const rows = await Promise.all(
   }),
 );
 const years = yearsDesigning();
+// Open each case with a finding rather than repeating its introduction.
+const findings: Record<string, string> = {
+  callao: 'It took more than three taps to find a showtime. I redesigned booking around two starting points: the film you want or the time you have.',
+  abruzzo: 'Back home in Abruzzo, finding weekend plans meant checking town websites, Facebook and group chats. I brought those listings into one regional guide.',
+  dicarlobus: 'Commuters wanted their usual route. Visitors wanted to know if the timetable was current. I designed the home screen around those two questions.',
+  quickcheckout: 'When a scan failed, shoppers had to wait for staff. I redesigned each error screen to tell them what to do next.',
+};
 const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date(d));
 ---
 <Base path="" description={`Francesco Gerbasio designs apps and tests game localization in Italian. UX/UI designer and LQA tester in Madrid: ${workedCount} games tested, ${creditedCount} credited.`}>
@@ -38,11 +46,38 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
     </div>
   </section>
 
-  <section class="statement wrap" aria-label="What I do">
-    <p class="statement__text" data-split="lines" data-qa="STR_STATEMENT">
-      Two jobs, one habit. I design interfaces for apps, and I test games in Italian until the last string fits.
-    </p>
+  <section id="work" class="work wrap" aria-labelledby="work-title">
+    <div class="section-title">
+      <h2 id="work-title" data-qa="STR_WORK_H">Design work</h2>
+      <span class="mono">{cases.length} case studies · 2024 to 2025</span>
+    </div>
+    <ol class="work__list">
+      {cases.map((c, i) => (
+        <li class:list={['project', i % 2 && 'project--flip']} data-case={c.slug}>
+          <a href={href(`work/${c.slug}.html`)} class="project__link" data-spec-host data-ticket={c.title} style={`--accent:${c.accent}`}>
+            <div class="project__media spec">
+              <div class="project__clip" data-reveal="clip">
+                <div class:list={['project__screens', c.hero[0].w > c.hero[0].h && 'project__screens--wide']}>
+                  {c.hero.slice(0, c.hero[0].w > c.hero[0].h ? 2 : 3).map((im) => (
+                    <img src={href(im.src)} alt={`${c.title}: ${im.alt.replace(new RegExp(`^${c.title}\\s*`, 'i'), '').toLowerCase()} screen`} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                  ))}
+                </div>
+              </div>
+              <span class="spec__dim mono" aria-hidden="true"></span>
+            </div>
+            <div class="project__text">
+              <span class="project__meta mono">{c.discipline} · {c.year}</span>
+              <h3 class="project__title" data-qa={`STR_CASE_${c.slug.toUpperCase()}`}>{c.title}</h3>
+              <p class="project__summary">{findings[c.slug] ?? c.summary}</p>
+              <span class="project__cta">Read the case study <span class="project__arrow" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
+
+  <LocalizationDemo />
 
   <section class="credits wrap" aria-labelledby="credits-title">
     <div class="section-title">
@@ -124,37 +159,6 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
       </div>
     </form>
   </dialog>
-
-  <section class="work wrap" aria-labelledby="work-title">
-    <div class="section-title">
-      <h2 id="work-title" data-qa="STR_WORK_H">Design work</h2>
-      <span class="mono">{cases.length} case studies · 2024 to 2025</span>
-    </div>
-    <ol class="work__list">
-      {cases.map((c, i) => (
-        <li class:list={['project', i % 2 && 'project--flip']}>
-          <a href={href(`work/${c.slug}.html`)} class="project__link" data-spec-host data-ticket={c.title} style={`--accent:${c.accent}`}>
-            <div class="project__media spec">
-              <div class="project__clip" data-reveal="clip">
-                <div class:list={['project__screens', c.hero[0].w > c.hero[0].h && 'project__screens--wide']}>
-                  {c.hero.slice(0, c.hero[0].w > c.hero[0].h ? 2 : 3).map((im, j) => (
-                    <img src={href(im.src)} alt={`${c.title}: ${im.alt.replace(new RegExp(`^${c.title}\\s*`, 'i'), '').toLowerCase()} screen`} width={im.w} height={im.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-                  ))}
-                </div>
-              </div>
-              <span class="spec__dim mono" aria-hidden="true"></span>
-            </div>
-            <div class="project__text">
-              <span class="project__meta mono">{c.discipline} · {c.year}</span>
-              <h3 class="project__title" data-qa={`STR_CASE_${c.slug.toUpperCase()}`}>{c.title}</h3>
-              <p class="project__summary">{c.summary}</p>
-              <span class="project__cta">Read the case study <span class="project__arrow" aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
 
   <section class="facts wrap" aria-labelledby="facts-title">
     <h2 id="facts-title" class="sr-only">In numbers</h2>

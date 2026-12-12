@@ -1,0 +1,122 @@
+---
+// Original pause menu. The English control has room for 12 monospaced characters.
+const samples = [
+  { lang: 'en', name: 'English', pause: 'Paused', label: 'Resume game' },
+  { lang: 'it', name: 'Italian', pause: 'In pausa', label: 'Riprendi la partita' },
+  { lang: 'es', name: 'Spanish', pause: 'En pausa', label: 'Reanudar partida' },
+];
+const budget = 12;
+---
+<section id="playground" class="wrap grid" data-tone="dark" aria-labelledby="playground-title" style={`--budget:${budget}ch`}>
+  <div class="controls">
+    <h2 id="playground-title" data-qa="STR_DEMO">One button.<br />Three languages.</h2>
+    <p>This sample pause menu has room for {budget} characters. Switch languages, then try fitting the button to the translation instead.</p>
+    <fieldset>
+      <legend class="mono">Menu language</legend>
+      {samples.map(({ name, lang }) => (
+        <label>
+          <input type="radio" name="locale" value={lang} checked={lang === 'it'} />
+          <span>{name}</span>
+        </label>
+      ))}
+    </fieldset>
+    <label class="fix">
+      <input type="checkbox" />
+      <span aria-hidden="true"></span>Fit to text
+    </label>
+  </div>
+  <div class="monitor" role="status" aria-atomic="true">
+    <svg viewBox="0 0 760 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#131522" /><stop offset=".46" stop-color="#683249" /><stop offset=".78" stop-color="#ff7456" />
+        </linearGradient>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#ffd597" /><stop offset="1" stop-color="#ff4058" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H760V460H0z" />
+      <path stroke="#fff1d2" stroke-linecap="round" stroke-width="2" d="M60 97h0m125 68h0m50-117h0m-109 0h0m335 16h0m151 33h0m86-42h0m-185 100h0M301 110h0M399 31h0" />
+      <circle cx="380" cy="228" r="118" fill="url(#sun)" />
+      <path fill="#9e4457" d="M0 171l104 40 80-17 63 42 79 16 70 33 104-61 47 5 66-55 147-21v307H0z" />
+      <path fill="#4a2741" d="M0 138l137 49 81 62 61 10 104 61 76-50 37-3 85-65 41 10 138-56v304H0z" />
+      <path stroke="#211d30" stroke-width="4" fill="none" d="M551 270l14-130 14 130-24-36 19-30-13-16 9-14m-18 7h26m-29 26h32" />
+      <circle cx="565" cy="139" r="4" fill="#ff6374" />
+      <path fill="#211d30" d="M0 230l100-6 69 44 96 12 86 53 131-36 87-50 37-5 80-65 74-16v299H0z" />
+      <path fill="#0c0d10" d="M0 209l86 75 82 29 60 8 103 51 115-27 79-2 113-74 122-19v210H0z" />
+    </svg>
+    {samples.map(({ lang, pause, label }) => (
+      <div class="scene" data-locale={lang}>
+        <span class="pause mono" lang={lang}>{pause}</span>
+        <div class="control" aria-hidden="true">
+          <span class="sample" lang={lang}>{label}</span>
+        </div>
+        <div class="readout">
+          <span lang={lang}>{label}</span>
+          <span class="mono">
+            {label.length} chars ·
+            {label.length > budget ? <><b class="fail">Clipped</b><b class="pass">Fits</b></> : ' Fits'}
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  #playground {
+    align-items: center;
+    background: var(--c-qa);
+    color: var(--c-qa-ink);
+    padding-block: clamp(3rem, 7vw, 8rem);
+    margin-bottom: clamp(4rem, 10vw, 9rem);
+  }
+  .controls { grid-column: 1 / span 5; }
+  h2 { font-size: clamp(2.4rem, 4.7vw, 6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+  p { color: #bec3cc; margin-block: 1.5rem 2rem; max-width: 37ch; }
+  fieldset { display: flex; padding: 0; border: 0; min-width: 0; max-width: 23rem; }
+  legend { color: var(--c-qa-muted); padding: 0; margin-bottom: 0.6rem; }
+  label { position: relative; display: flex; align-items: center; min-height: 46px; cursor: pointer; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  label:has(:focus-visible) { outline: 2px solid var(--c-red); outline-offset: 3px; z-index: 1; }
+  fieldset label { flex: 1; justify-content: center; border: 1px solid var(--c-muted); }
+  fieldset label + label { margin-left: -1px; }
+  fieldset label:has(:checked) { background: var(--c-qa-ink); color: var(--c-ink); }
+  label span { pointer-events: none; }
+  label:active { scale: 0.97; }
+  .fix { width: fit-content; gap: 0.7rem; margin-top: 1rem; }
+  .fix span { width: 2.7rem; padding: 3px; border: 1px solid currentColor; }
+  .fix span::before { content: ''; display: block; width: 1rem; height: 1rem; background: currentColor; }
+  .fix :checked + span { background: var(--c-red); border-color: var(--c-red); }
+  .fix :checked + span::before { margin-left: auto; background: var(--c-ink); }
+  @media (hover: hover) {
+    fieldset label:hover { border-color: currentColor; z-index: 1; }
+    .fix:hover span { outline: 1px solid currentColor; outline-offset: 2px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    label span { transition: translate 0.25s var(--e-out); }
+    label:is(:hover, :focus-within) span { translate: 0 -2px; }
+  }
+  .monitor { grid-column: 6 / -1; position: relative; container-type: inline-size; }
+  svg { position: absolute; width: 100%; height: 100%; }
+  .scene { display: none; position: relative; width: 100%; aspect-ratio: 760 / 460; min-height: 18rem; }
+  #playground:has([value="en"]:checked) [data-locale="en"],
+  #playground:has([value="it"]:checked) [data-locale="it"],
+  #playground:has([value="es"]:checked) [data-locale="es"] { display: grid; grid-template-rows: 1fr auto 1fr; }
+  .pause { align-self: start; padding: 5%; display: flex; align-items: center; gap: 0.7em; }
+  .pause::before { content: ''; width: 0.35em; height: 1em; border-inline: 0.3em solid; box-sizing: content-box; }
+  .control { justify-self: center; padding: 1em 1.25em; background: var(--c-ink); color: white; font: clamp(0.75rem, 3.8cqi, 1.5rem)/1.4 var(--f-mono); }
+  .sample { display: block; width: var(--budget); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+  .readout { align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 1rem 5%; background: var(--c-ink); border-bottom: 1px solid var(--c-muted); }
+  .readout .mono { color: #bec3cc; }
+  .fail { color: #ff7186; }
+  b { font-weight: 400; }
+  .pass, #playground:has(.fix :checked) .fail { display: none; }
+  #playground:has(.fix :checked) .pass { display: inline; }
+  #playground:has(.fix :checked) .sample { width: max-content; min-width: var(--budget); }
+  @media (max-width: 850px) {
+    .controls, .monitor { grid-column: 1 / -1; }
+    .monitor { margin-top: 1.5rem; }
+    p { max-width: 50ch; }
+  }
+</style>
