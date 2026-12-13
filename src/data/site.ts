@@ -70,7 +70,14 @@ export const credited: Credit[] = [
     reveal: { id: 'u1', at: '2027-01-01T00:00:00+01:00', label: 'Unannounced project' },
   },
   // No release date yet: title, studio and link stay out of the repo until it is announced.
-  { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u2', label: 'Unannounced project' } },
+  {
+    title: 'Unannounced project',
+    studio: 'Bandai Namco',
+    year: 2027,
+    href: 'https://example.com',
+    cover: 'Unannounced2',
+    reveal: { id: 'u2', label: 'Unannounced project' }, // no date yet: blurred cover, no countdown
+  },
   { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u3', label: 'Unannounced project' } },
 ];
 
