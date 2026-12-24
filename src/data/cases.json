@@ -3,15 +3,15 @@
   "slug": "callao",
   "accent": "#1f5566",
   "title": "Cines Callao",
-  "eyebrow": "Personal Project · UX/UI · iOS App · 2025, revised 2026",
+  "eyebrow": "Personal project · UX/UI · iOS app · 2025, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "iOS Mobile"
+    "value": "iOS"
    },
    {
     "label": "Tools",
@@ -40,25 +40,25 @@
   ],
   "stats": [
    {
-    "num": "4",
-    "desc": "Patterns from my heuristic evaluation, two of them assumptions still to test"
+    "num": "8",
+    "desc": "Screens I redrew in 2026"
+   },
+   {
+    "num": "2",
+    "desc": "Ways to browse showtimes"
    },
    {
     "num": "3",
-    "desc": "Primary jobs to be done defined"
-   },
-   {
-    "num": "25",
-    "desc": "Hi-fi mockups in the first version, built on Apple's design system components"
+    "desc": "Languages for seat selection"
    }
   ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "A beloved cinema, a frustrating experience.",
+    "heading": "My checkout and ticket showed different films.",
     "body": [
-     "Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. As a Madrid resident and regular cinema-goer, I kept running into the same frustrations: showtimes buried behind multiple taps, a booking flow that felt transactional rather than exciting, and a digital ticket I didn't fully trust. I assumed other cinema-goers felt the same about the ticket. I haven't tested that.",
-     "This personal project explores how a mobile-first redesign could address those pain points through simplified navigation, improved schedule visibility, and a booking experience that feels like it belongs to a premium cinema, not a generic template."
+     "Cines Callao is a landmark cinema in the center of Madrid, and I go there often. Finding a showtime in its app took me more than three taps, so in 2025 I redesigned it. Then I found a mistake of my own: my payment screen said The Brutalist and my ticket said Gladiator II.",
+     "For the revision, I followed one booking from the film page to the cinema door: The Brutalist on Friday 24 January 2025 at 19:00, Sala 1, row F, seats 4 and 5."
     ],
     "insights": [],
     "steps": [],
@@ -66,28 +66,28 @@
     "caption": null
    },
    {
-    "tag": "Research & Insights",
-    "heading": "4 patterns that shaped everything.",
+    "tag": "Design review",
+    "heading": "What I could check on my own",
     "body": [
-     "Rather than conducting formal user interviews, I relied on heuristic evaluation of the existing app, competitive analysis of cinema apps in Spain and abroad, and my own experience as a regular user. The patterns that emerged were consistent with common usability failures in entertainment booking apps."
+     "I compared the screens side by side and read the Spanish copy as a localization tester. I haven’t interviewed cinema-goers or tested the designs with them, so I’ve separated what I found from what I still need to ask."
     ],
     "insights": [
      {
-      "title": "Navigation paralysis",
-      "body": "Finding showtimes took more than 3 taps. The app lost the first moment of intent."
+      "title": "Which seats did I pick?",
+      "body": "The first seat map had no labels. I couldn’t match a seat to a row and number, or tell which showtime I’d selected."
      },
      {
-      "title": "No discovery mode",
-      "body": "I don't always know what I want to watch, and I assumed many people don't either. The app expected them to have decided already.",
+      "title": "The language switched mid-booking",
+      "body": "I found English labels in the Spanish app, including the option to save card details at checkout."
+     },
+     {
+      "title": "Time might come first",
+      "body": "Some evenings I know when I’m free before I know what I want to see. I suspect other people start there too.",
       "kind": "Assumption"
      },
      {
-      "title": "Checkout as chore",
-      "body": "Seat selection and payment felt transactional, not anticipatory. The excitement of going to the cinema was absent."
-     },
-     {
-      "title": "Digital ticket distrust",
-      "body": "I assumed people hesitate to rely on a ticket when it lacks clear trust signals. This comes from my own use, not from interviews.",
+      "title": "An offline ticket might ease doubts",
+      "body": "I’d want to know whether I could open my ticket without a signal. I don’t know if that concern makes other people save a screenshot.",
       "kind": "Assumption"
      }
     ],
@@ -97,34 +97,29 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "From sticky notes to flows that breathe.",
+    "heading": "From the listings to the cinema door",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Define",
-      "name": "Jobs to be done",
-      "body": "Synthesized research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job."
+      "phase": "Browse",
+      "name": "Start with the evening or the film",
+      "body": "I put “Por hora” on the home screen, with sessions in time order. Next to each one, dots borrowed from the cinema’s logo show how full it is. Under “Por película”, each poster has its own showtimes. I used a compressed cut of SF Pro for film titles."
      },
      {
-      "phase": "Explore",
-      "name": "Information architecture",
-      "body": "IA sitemap mapped in FigJam and evaluated through heuristic review. Discarded movie-first nav in favor of dual entry, browse by film OR by showtime."
+      "phase": "Seats",
+      "name": "Show which seats are free",
+      "body": "The same dots became the seat map. I placed a still from the film above the seats and labeled rows A to G on both sides. A free seat is a numbered outline. A selected seat keeps its number and fills with pink. A taken seat shrinks to a dot. The selected time gets a check mark, too, so color alone never has to carry the choice."
      },
      {
-      "phase": "Build",
-      "name": "Built on Apple's design system",
-      "body": "The first version used Apple's design system components instead of a custom system, carried through 25 hi-fi mockups and an interactive Figma prototype."
+      "phase": "Payment",
+      "name": "Keep the booking in view",
+      "body": "I kept the order summary above the form and left out the phone number field. Two tickets at 7,45 € each come to 14,90 €. I repeated that total on the pay button."
      },
      {
-      "phase": "Revise",
-      "name": "Testing my own screens",
-      "body": "I went back over the first version as a tester. I found seats with no labels, showtimes with no selected state, two different films in one booking and English strings in the Spanish app. I redrew eight screens to fix them. The dots in the cinema's logo now form the seat map and show how full each session is."
-     },
-     {
-      "phase": "Multilingual",
-      "name": "Designed for Spanish, English, and Italian",
-      "body": "Cinema terminology varies significantly across languages, \"butaca\" (ES) vs. \"seat\" (EN) vs. \"posto\" (IT). Labels and date formats account for text expansion and locale conventions. Time formats use 24h for Spanish/Italian, 12h for English."
+      "phase": "Entry",
+      "name": "Make the ticket the brightest screen",
+      "body": "I switched from the dark auditorium palette to a pale ticket on pink. The cinema name and address sit above the full date. Below the QR code, I added an offline validity note and an option to save the ticket to Apple Wallet."
      }
     ],
     "media": [
@@ -151,38 +146,34 @@
    }
   ],
   "results": {
-   "headline": "Key design decisions and what I'd validate next.",
+   "headline": "What I could verify in the mockups",
    "items": [
     {
-     "num": "Dual",
-     "desc": "Dual-entry navigation lets users browse by film or showtime, reducing decision points from the original app's linear flow"
+     "num": "1",
+     "desc": "Film throughout the booking, from the synopsis to the ticket"
     },
     {
-     "num": "25",
-     "desc": "Hi-fi mockups in the first version, built with Apple's design system components for consistency"
+     "num": "QR",
+     "desc": "The code on the ticket scans."
     },
     {
-     "num": "Ticket",
-     "desc": "The ticket shows the cinema, full date, time, row and seats above a QR code that scans"
-    },
-    {
-     "num": "WCAG",
-     "desc": "Text and button colors in the revised screens checked against WCAG AA contrast"
+     "num": "AA",
+     "desc": "I checked text and button colors against WCAG AA contrast requirements."
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with moderated usability testing with regular cinema-goers in Madrid, A/B testing the dual-entry navigation against the original linear flow, and accessibility audits with screen reader users. I would also test the multilingual interface with native Spanish, English, and Italian speakers to catch truncation and cultural misalignment."
+    "Next I’d ask someone with a free evening to find a film after 18:00 and choose two seats together. At the door, I’d ask them to find their row on the ticket and tell me what they’d do if their phone lost its signal."
    ]
   },
   "proto": {
-   "heading": "See it in motion.",
-   "sub": "The interactive Figma prototype walks the full booking journey in the first version: browse, seat selection, payment and digital ticket. The revised screens aren't in it yet.",
+   "heading": "Try the 2025 prototype",
+   "sub": "The interactive Figma prototype still shows my first version. The 2026 screens on this page are static designs.",
    "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
-   "label": "View Figma Prototype"
+   "label": "Open Figma prototype"
   },
   "locales": {
-   "heading": "One screen, three languages.",
-   "body": "Seat selection in Spanish, English and Italian. The layout stays the same while the words, date order, clock and price format change.",
+   "heading": "Butaca, seat, posto",
+   "body": "I changed the date from “24 de enero” in Spanish to “24 gennaio” in Italian and “January 24” in English. Spanish and Italian show 19:00 and 14,90 €. The English screen shows 7:00 PM and €14.90.",
    "media": [
     {
      "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
