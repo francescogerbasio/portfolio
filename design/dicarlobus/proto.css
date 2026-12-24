@@ -1,0 +1,24 @@
+/* Dicarlobus only. The phone and the page around it are in ../shared/shell.css. */
+@font-face { font-family: 'Barlow'; src: url('../../fonts/barlow-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('../../fonts/barlow-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('../../fonts/barlow-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+/* The colon comes from Barlow: Doto draws it as two crosses. */
+@font-face { font-family: 'Doto'; src: url('../../fonts/doto-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; unicode-range: U+20-39, U+3B-FF; }
+/* Toasts and hints are dark: most of these screens are white. */
+.phone { --page: #FFFFFF; --page-ink: #14161C; }
+#s-biglietto .foot, #s-tessera .foot { pointer-events: none; }
+#s-biglietto .foot > *, #s-tessera .foot > * { pointer-events: auto; }
+.phone :focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+.seg .on:focus-visible, .day.on:focus-visible, .chip.on:focus-visible { outline-color: var(--led); outline-offset: -4px; }
+[data-trip]:focus-visible { outline-color: var(--led); }
+#s-biglietto :focus-visible, #s-tessera :focus-visible { outline-color: #FFFFFF; }
+.btn, .round, .day, .chip, .pick, [data-trip], .box[role] { transition: scale 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.16s; }
+@media (hover: hover) { .btn:hover, .box[role]:hover { filter: brightness(0.95); } [data-trip]:hover { background: #3A4556 !important; } .day:not(.on):hover, .chip:not(.on):hover { background: #FFFFFF40; } .round[role]:hover { background: #343A45; } .pick:hover { background: var(--field); } }
+:is(.btn, .round, .day, .chip, .pick, [data-trip], .box)[role]:active { scale: 0.97; }
+/* The coach drives in when you switch between tickets and passes, and pulls up in front of you once you've paid. */
+#s-prenota.in, #s-abbonamenti.in { animation: none; }
+.drive [data-coach] { animation: drive 0.9s cubic-bezier(0.16, 0.8, 0.24, 1); }
+@keyframes drive { from { translate: 420px 0; } 80% { translate: -5px 0; } }
+.drive [data-front] { transform-origin: 201px 700px; animation: arrive 0.85s cubic-bezier(0.16, 0.8, 0.24, 1); }
+@keyframes arrive { from { opacity: 0; scale: 0.45; } 25% { opacity: 1; } 85% { scale: 1.012; } }
+#s-biglietto.in.drive, #s-tessera.in.drive { animation: none; }

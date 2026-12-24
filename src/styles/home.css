@@ -236,7 +236,7 @@ html:not(.motion) .lens { display: none; }
 .project__screens--wide { padding: 6%; }
 .project__screens--wide img { height: auto; width: 46%; }
 .project__screens--wide img:nth-child(2) { translate: 0 8%; }
-/* Give the actual screens a setting: warm dusk, contours, road markings and a barcode. */
+/* Give the actual screens a setting: warm dusk, contours, a coach's stripes and a barcode. */
 [data-case="callao"] .project__clip {
   background: linear-gradient(#c98a5a, var(--accent) 70%);
 }
@@ -247,7 +247,8 @@ html:not(.motion) .lens { display: none; }
     linear-gradient(140deg, #143e37, var(--accent) 50%, #95bc73);
 }
 [data-case="dicarlobus"] .project__clip {
-  background: linear-gradient(155deg, transparent 45%, #291b10 45% 48%, transparent 48% 49%, #fff 49% 52%, transparent 52%), var(--accent);
+  background: radial-gradient(circle at 100% 100%, #ffc45a 0 12%, #ec5c8e 12.2% 21%, transparent 21.2% 62%, var(--accent) 62.2%),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 3.2%, #1c2a44 3.3% 4.4%, transparent 4.5%), var(--accent);
 }
 [data-case="quickcheckout"] .project__clip {
   background: repeating-linear-gradient(90deg, #fff5 0 2px, transparent 2px 6px, #fff5 6px 12px, transparent 12px 15px, #fff5 15px 16px, transparent 16px 21px) bottom / 100% 9% no-repeat,
