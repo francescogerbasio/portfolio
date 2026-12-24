@@ -1,6 +1,8 @@
 /* Cines Callao, 402 x 874 pt. Red velvet, stucco cream and brass, taken from the cinema itself. Text on brass is always ink. */
 @font-face { font-family: 'SF Pro'; src: url('file:///System/Library/Fonts/SFNS.ttf'); font-weight: 1 1000; font-stretch: 30% 150%; }
-:root { --ground: #5A0A14; --ink: #2A0508; --surface: #3D060D; --raise: #8A2A34; --bone: #FBEFD9; --muted: #E9BFB0; --gold: #E8B04B; }
+:root { --ground: #5A0A14; --ink: #2A0508; --surface: #3D060D; --raise: #8A2A34; --bone: #FBEFD9; --muted: #E9BFB0; --gold: #E8B04B;
+  /* The page around the prototype. */
+  --page: #1B0306; --page-ink: #FBEFD9; --page-muted: #E9BFB0; --page-accent: #E8B04B; --page-line: #8A2A34; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 402px; background: #000; font-family: 'SF Pro'; -webkit-font-smoothing: antialiased; }
 .s { position: relative; width: 402px; height: 874px; overflow: hidden; background: var(--ground); color: var(--bone); font-size: 15px; line-height: 20px; }

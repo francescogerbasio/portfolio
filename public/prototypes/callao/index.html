@@ -8,7 +8,9 @@
 <title>Cines Callao prototype</title>
 <link rel="icon" href="../../favicon.svg">
 <style>/* Cines Callao, 402 x 874 pt. Red velvet, stucco cream and brass, taken from the cinema itself. Text on brass is always ink. */
-:root { --ground: #5A0A14; --ink: #2A0508; --surface: #3D060D; --raise: #8A2A34; --bone: #FBEFD9; --muted: #E9BFB0; --gold: #E8B04B; }
+:root { --ground: #5A0A14; --ink: #2A0508; --surface: #3D060D; --raise: #8A2A34; --bone: #FBEFD9; --muted: #E9BFB0; --gold: #E8B04B;
+  /* The page around the prototype. */
+  --page: #1B0306; --page-ink: #FBEFD9; --page-muted: #E9BFB0; --page-accent: #E8B04B; --page-line: #8A2A34; }
 .s { position: relative; width: 402px; height: 874px; overflow: hidden; background: var(--ground); color: var(--bone); font-size: 15px; line-height: 20px; }
 .a { position: absolute; }
 svg { display: block; }
@@ -41,45 +43,33 @@ svg { display: block; }
 .free { background: #C4283A; color: var(--bone); }
 .sel { background: var(--gold); color: var(--ink); font-weight: 700; }
 .field { height: 56px; border-radius: 14px; background: var(--surface); padding: 8px 16px; }
-/* Prototype shell. The screens above keep their 402 pt geometry; --k scales the whole phone. */
+/* Prototype shell. The screens keep their 402 pt geometry; --k scales the whole phone. Colours come from each case's screens.css. */
 @font-face { font-family: 'Supreme'; src: url('../../fonts/supreme-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Supreme'; src: url('../../fonts/supreme-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
-@font-face { font-family: 'Anton'; src: url('../../fonts/anton-400-normal.woff2') format('woff2'); font-display: swap; size-adjust: 88%; }
-/* Only fetched where the system has no San Francisco. */
-@font-face { font-family: 'Inter'; src: url('../../fonts/inter-400_900-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { background: #1B0306; color: var(--bone); }
+html { background: var(--page); color: var(--page-ink); }
 body { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 22rem) auto; justify-content: center; align-items: center; gap: clamp(2rem, 8vw, 8rem); padding: 1.5rem; font: 500 1.0625rem/1.5 'Supreme', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1 { font-size: 2.5rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
-.intro { margin: 1rem 0 1.75rem; color: var(--muted); }
+.intro { margin: 1rem 0 1.75rem; color: var(--page-muted); }
 nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-nav a, nav button { font: inherit; color: var(--bone); background: none; border: 0; padding: 0.5rem 0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; cursor: pointer; }
-nav :hover { color: var(--gold); }
-.phone { position: relative; width: 402px; height: var(--h, 874px); zoom: var(--k, 1); overflow: hidden; border-radius: 54px; background: var(--ground); box-shadow: 0 0 0 9px #000, 0 0 0 10px var(--raise); font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-weight: 400; }
+nav a, nav button { font: inherit; color: var(--page-ink); background: none; border: 0; padding: 0.5rem 0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--page-accent); text-decoration-thickness: 1.5px; cursor: pointer; }
+nav :hover { color: var(--page-accent); }
+.phone { position: relative; width: 402px; height: var(--h, 874px); zoom: var(--k, 1); overflow: hidden; border-radius: 54px; background: var(--page); box-shadow: 0 0 0 9px #000, 0 0 0 10px var(--page-line); }
 .phone .s { height: 100%; overflow: clip; }
-.film { font-family: 'Anton', sans-serif; font-weight: 400; font-stretch: normal; }
 .scroll { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain; }
-.scroll > div { position: relative; }
+.scroll > div { position: relative; overflow-x: clip; }
 .foot { position: absolute; left: 0; bottom: 0; width: 402px; z-index: 4; }
-#s-entrada .foot { pointer-events: none; }
-#s-entrada { background: #B01E2D; }
 .s:focus { outline: none; }
 [role='button'], [role='radio'], [role='checkbox'] { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
-.on-bone:focus-visible, .seg .on:focus-visible { outline-color: var(--gold); }
-[data-seat]:focus-visible { border-radius: 12px 12px 7px 7px; }
-.btn, .round, .time, .day, .seat { transition: scale 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.16s, filter 0.16s; }
-@media (hover: hover) { .btn:hover, .round[role]:hover, .time:hover, .day:hover, [role] > .seat:hover { filter: brightness(1.12); } [role] > .seat:hover { scale: 1.08; } }
-:is(.btn, .round, .time, .day)[role]:active, [role]:active > .seat { scale: 0.95; }
+:focus-visible { outline: 3px solid var(--page-ink); outline-offset: 2px; }
 [aria-disabled='true'] { cursor: default; }
-.btn[aria-disabled='true'] { background: var(--raise); color: var(--bone); }
 .hint { animation: hint 0.7s ease-out; }
-@keyframes hint { 0%, 100% { box-shadow: inset 0 0 0 3px #FBEFD900; } 30% { box-shadow: inset 0 0 0 3px #FBEFD9; } }
+@keyframes hint { 0%, 100% { box-shadow: inset 0 0 0 3px transparent; } 30% { box-shadow: inset 0 0 0 3px var(--page-ink); } }
 .in { animation: in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .in.back { --from: -28px; }
 @keyframes in { from { opacity: 0; translate: var(--from, 28px) 0; } }
-.toast { position: absolute; z-index: 9; left: 16px; right: 16px; bottom: 164px; padding: 12px 16px; border-radius: 16px; background: var(--bone); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-align: center; transition: opacity 0.2s, translate 0.2s; }
+.toast { position: absolute; z-index: 9; left: 16px; right: 16px; bottom: 164px; padding: 12px 16px; border-radius: 16px; background: var(--page-ink); color: var(--page); font-size: 15px; line-height: 20px; font-weight: 500; text-align: center; transition: opacity 0.2s, translate 0.2s; }
 .toast:not(.show) { opacity: 0; translate: 0 10px; pointer-events: none; }
 noscript { grid-column: 1 / -1; }
 /* Phones: the visitor's phone is the frame, so the drawn status bar and home bar go. */
@@ -93,7 +83,21 @@ noscript { grid-column: 1 / -1; }
   .scroll > div { margin-top: -44px; }
   .foot { bottom: -22px; }
 }
-@media (prefers-reduced-motion: reduce) { *, .hint, .in { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, .hint, .in { animation: none !important; transition: none !important; } }
+/* Callao only. The phone and the page around it are in ../shared/shell.css. */
+@font-face { font-family: 'Anton'; src: url('../../fonts/anton-400-normal.woff2') format('woff2'); font-display: swap; size-adjust: 88%; }
+/* Only fetched where the system has no San Francisco. */
+@font-face { font-family: 'Inter'; src: url('../../fonts/inter-400_900-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+.phone { background: var(--ground); font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-weight: 400; }
+.film { font-family: 'Anton', sans-serif; font-weight: 400; font-stretch: normal; }
+#s-entrada .foot { pointer-events: none; }
+#s-entrada { background: #B01E2D; }
+.on-bone:focus-visible, .seg .on:focus-visible { outline-color: var(--gold); }
+[data-seat]:focus-visible { border-radius: 12px 12px 7px 7px; }
+.btn, .round, .time, .day, .seat { transition: scale 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.16s, filter 0.16s; }
+@media (hover: hover) { .btn:hover, .round[role]:hover, .time:hover, .day:hover, [role] > .seat:hover { filter: brightness(1.12); } [role] > .seat:hover { scale: 1.08; } }
+:is(.btn, .round, .time, .day)[role]:active, [role]:active > .seat { scale: 0.95; }
+.btn[aria-disabled='true'] { background: var(--raise); color: var(--bone); }
 </style>
 </head>
 <body>
@@ -133,7 +137,7 @@ noscript { grid-column: 1 / -1; }
   <div class="a" style="left:16px;top:110px;width:370px;"><div class="row chip" style="height:44px;border-radius:22px;gap:10px;color:#E9BFB0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9BFB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><span>Buscar película, director o género</span></div></div>
   <div class="a" style="left:16px;top:164px;width:370px;"><div class="seg"><div class="on" data-go="cartelera" role="button" tabindex="0" aria-current="true">Por película</div><div class="" data-go="inicio" role="button" tabindex="0">Por hora</div></div></div>
   <div class="a" style="left:16px;top:220px;width:500px;"><div class="row" style="gap:8px"><div class="chip on-bone b">Todas</div><div class="chip">Premieres</div><div class="chip">Drama</div><div class="chip">Acción</div><div class="chip">Fantasía</div><div class="chip">Comedia</div></div></div>
-  <div class="a" style="left:16px;top:270px;width:179px;"><div data-go="detalle" role="button" tabindex="0"><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c6"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c6)"><image width="179" height="262" href="3.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">The Brutalist</div><div class="sm muted">Drama · +16</div><div class="m" style="margin-top:2px">16:00 · 19:00 · 22:00</div></div></div><div class="a" style="left:207px;top:270px;width:179px;"><div ><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c5"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c5)"><image width="179" height="262" href="4.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">Flow</div><div class="sm muted">Animación · +3</div><div class="m" style="margin-top:2px">17:15 · 20:00</div></div></div><div class="a" style="left:16px;top:616px;width:179px;"><div ><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c7"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c7)"><image width="179" height="262" href="5.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">La fiebre de los ricos</div><div class="sm muted">Thriller · +16</div><div class="m" style="margin-top:2px">18:30</div></div></div><div class="a" style="left:207px;top:616px;width:179px;"><div ><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c4"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c4)"><image width="179" height="262" href="6.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">Mala influencia</div><div class="sm muted">Romance · +12</div><div class="m" style="margin-top:2px">19:45</div></div></div>
+  <div class="a" style="left:16px;top:270px;width:179px;"><div data-go="detalle" role="button" tabindex="0"><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c5"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c5)"><image width="179" height="262" href="3.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">The Brutalist</div><div class="sm muted">Drama · +16</div><div class="m" style="margin-top:2px">16:00 · 19:00 · 22:00</div></div></div><div class="a" style="left:207px;top:270px;width:179px;"><div ><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c4"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c4)"><image width="179" height="262" href="4.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">Flow</div><div class="sm muted">Animación · +3</div><div class="m" style="margin-top:2px">17:15 · 20:00</div></div></div><div class="a" style="left:16px;top:616px;width:179px;"><div ><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c7"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c7)"><image width="179" height="262" href="5.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">La fiebre de los ricos</div><div class="sm muted">Thriller · +16</div><div class="m" style="margin-top:2px">18:30</div></div></div><div class="a" style="left:207px;top:616px;width:179px;"><div ><svg aria-hidden="true" width="179" height="262" viewBox="0 0 179 262" fill="none"><defs><clipPath id="c6"><rect width="179" height="262" rx="18"/></clipPath></defs><g clip-path="url(#c6)"><image width="179" height="262" href="6.webp"/></g></svg><div class="b" style="margin-top:10px;font-size:17px;line-height:22px">Mala influencia</div><div class="sm muted">Romance · +12</div><div class="m" style="margin-top:2px">19:45</div></div></div>
   <div class="a tabs"><div class="" data-go="inicio" role="button" tabindex="0"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9BFB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Inicio</span></div><div class="on" data-go="cartelera" role="button" tabindex="0" aria-current="page"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9.500h16M9 5l-1.500 4.500M15 5l-1.500 4.500"/></svg><span>Cartelera</span></div><div class="" data-go="entrada" role="button" tabindex="0"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9BFB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v3.500a1.500 1.500 0 000 3V17H4v-3.500a1.500 1.500 0 000-3z"/></svg><span>Entradas</span></div><div class="" ><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E9BFB0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.500"/><path d="M5 20c1-4 4-5 7-5s6 1 7 5"/></svg><span>Perfil</span></div></div><div class="a home" style="background:#FBEFD9"></div></section><section class="s" id="s-detalle" data-foot="766" data-h="874" aria-label="The Brutalist" tabindex="-1" hidden><div class="a" style="left:0px;top:0px;width:402px;"><svg aria-hidden="true" width="402" height="421" viewBox="0 0 402 421" fill="none"><defs><clipPath id="c8"><rect width="402" height="421" rx="0"/></clipPath></defs><g clip-path="url(#c8)"><image width="402" height="421" href="7.webp"/></g></svg></div>
   <div class="a" style="left:0px;top:0px;width:402px;"><svg aria-hidden="true" width="402" height="120" viewBox="0 0 402 120" fill="none"><defs><linearGradient id="g9" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5A0A14" stop-opacity="0.7"/><stop offset="1" stop-color="#5A0A14" stop-opacity="0"/></linearGradient></defs><rect width="402" height="120" fill="url(#g9)"/></svg></div><div class="a" style="left:0px;top:181px;width:402px;"><svg aria-hidden="true" width="402" height="241" viewBox="0 0 402 241" fill="none"><defs><linearGradient id="g10" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5A0A14" stop-opacity="0"/><stop offset="1" stop-color="#5A0A14" stop-opacity="1"/></linearGradient></defs><rect width="402" height="241" fill="url(#g10)"/></svg></div>
   <div class="a status row between b" style="color:#FBEFD9"><span>9:41</span><svg aria-hidden="true" width="68" height="14" viewBox="0 0 68 14" fill="#FBEFD9"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M31.500 13l-2.400-2.900a3.800 3.800 0 014.800 0zM27.300 8a6.800 6.800 0 018.400 0l1.400-1.700a9 9 0 00-11.200 0z"/><rect x="43.500" y="1.500" width="20" height="11" rx="3.500" fill="none" stroke="#FBEFD9"/><rect x="45.500" y="3.500" width="16" height="7" rx="2"/><rect x="65" y="5" width="2" height="4" rx="1"/></svg></div>
@@ -143,7 +147,7 @@ noscript { grid-column: 1 / -1; }
   <div class="a" style="left:16px;top:412px;width:370px;"><div class="row between"><div class="m">Drama · 3 h 34 min · +16 · VOSE</div><div class="row b" style="gap:8px"><div class="round" style="width:32px;height:32px;border-radius:16px;background:#FBEFD9"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A0508" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.500v13l11-6.500z" fill="#2A0508"/></svg></div><span>Tráiler</span></div></div></div>
   <div class="a" style="left:16px;top:464px;width:370px;"><p style="font-size:16px;line-height:24px">Tras sobrevivir al Holocausto, el arquitecto húngaro László Tóth emigra a Estados Unidos en 1947. Allí, un industrial de Pensilvania reconoce su talento y le encarga el edificio que cambiará su vida.</p></div>
   <div class="a" style="left:16px;top:600px;width:370px;"><div class="h">Reparto</div></div>
-  <div class="a" style="left:16px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c12"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c12)"><image width="62" height="62" href="8.webp"/></g></svg><div class="xs m" style="margin-top:8px">Adrien</div><div class="xs muted">Brody</div></div><div class="a" style="left:93px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c11"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c11)"><image width="62" height="62" href="9.webp"/></g></svg><div class="xs m" style="margin-top:8px">Felicity</div><div class="xs muted">Jones</div></div><div class="a" style="left:170px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c14"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c14)"><image width="62" height="62" href="10.webp"/></g></svg><div class="xs m" style="margin-top:8px">Guy</div><div class="xs muted">Pearce</div></div><div class="a" style="left:247px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c15"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c15)"><image width="62" height="62" href="11.webp"/></g></svg><div class="xs m" style="margin-top:8px">Joe</div><div class="xs muted">Alwyn</div></div><div class="a" style="left:324px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c13"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c13)"><image width="62" height="62" href="12.webp"/></g></svg><div class="xs m" style="margin-top:8px">Raffey</div><div class="xs muted">Cassidy</div></div>
+  <div class="a" style="left:16px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c14"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c14)"><image width="62" height="62" href="8.webp"/></g></svg><div class="xs m" style="margin-top:8px">Adrien</div><div class="xs muted">Brody</div></div><div class="a" style="left:93px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c13"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c13)"><image width="62" height="62" href="9.webp"/></g></svg><div class="xs m" style="margin-top:8px">Felicity</div><div class="xs muted">Jones</div></div><div class="a" style="left:170px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c11"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c11)"><image width="62" height="62" href="10.webp"/></g></svg><div class="xs m" style="margin-top:8px">Guy</div><div class="xs muted">Pearce</div></div><div class="a" style="left:247px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c12"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c12)"><image width="62" height="62" href="11.webp"/></g></svg><div class="xs m" style="margin-top:8px">Joe</div><div class="xs muted">Alwyn</div></div><div class="a" style="left:324px;top:636px;width:62px;"><svg aria-hidden="true" width="62" height="62" viewBox="0 0 62 62" fill="none"><defs><clipPath id="c15"><rect width="62" height="62" rx="31"/></clipPath></defs><g clip-path="url(#c15)"><image width="62" height="62" href="12.webp"/></g></svg><div class="xs m" style="margin-top:8px">Raffey</div><div class="xs muted">Cassidy</div></div>
   <div class="a" style="left:0px;top:766px;width:402px;height:108px;background:#3D060D;"></div>
   <div class="a" style="left:16px;top:782px;width:130px;"><div class="sm muted">Desde</div><div class="b" style="font-size:22px;line-height:26px">7,45 €</div></div>
   <div class="a" style="left:136px;top:778px;width:250px;"><div class="btn" data-go="butacas" role="button" tabindex="0">Comprar entradas</div></div>
@@ -216,32 +220,88 @@ noscript { grid-column: 1 / -1; }
   <div class="a" style="left:16px;top:784px;width:370px;"><div class="btn" data-act="wallet" role="button" tabindex="0" style="background:#2A0508;color:#FBEFD9">Añadir a Cartera de Apple</div></div>
   <div class="a home" style="background:#FBEFD9"></div></section><p class="toast" role="status"></p></main>
 <noscript>This prototype needs JavaScript. The case study shows every screen as an image.</noscript>
-<script>const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+<script>// The prototype around the screens: layout, navigation, hints and scaling. Each case calls prototype({...}) from its proto.js.
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const phone = $('.phone'), toast = $('.toast'), narrow = matchMedia('(max-width: 760px)');
-const DAYS = [['Vie', 'Viernes'], ['Sáb', 'Sábado'], ['Dom', 'Domingo'], ['Lun', 'Lunes'], ['Mar', 'Martes'], ['Mié', 'Miércoles']];
-const PARENT = { cartelera: 'inicio', detalle: 'inicio', butacas: 'detalle', pago: 'butacas', entrada: 'inicio' };
-const MAX = 4;
-const fresh = () => ({ day: 0, time: '19:00', seats: [], method: 'card', save: false, ticket: null });
-let st = fresh(), current = null, depth = 0;
+let app, current = null, depth = 0;
 
 // Split each screen into scrolling content and a bottom bar, so the design fits any phone height.
 for (const s of $$('.s')) {
-  const foot = +s.dataset.foot, scroll = document.createElement('div'), inner = document.createElement('div'), bar = document.createElement('div');
+  const foot = +s.dataset.foot, tabbed = $('.tabs', s), scroll = document.createElement('div'), inner = document.createElement('div'), bar = document.createElement('div');
   scroll.className = 'scroll'; bar.className = 'foot'; inner.style.height = `${s.dataset.h}px`; bar.style.height = `${874 - foot}px`;
   for (const el of [...s.children]) {
     const y = parseFloat(el.style.top);
     if (el.matches('.tabs, .home')) bar.append(el);
-    else if (y >= foot && y < 874 && s.id !== 's-cartelera') { el.style.top = `${y - foot}px`; bar.append(el); }
+    else if (y >= foot && !tabbed) { el.style.top = `${y - foot}px`; bar.append(el); }
     else inner.append(el);
   }
   scroll.append(inner); s.append(scroll, bar);
 }
 
-const wide = (q, role) => $$(q).forEach((el) => { el.setAttribute('role', role); el.tabIndex = 0; });
-wide('[data-day], [data-time], [data-method]', 'radio'); wide('[data-seat], [data-save]', 'checkbox');
-$$('[data-day]').forEach((el) => { el.parentElement.setAttribute('role', 'radiogroup'); el.parentElement.setAttribute('aria-label', 'Día'); });
-$$('[data-time]').forEach((el) => { el.parentElement.setAttribute('role', 'radiogroup'); el.parentElement.setAttribute('aria-label', 'Hora'); });
-$$('[data-method]').forEach((el) => { el.parentElement.setAttribute('role', 'radiogroup'); el.parentElement.setAttribute('aria-label', 'Método de pago'); });
+/** Gives plain elements a widget role, and their row a group label. */
+function widget(q, role, label) {
+  for (const el of $$(q)) {
+    el.setAttribute('role', role); el.tabIndex = 0;
+    if (label) { el.parentElement.setAttribute('role', 'radiogroup'); el.parentElement.setAttribute('aria-label', label); }
+  }
+}
+const mark = (el, on) => el.setAttribute('aria-checked', on);
+
+let hide;
+function say(text) { toast.textContent = text; toast.classList.add('show'); clearTimeout(hide); hide = setTimeout(() => toast.classList.remove('show'), 2600); }
+
+function show() {
+  let to = location.hash.slice(1);
+  if (!$(`#s-${CSS.escape(to)}`)) to = app.home;
+  to = app.blocked(to)?.instead ?? to;
+  if (location.hash !== `#${to}`) history.replaceState({ depth }, '', `#${to}`);
+  const was = depth, from = current; depth = history.state?.depth ?? depth;
+  if (to === from) return;
+  const el = $(`#s-${to}`);
+  $$('.s').forEach((s) => { s.hidden = s !== el; s.classList.remove('in', 'back'); });
+  $('.scroll', el).scrollTop = 0;
+  if (from) { el.classList.add('in'); el.classList.toggle('back', depth < was || app.parent[from] === to); el.focus({ preventScroll: true }); }
+  current = to; toast.classList.remove('show');
+  app.shown?.(to, from);
+}
+function go(to) {
+  if (to === current) return;
+  const no = app.blocked(to);
+  if (no) return say(no.why);
+  history.pushState({ depth: depth + 1 }, '', `#${to}`); show();
+}
+const back = () => (depth ? history.back() : go(app.parent[current]));
+
+phone.addEventListener('click', (e) => {
+  const el = e.target.closest('[role="button"], [role="radio"], [role="checkbox"]');
+  // A tap on something that isn't wired shows what is.
+  if (!el) { $$('[role="button"]', $(`#s-${current}`)).forEach((b) => { b.classList.add('hint'); b.addEventListener('animationend', () => b.classList.remove('hint'), { once: true }); }); return; }
+  app.tap(el.dataset);
+  if (el.dataset.go) go(el.dataset.go);
+  else if (el.dataset.act === 'back') back();
+});
+phone.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role]')) { e.preventDefault(); e.target.click(); } });
+addEventListener('popstate', show);
+$('#restart').addEventListener('click', () => { app.reset(); go(app.home); });
+
+function fit() {
+  const w = document.documentElement.clientWidth, h = window.innerHeight, small = narrow.matches;
+  const k = small ? w / 402 : Math.min(1, (h - 48) / 874);
+  // A short phone gets a scrolling screen, never one lower than 560 pt.
+  const height = small ? Math.max(560, (h - 48) / k) : 874;
+  phone.style.setProperty('--k', small ? Math.min(k, (h - 48) / height) : k); phone.style.setProperty('--h', `${height}px`);
+}
+
+/** home; parent: { screen: the one behind it }; blocked(to): { instead, why } or nothing; tap(dataset); reset(); shown(to, from)? */
+function prototype(config) { app = config; app.reset(); addEventListener('resize', fit); fit(); show(); }
+
+const DAYS = [['Vie', 'Viernes'], ['Sáb', 'Sábado'], ['Dom', 'Domingo'], ['Lun', 'Lunes'], ['Mar', 'Martes'], ['Mié', 'Miércoles']];
+const MAX = 4;
+const fresh = () => ({ day: 0, time: '19:00', seats: [], method: 'card', save: false, ticket: null });
+let st = fresh();
+
+widget('[data-day]', 'radio', 'Día'); widget('[data-time]', 'radio', 'Hora'); widget('[data-method]', 'radio', 'Método de pago');
+widget('[data-seat], [data-save]', 'checkbox');
 
 const euro = (n) => `${(n * 7.45).toFixed(2).replace('.', ',')} €`;
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} y ${a.at(-1)}`);
@@ -267,7 +327,6 @@ function render() {
     $$(`${scope} [data-b]`).forEach((el) => { el.textContent = d[el.dataset.b]; });
     if (data === st.ticket) $$('#s-entrada [data-b="rows"], #s-entrada [data-b="nums"]').forEach((el) => { el.style.fontSize = d.small ? '18px' : '24px'; });
   }
-  const mark = (el, on) => el.setAttribute('aria-checked', on);
   $$('[data-day]').forEach((el) => { const on = +el.dataset.day === st.day; el.classList.toggle('on-bone', on); el.firstElementChild.className = `xs ${on ? 'b' : 'muted'}`; mark(el, on); });
   $$('[data-time]').forEach((el) => { const on = el.dataset.time === st.time; el.classList.toggle('on', on); $('svg', el)?.remove(); if (on) el.prepend(check); mark(el, on); });
   $$('[data-seat]').forEach((el) => {
@@ -284,45 +343,16 @@ function render() {
   box.firstElementChild.innerHTML = st.save ? '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#2A0508" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : '';
 }
 
-let hide;
-function say(text) { toast.textContent = text; toast.classList.add('show'); clearTimeout(hide); hide = setTimeout(() => toast.classList.remove('show'), 2600); }
-
-function show() {
-  let to = location.hash.slice(1);
-  if (!$(`#s-${CSS.escape(to)}`)) to = 'inicio';
-  if (to === 'pago' && !st.seats.length) to = 'butacas';
-  if (to === 'entrada' && !st.ticket) to = 'inicio';
-  if (location.hash !== `#${to}`) history.replaceState({ depth }, '', `#${to}`);
-  const was = depth; depth = history.state?.depth ?? depth;
-  if (to === current) return;
-  const el = $(`#s-${to}`);
-  $$('.s').forEach((s) => { s.hidden = s !== el; s.classList.remove('in', 'back'); });
-  $('.scroll', el).scrollTop = 0;
-  if (current) { el.classList.add('in'); el.classList.toggle('back', depth < was || PARENT[current] === to); el.focus({ preventScroll: true }); }
-  current = to; toast.classList.remove('show');
-}
-function go(to) {
-  if (to === current) return;
-  if (to === 'entrada' && !st.ticket) return say('Todavía no tienes entradas.');
-  if (to === 'pago' && !st.seats.length) return say('Elige al menos una butaca.');
-  history.pushState({ depth: depth + 1 }, '', `#${to}`); show();
-}
 const act = {
-  back: () => (depth ? history.back() : go(PARENT[current])),
   book: () => { st.ticket = { day: st.day, time: st.time, seats: [...st.seats] }; st.seats = []; $('[data-act="wallet"]').textContent = 'Añadir a Cartera de Apple'; render(); go('entrada'); },
   wallet: () => { $('[data-act="wallet"]').textContent = 'Añadida a Cartera'; say('Entrada añadida a Cartera de Apple.'); },
 };
 function session(change) { Object.assign(st, change, { seats: [] }); render(); }
 
-phone.addEventListener('click', (e) => {
-  const el = e.target.closest('[role="button"], [role="radio"], [role="checkbox"]');
-  // A tap on something that isn't wired shows what is.
-  if (!el) { $$('[role="button"]', $(`#s-${current}`)).forEach((b) => { b.classList.add('hint'); b.addEventListener('animationend', () => b.classList.remove('hint'), { once: true }); }); return; }
-  const d = el.dataset;
+function tap(d) {
   if (d.pick && d.pick !== st.time) session({ time: d.pick, day: 0 });
-  if (d.go) go(d.go);
-  else if (d.act) act[d.act]();
-  else if (d.day && +d.day !== st.day) session({ day: +d.day });
+  act[d.act]?.();
+  if (d.day && +d.day !== st.day) session({ day: +d.day });
   else if (d.time && d.time !== st.time) session({ time: d.time });
   else if (d.method) { st.method = d.method; render(); }
   else if ('save' in d) { st.save = !st.save; render(); }
@@ -332,19 +362,16 @@ phone.addEventListener('click', (e) => {
     else st.seats = [...st.seats, d.seat].sort();
     render();
   }
-});
-phone.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role]')) { e.preventDefault(); e.target.click(); } });
-addEventListener('popstate', show);
-$('#restart').addEventListener('click', () => { st = fresh(); render(); go('inicio'); });
-
-function fit() {
-  const w = document.documentElement.clientWidth, h = window.innerHeight, small = narrow.matches;
-  const k = small ? w / 402 : Math.min(1, (h - 48) / 874);
-  // A short phone gets a scrolling screen, never one lower than 560 pt.
-  const height = small ? Math.max(560, (h - 48) / k) : 874;
-  phone.style.setProperty('--k', small ? Math.min(k, (h - 48) / height) : k); phone.style.setProperty('--h', `${height}px`);
 }
-addEventListener('resize', fit); fit(); render(); show();
+
+prototype({
+  home: 'inicio', parent: { cartelera: 'inicio', detalle: 'inicio', butacas: 'detalle', pago: 'butacas', entrada: 'inicio' }, tap,
+  reset() { st = fresh(); render(); },
+  blocked(to) {
+    if (to === 'pago' && !st.seats.length) return { instead: 'butacas', why: 'Elige al menos una butaca.' };
+    if (to === 'entrada' && !st.ticket) return { instead: 'inicio', why: 'Todavía no tienes entradas.' };
+  },
+});
 </script>
 </body>
 </html>
