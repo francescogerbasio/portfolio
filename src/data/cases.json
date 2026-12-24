@@ -55,10 +55,10 @@
   "sections": [
    {
     "tag": "Problem",
-    "heading": "My checkout and ticket showed different films.",
+    "heading": "A landmark cinema with no app of its own.",
     "body": [
-     "Cines Callao is a landmark cinema in the center of Madrid, and I go there often. Finding a showtime in its app took me more than three taps, so in 2025 I redesigned it. Then I found a mistake of my own: my payment screen said The Brutalist and my ticket said Gladiator II.",
-     "For the revision, I followed one booking from the film page to the cinema door: The Brutalist on Friday 24 January 2025 at 19:00, Sala 1, row F, seats 4 and 5."
+     "Cines Callao is one of the best-known cinemas in Madrid. When I started this project in 2025, I couldn't find a mobile experience made for it, so I designed one.",
+     "Today the cinema sells its tickets through ReservaEntradas, a booking service it shares with other cinemas. You can buy a ticket there, but nothing about it feels like Callao. That is still the gap I'm designing for."
     ],
     "insights": [],
     "steps": [],
@@ -66,28 +66,28 @@
     "caption": null
    },
    {
-    "tag": "Design review",
-    "heading": "What I could check on my own",
+    "tag": "Research",
+    "heading": "What a shared app leaves out",
     "body": [
-     "I compared the screens side by side and read the Spanish copy as a localization tester. I haven’t interviewed cinema-goers or tested the designs with them, so I’ve separated what I found from what I still need to ask."
+     "I compared my design with ReservaEntradas, using its App Store page. I haven't interviewed cinema-goers, so the points I still need to test are marked as assumptions."
     ],
     "insights": [
      {
-      "title": "Which seats did I pick?",
-      "body": "The first seat map had no labels. I couldn’t match a seat to a row and number, or tell which showtime I’d selected."
+      "title": "The same look for every cinema",
+      "body": "The App Store screenshots show Cines Lys, a different cinema, under a red ReservaEntradas header. The service's name comes before the cinema's."
      },
      {
-      "title": "The language switched mid-booking",
-      "body": "I found English labels in the Spanish app, including the option to save card details at checkout."
+      "title": "The basics are covered",
+      "body": "It already has posters, dates, a seat map and tickets. A Callao app needs to do those things well and add the character of the place."
      },
      {
-      "title": "Time might come first",
-      "body": "Some evenings I know when I’m free before I know what I want to see. I suspect other people start there too.",
+      "title": "Some people start with the time",
+      "body": "I assumed some people choose the evening first and the film second, so the design lets them browse either way.",
       "kind": "Assumption"
      },
      {
-      "title": "An offline ticket might ease doubts",
-      "body": "I’d want to know whether I could open my ticket without a signal. I don’t know if that concern makes other people save a screenshot.",
+      "title": "A clear ticket is easier to trust",
+      "body": "I assumed people feel safer with a ticket that shows the cinema, the full date and their seats in one place.",
       "kind": "Assumption"
      }
     ],
@@ -104,22 +104,22 @@
      {
       "phase": "Browse",
       "name": "Start with the evening or the film",
-      "body": "I put “Por hora” on the home screen, with sessions in time order. Next to each one, dots borrowed from the cinema’s logo show how full it is. Under “Por película”, each poster has its own showtimes. I used a compressed cut of SF Pro for film titles."
+      "body": "“Por hora” lists tonight's sessions in time order, with a small meter showing how full each one is. “Por película” shows the posters, each with its own showtimes."
      },
      {
       "phase": "Seats",
       "name": "Show which seats are free",
-      "body": "The same dots became the seat map. I placed a still from the film above the seats and labeled rows A to G on both sides. A free seat is a numbered outline. A selected seat keeps its number and fills with pink. A taken seat shrinks to a dot. The selected time gets a check mark, too, so color alone never has to carry the choice."
+      "body": "A still from the film sits above the seats, and rows A to G are labeled on both sides. A free seat is a numbered outline, a selected seat fills with pink and a taken seat shrinks to a dot, so color alone never has to carry the choice."
      },
      {
       "phase": "Payment",
       "name": "Keep the booking in view",
-      "body": "I kept the order summary above the form and left out the phone number field. Two tickets at 7,45 € each come to 14,90 €. I repeated that total on the pay button."
+      "body": "The order summary stays above the form, and the total is repeated on the pay button. The form asks for a name, an email and a card, with no phone number."
      },
      {
       "phase": "Entry",
       "name": "Make the ticket the brightest screen",
-      "body": "I switched from the dark auditorium palette to a pale ticket on pink. The cinema name and address sit above the full date. Below the QR code, I added an offline validity note and an option to save the ticket to Apple Wallet."
+      "body": "The app is dark like an auditorium until you open your ticket. The ticket is pale on pink, with the cinema's name and address, the full date, the seats and the QR code."
      }
     ],
     "media": [
@@ -150,7 +150,7 @@
    "items": [
     {
      "num": "1",
-     "desc": "Film throughout the booking, from the synopsis to the ticket"
+     "desc": "Booking you can follow across the screens, from the film page to the ticket"
     },
     {
      "num": "QR",
