@@ -1,9 +1,9 @@
 [
  {
   "slug": "callao",
-  "accent": "#c1121f",
+  "accent": "#1f5566",
   "title": "Cines Callao",
-  "eyebrow": "Personal Project · UX/UI · iOS App · 2025",
+  "eyebrow": "Personal Project · UX/UI · iOS App · 2025, revised 2026",
   "meta": [
    {
     "label": "Role",
@@ -20,20 +20,20 @@
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Callao/hero-1.webp",
-    "alt": "Browse",
+    "src": "Assets/Images/CaseStudies/Callao/detalle.webp",
+    "alt": "Film details for The Brutalist in Spanish: synopsis, cast and a buy tickets button",
     "w": 402,
     "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Callao/hero-2.webp",
-    "alt": "Detail",
+    "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
+    "alt": "Seat selection in Spanish: 19:00 is selected, rows run A to G, and seats 4 and 5 in row F are picked",
     "w": 402,
     "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Callao/hero-3.webp",
-    "alt": "Ticket",
+    "src": "Assets/Images/CaseStudies/Callao/entrada.webp",
+    "alt": "Digital ticket for The Brutalist at Cines Callao, with the full date, time, row, seats and a QR code",
     "w": 402,
     "h": 874
    }
@@ -41,7 +41,7 @@
   "stats": [
    {
     "num": "4",
-    "desc": "Insight patterns identified from heuristic evaluation"
+    "desc": "Patterns from my heuristic evaluation, two of them assumptions still to test"
    },
    {
     "num": "3",
@@ -49,7 +49,7 @@
    },
    {
     "num": "25",
-    "desc": "Hi-fi mockups, built on Apple's design system components"
+    "desc": "Hi-fi mockups in the first version, built on Apple's design system components"
    }
   ],
   "sections": [
@@ -57,7 +57,7 @@
     "tag": "Problem",
     "heading": "A beloved cinema, a frustrating experience.",
     "body": [
-     "Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. As a Madrid resident and regular cinema-goer, I kept running into the same frustrations: showtimes buried behind multiple taps, a booking flow that felt transactional rather than exciting, and digital tickets nobody trusted.",
+     "Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. As a Madrid resident and regular cinema-goer, I kept running into the same frustrations: showtimes buried behind multiple taps, a booking flow that felt transactional rather than exciting, and a digital ticket I didn't fully trust. I assumed other cinema-goers felt the same about the ticket. I haven't tested that.",
      "This personal project explores how a mobile-first redesign could address those pain points through simplified navigation, improved schedule visibility, and a booking experience that feels like it belongs to a premium cinema, not a generic template."
     ],
     "insights": [],
@@ -78,7 +78,8 @@
      },
      {
       "title": "No discovery mode",
-      "body": "\"I don't always know what I want to watch.\" The app assumed decision-made users. Most weren't."
+      "body": "I don't always know what I want to watch, and I assumed many people don't either. The app expected them to have decided already.",
+      "kind": "Assumption"
      },
      {
       "title": "Checkout as chore",
@@ -86,7 +87,8 @@
      },
      {
       "title": "Digital ticket distrust",
-      "body": "The digital ticket lacked the trust signals needed to rely on it."
+      "body": "I assumed people hesitate to rely on a ticket when it lacks clear trust signals. This comes from my own use, not from interviews.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -112,7 +114,12 @@
      {
       "phase": "Build",
       "name": "Built on Apple's design system",
-      "body": "Screens were assembled from Apple's design system components instead of a custom system, carried through 25 hi-fi mockups and an interactive Figma prototype. Contrast and text size checked against WCAG."
+      "body": "The first version used Apple's design system components instead of a custom system, carried through 25 hi-fi mockups and an interactive Figma prototype."
+     },
+     {
+      "phase": "Revise",
+      "name": "Testing my own screens",
+      "body": "I went back over the first version as a tester. I found seats with no labels, showtimes with no selected state, two different films in one booking and English strings in the Spanish app. I redrew eight screens to fix them. The dots in the cinema's logo now form the seat map and show how full each session is."
      },
      {
       "phase": "Multilingual",
@@ -122,25 +129,25 @@
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Callao/process-1.webp",
-      "alt": "Callao browse screen",
+      "src": "Assets/Images/CaseStudies/Callao/inicio.webp",
+      "alt": "Home screen in Spanish: The Brutalist is recommended above today’s sessions, listed by time",
       "w": 402,
       "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Callao/process-2.webp",
-      "alt": "Callao showtimes screen",
+      "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
+      "alt": "Film listings in Spanish: search, genre filters and four posters with their showtimes",
       "w": 402,
       "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Callao/process-3.webp",
-      "alt": "Callao digital ticket",
+      "src": "Assets/Images/CaseStudies/Callao/pago.webp",
+      "alt": "Payment screen in Spanish: order summary, name, email and card details for two tickets, 14,90 €",
       "w": 402,
       "h": 874
      }
     ],
-    "caption": "Browse · Showtimes · Digital ticket"
+    "caption": "Browse by time · Browse by film · Payment"
    }
   ],
   "results": {
@@ -152,15 +159,15 @@
     },
     {
      "num": "25",
-     "desc": "Hi-fi mockups built with Apple's design system components for consistency across all screens"
+     "desc": "Hi-fi mockups in the first version, built with Apple's design system components for consistency"
     },
     {
      "num": "Ticket",
-     "desc": "Digital ticket redesign prioritizes scannability and trust signals, timestamps, QR codes, and clear seat info"
+     "desc": "The ticket shows the cinema, full date, time, row and seats above a QR code that scans"
     },
     {
      "num": "WCAG",
-     "desc": "Contrast and text size checked against WCAG"
+     "desc": "Text and button colors in the revised screens checked against WCAG AA contrast"
     }
    ],
    "body": [
@@ -169,9 +176,36 @@
   },
   "proto": {
    "heading": "See it in motion.",
-   "sub": "The interactive Figma prototype walks the full booking journey, browse, seat selection, payment, and digital ticket.",
+   "sub": "The interactive Figma prototype walks the full booking journey in the first version: browse, seat selection, payment and digital ticket. The revised screens aren't in it yet.",
    "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
    "label": "View Figma Prototype"
+  },
+  "locales": {
+   "heading": "One screen, three languages.",
+   "body": "Seat selection in Spanish, English and Italian. The layout stays the same while the words, date order, clock and price format change.",
+   "media": [
+    {
+     "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
+     "alt": "Seat selection in Spanish, with “butacas”, 19:00 and a 14,90 € button",
+     "w": 402,
+     "h": 874,
+     "lang": "Spanish"
+    },
+    {
+     "src": "Assets/Images/CaseStudies/Callao/seats-en.webp",
+     "alt": "Seat selection in English, with “seats”, 7:00 PM and a €14.90 button",
+     "w": 402,
+     "h": 874,
+     "lang": "English"
+    },
+    {
+     "src": "Assets/Images/CaseStudies/Callao/posti-it.webp",
+     "alt": "Seat selection in Italian, with “posti”, 19:00 and a 14,90 € button",
+     "w": 402,
+     "h": 874,
+     "lang": "Italian"
+    }
+   ]
   }
  },
  {
@@ -200,19 +234,19 @@
   "hero": [
    {
     "src": "Assets/Images/CaseStudies/Abruzzo/hero-1.webp",
-    "alt": "Abruzzo discovery feed",
+    "alt": "Abruzzo app welcome screen in Italian: “Events for every taste” over photos of concerts and mountains",
     "w": 393,
     "h": 852
    },
    {
     "src": "Assets/Images/CaseStudies/Abruzzo/hero-2.webp",
-    "alt": "Abruzzo experience detail",
+    "alt": "Abruzzo app profile setup: a name field and a list of interests to choose from",
     "w": 393,
     "h": 852
    },
    {
     "src": "Assets/Images/CaseStudies/Abruzzo/hero-3.webp",
-    "alt": "Abruzzo map exploration",
+    "alt": "Abruzzo app categories: photo tiles such as water parks, cinema, museums and nature",
     "w": 393,
     "h": 852
    }
@@ -302,24 +336,24 @@
     "media": [
      {
       "src": "Assets/Images/CaseStudies/Abruzzo/process-1.webp",
-      "alt": "Discover experiences screen",
+      "alt": "Abruzzo app home screen: events near Pescara, saved events and the most anticipated ones",
       "w": 393,
       "h": 852
      },
      {
       "src": "Assets/Images/CaseStudies/Abruzzo/process-2.webp",
-      "alt": "Event detail screen",
+      "alt": "Abruzzo app event page for a concert, with date, tags, description and a map",
       "w": 393,
       "h": 852
      },
      {
       "src": "Assets/Images/CaseStudies/Abruzzo/process-3.webp",
-      "alt": "Nearby map screen",
+      "alt": "Abruzzo app experiences: a featured ski area above category tiles",
       "w": 1179,
       "h": 2556
      }
     ],
-    "caption": "Discover · Event detail · Explore nearby"
+    "caption": "Events near you · Event detail · Experiences"
    }
   ],
   "results": {
@@ -375,19 +409,19 @@
   "hero": [
    {
     "src": "Assets/Images/CaseStudies/Dicarlobus/hero-1.webp",
-    "alt": "Dicarlobus home screen",
+    "alt": "Dicarlobus ticket search: Pescara to Fiumicino airport, with date and passengers",
     "w": 393,
     "h": 852
    },
    {
     "src": "Assets/Images/CaseStudies/Dicarlobus/hero-2.webp",
-    "alt": "Dicarlobus live schedule",
+    "alt": "Dicarlobus departures for July 23, with times, duration and price for each trip",
     "w": 393,
     "h": 852
    },
    {
     "src": "Assets/Images/CaseStudies/Dicarlobus/hero-3.webp",
-    "alt": "Dicarlobus digital ticket",
+    "alt": "Dicarlobus season pass search: Castelguidone to Castiglione Messer Marino",
     "w": 393,
     "h": 852
    }
@@ -477,24 +511,24 @@
     "media": [
      {
       "src": "Assets/Images/CaseStudies/Dicarlobus/process-1.webp",
-      "alt": "Context-aware home",
+      "alt": "Dicarlobus tickets tab, listing a single ride and a weekly pass on the same route",
       "w": 393,
       "h": 852
      },
      {
       "src": "Assets/Images/CaseStudies/Dicarlobus/process-2.webp",
-      "alt": "Real-time schedule view",
+      "alt": "Dicarlobus season pass options, with validity dates and prices",
       "w": 393,
       "h": 852
      },
      {
       "src": "Assets/Images/CaseStudies/Dicarlobus/process-3.webp",
-      "alt": "Ticket validation screen",
+      "alt": "Dicarlobus digital ticket from Pescara to Fiumicino airport, with a QR code and an Apple Wallet button",
       "w": 393,
       "h": 852
      }
     ],
-    "caption": "Context-aware home · Real-time schedule · Digital ticket"
+    "caption": "Tickets · Season passes · Digital ticket"
    }
   ],
   "results": {
@@ -546,19 +580,19 @@
   "hero": [
    {
     "src": "Assets/Images/CaseStudies/QuickCheckout/hero-1.webp",
-    "alt": "QuickCheckout cart step",
+    "alt": "QuickCheckout start screen asking the shopper to slide items over the reader",
     "w": 1366,
     "h": 1024
    },
    {
     "src": "Assets/Images/CaseStudies/QuickCheckout/hero-2.webp",
-    "alt": "QuickCheckout payment step",
+    "alt": "QuickCheckout card payment: swipe the card, with the total and the list of items",
     "w": 1366,
     "h": 1024
    },
    {
     "src": "Assets/Images/CaseStudies/QuickCheckout/hero-3.webp",
-    "alt": "QuickCheckout order confirmation",
+    "alt": "QuickCheckout confirmation: payment successful, collect products and receipts",
     "w": 1366,
     "h": 1024
    }
@@ -635,24 +669,24 @@
     "media": [
      {
       "src": "Assets/Images/CaseStudies/QuickCheckout/process-1.webp",
-      "alt": "Cart scanning interface",
+      "alt": "QuickCheckout scanning: a mango is validated and added to the list of items",
       "w": 1366,
       "h": 1024
      },
      {
       "src": "Assets/Images/CaseStudies/QuickCheckout/process-2.webp",
-      "alt": "Error recovery flow",
+      "alt": "QuickCheckout help message: wait for an employee to arrive at your station",
       "w": 1024,
       "h": 655
      },
      {
       "src": "Assets/Images/CaseStudies/QuickCheckout/process-3.webp",
-      "alt": "Payment completion screen",
+      "alt": "QuickCheckout payment methods: credit card, debit card, food stamps or cash",
       "w": 1366,
       "h": 1024
      }
     ],
-    "caption": "Scan · Error recovery · Payment"
+    "caption": "Scan · Staff help · Payment method"
    }
   ],
   "results": {

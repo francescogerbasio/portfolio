@@ -8,7 +8,6 @@ export function getStaticPaths() {
 }
 const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
 const asset = (src: string) => href(src);
-const alt = (a: string) => (a.toLowerCase().includes(c.title.toLowerCase().split(' ')[0].toLowerCase()) ? a : `${c.title}, ${a.toLowerCase()} screen`);
 const wide = c.hero[0] && c.hero[0].w > c.hero[0].h;
 const [problem, research, decisions] = c.sections;
 const key = c.slug.toUpperCase();
@@ -37,7 +36,7 @@ const jsonLd = {
         {c.hero.map((im, i) => (
           <figure class:list={['case-phone', wide && 'case-phone--wide']} data-spec-host>
             <div class="spec case-phone__frame" data-parallax={i === 1 ? '-0.06' : '0.06'}>
-              <img src={asset(im.src)} alt={alt(im.alt)} width={im.w} height={im.h} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+              <img src={asset(im.src)} alt={im.alt} width={im.w} height={im.h} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
             </div>
             <span class="spec__dim mono" aria-hidden="true"></span>
           </figure>
@@ -68,7 +67,7 @@ const jsonLd = {
         {research.body.map((b) => <p class="case-findings__lede">{b}</p>)}
         <ul class="case-findings__list">
           {research.insights.map((f) => (
-            <li data-reveal="up"><span class="mono case-findings__state">Finding</span><h3 data-qa="STR_FINDING">{f.title}</h3><p>{f.body}</p></li>
+            <li data-reveal="up"><span class="mono case-findings__state">{'kind' in f ? f.kind : 'Finding'}</span><h3 data-qa="STR_FINDING">{f.title}</h3><p>{f.body}</p></li>
           ))}
         </ul>
       </section>
@@ -91,13 +90,28 @@ const jsonLd = {
             <div class="case-decisions__sticky">
               {decisions.media.map((im, i) => (
                 <div class:list={['case-shot', im.w > im.h && 'case-shot--wide']} data-reveal="up" data-delay={String(i * 0.08)}>
-                  <img src={asset(im.src)} alt={alt(im.alt)} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                  <img src={asset(im.src)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
             {decisions.caption && <figcaption class="mono">{decisions.caption}</figcaption>}
           </figure>
         )}
+      </section>
+    )}
+
+    {c.locales && (
+      <section class="case-locales wrap" aria-labelledby="locales-h">
+        <h2 id="locales-h" class="case-h2" data-split="lines" data-qa={`STR_${key}_LOCALES`}>{c.locales.heading}</h2>
+        <p class="case-locales__lede">{c.locales.body}</p>
+        <div class="case-locales__field" tabindex="0" role="group" aria-label="Seat selection in three languages">
+          {c.locales.media.map((im) => (
+            <figure>
+              <img src={asset(im.src)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
+              <figcaption>{im.lang}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
     )}
 
