@@ -1,0 +1,53 @@
+/* Prototype shell. The screens above keep their 402 pt geometry; --k scales the whole phone. */
+@font-face { font-family: 'Supreme'; src: url('../../fonts/supreme-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('../../fonts/supreme-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Anton'; src: url('../../fonts/anton-400-normal.woff2') format('woff2'); font-display: swap; size-adjust: 88%; }
+/* Only fetched where the system has no San Francisco. */
+@font-face { font-family: 'Inter'; src: url('../../fonts/inter-400_900-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { background: #1B0306; color: var(--bone); }
+body { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 22rem) auto; justify-content: center; align-items: center; gap: clamp(2rem, 8vw, 8rem); padding: 1.5rem; font: 500 1.0625rem/1.5 'Supreme', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1 { font-size: 2.5rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.intro { margin: 1rem 0 1.75rem; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+nav a, nav button { font: inherit; color: var(--bone); background: none; border: 0; padding: 0.5rem 0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; cursor: pointer; }
+nav :hover { color: var(--gold); }
+.phone { position: relative; width: 402px; height: var(--h, 874px); zoom: var(--k, 1); overflow: hidden; border-radius: 54px; background: var(--ground); box-shadow: 0 0 0 9px #000, 0 0 0 10px var(--raise); font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-weight: 400; }
+.phone .s { height: 100%; overflow: clip; }
+.film { font-family: 'Anton', sans-serif; font-weight: 400; font-stretch: normal; }
+.scroll { position: absolute; inset: 0; overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain; }
+.scroll > div { position: relative; }
+.foot { position: absolute; left: 0; bottom: 0; width: 402px; z-index: 4; }
+#s-entrada .foot { pointer-events: none; }
+#s-entrada { background: #B01E2D; }
+.s:focus { outline: none; }
+[role='button'], [role='radio'], [role='checkbox'] { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+.on-bone:focus-visible, .seg .on:focus-visible { outline-color: var(--gold); }
+[data-seat]:focus-visible { border-radius: 12px 12px 7px 7px; }
+.btn, .round, .time, .day, .seat { transition: scale 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.16s, filter 0.16s; }
+@media (hover: hover) { .btn:hover, .round[role]:hover, .time:hover, .day:hover, [role] > .seat:hover { filter: brightness(1.12); } [role] > .seat:hover { scale: 1.08; } }
+:is(.btn, .round, .time, .day)[role]:active, [role]:active > .seat { scale: 0.95; }
+[aria-disabled='true'] { cursor: default; }
+.btn[aria-disabled='true'] { background: var(--raise); color: var(--bone); }
+.hint { animation: hint 0.7s ease-out; }
+@keyframes hint { 0%, 100% { box-shadow: inset 0 0 0 3px #FBEFD900; } 30% { box-shadow: inset 0 0 0 3px #FBEFD9; } }
+.in { animation: in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.in.back { --from: -28px; }
+@keyframes in { from { opacity: 0; translate: var(--from, 28px) 0; } }
+.toast { position: absolute; z-index: 9; left: 16px; right: 16px; bottom: 164px; padding: 12px 16px; border-radius: 16px; background: var(--bone); color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; text-align: center; transition: opacity 0.2s, translate 0.2s; }
+.toast:not(.show) { opacity: 0; translate: 0 10px; pointer-events: none; }
+noscript { grid-column: 1 / -1; }
+/* Phones: the visitor's phone is the frame, so the drawn status bar and home bar go. */
+@media (max-width: 760px) {
+  body { display: block; padding: 0; height: 100dvh; min-height: 0; overflow: hidden; }
+  header { height: 48px; padding: 0 16px; }
+  h1, .intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  nav { justify-content: space-between; flex-wrap: nowrap; font-size: 0.9375rem; }
+  .phone { border-radius: 0; box-shadow: none; margin: 0 auto; }
+  .status, .home { display: none; }
+  .scroll > div { margin-top: -44px; }
+  .foot { bottom: -22px; }
+}
+@media (prefers-reduced-motion: reduce) { *, .hint, .in { animation: none !important; transition: none !important; } }

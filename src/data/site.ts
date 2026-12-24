@@ -128,7 +128,7 @@ export type CaseStudy = (typeof casesJson)[number] & {
 const caseMeta: Record<string, { summary: string; discipline: string; year: number; cover: string }> = {
   callao: {
     summary:
-      'A mobile app concept for one of Madrid’s best-known cinemas, from choosing a film or a time to showing the ticket at the door.',
+      'A mobile app concept for a Madrid landmark. It brings the building, its big screens and the red auditorium into the booking.',
     discipline: 'iOS app',
     year: 2025,
     cover: 'CinesCallao',

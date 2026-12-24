@@ -130,7 +130,7 @@ const jsonLd = {
         <h2 id="proto-h" class="case-h2">{c.proto.heading}</h2>
         <p>{c.proto.sub}</p>
         {c.proto.href && (
-          <a class="btn" href={c.proto.href} target="_blank" rel="noopener" data-fill><span class="btn__fill" aria-hidden="true"></span>{c.proto.label || 'View Figma prototype'} <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href={c.proto.href.startsWith('http') ? c.proto.href : asset(c.proto.href)} target="_blank" rel="noopener" data-fill><span class="btn__fill" aria-hidden="true"></span>{c.proto.label || 'View Figma prototype'} <span class="btn__arrow" aria-hidden="true">↗</span></a>
         )}
       </section>
     )}
