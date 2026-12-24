@@ -59,7 +59,7 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
               <div class="project__clip" data-reveal="clip">
                 <div class:list={['project__screens', c.hero[0].w > c.hero[0].h && 'project__screens--wide']}>
                   {c.hero.slice(0, c.hero[0].w > c.hero[0].h ? 2 : 3).map((im) => (
-                    <img src={href(im.src)} alt={`${c.title}: ${im.alt.replace(new RegExp(`^${c.title}\\s*`, 'i'), '').toLowerCase()} screen`} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                    <img src={href(im.src)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
                   ))}
                 </div>
               </div>
