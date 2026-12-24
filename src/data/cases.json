@@ -1,7 +1,7 @@
 [
  {
   "slug": "callao",
-  "accent": "#1f5566",
+  "accent": "#e3c792",
   "title": "Cines Callao",
   "eyebrow": "Personal project · UX/UI · iOS app · 2025, revised 2026",
   "meta": [
@@ -20,20 +20,20 @@
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Callao/detalle.webp",
-    "alt": "Film details for The Brutalist in Spanish: synopsis, cast and a buy tickets button",
+    "src": "Assets/Images/CaseStudies/Callao/inicio.webp",
+    "alt": "Home screen in Spanish: the Cines Callao building at dusk, with The Brutalist and Flow on its two big screens and tonight's sessions below",
     "w": 402,
     "h": 874
    },
    {
     "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
-    "alt": "Seat selection in Spanish: 19:00 is selected, rows run A to G, and seats 4 and 5 in row F are picked",
+    "alt": "Seat selection in Spanish: red seats on both sides of a carpeted aisle, with 19:00 selected and seats 3 and 4 in row F picked in gold",
     "w": 402,
     "h": 874
    },
    {
     "src": "Assets/Images/CaseStudies/Callao/entrada.webp",
-    "alt": "Digital ticket for The Brutalist at Cines Callao, with the full date, time, row, seats and a QR code",
+    "alt": "Digital ticket for The Brutalist with the cinema facade at the top, the full date, time, row, seats and a QR code",
     "w": 402,
     "h": 874
    }
@@ -58,7 +58,7 @@
     "heading": "A landmark cinema with no app of its own.",
     "body": [
      "Cines Callao is one of the best-known cinemas in Madrid. When I started this project in 2025, I couldn't find a mobile experience made for it, so I designed one.",
-     "Today the cinema sells its tickets through ReservaEntradas, a booking service it shares with other cinemas. You can buy a ticket there, but nothing about it feels like Callao. That is still the gap I'm designing for."
+     "Today the cinema sells its tickets through ReservaEntradas, a booking service it shares with other cinemas. You can buy a ticket there, but you lose what makes Callao unique: the building and its big screens on the square, the red auditorium and the premieres. It's one of Madrid's main attractions, and I want the app to feel like going there."
     ],
     "insights": [],
     "steps": [],
@@ -97,41 +97,41 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "From the listings to the cinema door",
+    "heading": "From the square to your seat",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Browse",
-      "name": "Start with the evening or the film",
-      "body": "“Por hora” lists tonight's sessions in time order, with a small meter showing how full each one is. “Por película” shows the posters, each with its own showtimes."
+      "phase": "The square",
+      "name": "Open on the building",
+      "body": "The home screen is the corner of Plaza del Callao, with its turret, its vertical sign and its two big screens. The screens show what's on. Below them, tonight's sessions are listed by time, and one tap switches to browsing by film."
      },
      {
-      "phase": "Seats",
-      "name": "Show which seats are free",
-      "body": "A still from the film sits above the seats, and rows A to G are labeled on both sides. A free seat is a numbered outline, a selected seat fills with pink and a taken seat shrinks to a dot, so color alone never has to carry the choice."
+      "phase": "The premiere",
+      "name": "Treat a premiere as an event",
+      "body": "Premieres have their own filter in the listings and a gold label on the film page. Gold is kept for premieres, your choices and the buttons that move the booking forward."
      },
      {
-      "phase": "Payment",
-      "name": "Keep the booking in view",
-      "body": "The order summary stays above the form, and the total is repeated on the pay button. The form asks for a name, an email and a card, with no phone number."
+      "phase": "The auditorium",
+      "name": "Pick a seat in the red room",
+      "body": "Seat selection has curtains, a carpeted aisle and red seats. A free seat shows its number, a selected seat turns gold and a taken seat shrinks to a small dark shape, so color alone never has to carry the choice."
      },
      {
-      "phase": "Entry",
-      "name": "Make the ticket the brightest screen",
-      "body": "The app is dark like an auditorium until you open your ticket. The ticket is pale on pink, with the cinema's name and address, the full date, the seats and the QR code."
+      "phase": "The door",
+      "name": "Keep the building on the ticket",
+      "body": "The facade is at the top of the ticket, above the address, the nearest metro, the full date and your seats. The QR code sits below on a pale background."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Callao/inicio.webp",
-      "alt": "Home screen in Spanish: The Brutalist is recommended above today’s sessions, listed by time",
+      "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
+      "alt": "Film listings in Spanish: search, genre filters and four posters with their showtimes",
       "w": 402,
       "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
-      "alt": "Film listings in Spanish: search, genre filters and four posters with their showtimes",
+      "src": "Assets/Images/CaseStudies/Callao/detalle.webp",
+      "alt": "Film details for The Brutalist in Spanish, marked as a premiere at Callao: synopsis, cast and a buy tickets button",
       "w": 402,
       "h": 874
      },
@@ -142,7 +142,7 @@
       "h": 874
      }
     ],
-    "caption": "Browse by time · Browse by film · Payment"
+    "caption": "Listings · Film details · Payment"
    }
   ],
   "results": {
@@ -166,10 +166,10 @@
    ]
   },
   "proto": {
-   "heading": "Try the 2025 prototype",
-   "sub": "The interactive Figma prototype still shows my first version. The 2026 screens on this page are static designs.",
-   "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
-   "label": "Open Figma prototype"
+   "heading": "Book a seat yourself",
+   "sub": "Pick a time, choose up to four seats and get your ticket. The prototype is in Spanish, only The Brutalist can be booked, and no payment is taken.",
+   "href": "prototypes/callao/index.html",
+   "label": "Open the prototype"
   },
   "locales": {
    "heading": "Butaca, seat, posto",

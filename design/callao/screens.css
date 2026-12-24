@@ -1,6 +1,6 @@
-/* Cines Callao, 402 x 874 pt. The one accent is the brand pink; its text is always ink (5.4:1). */
+/* Cines Callao, 402 x 874 pt. Red velvet, stucco cream and brass, taken from the cinema itself. Text on brass is always ink. */
 @font-face { font-family: 'SF Pro'; src: url('file:///System/Library/Fonts/SFNS.ttf'); font-weight: 1 1000; font-stretch: 30% 150%; }
-:root { --ground: #15101A; --surface: #231A29; --raise: #33273A; --bone: #F7F0EA; --muted: #B9ABBD; --pink: #EB4E92; }
+:root { --ground: #5A0A14; --ink: #2A0508; --surface: #3D060D; --raise: #8A2A34; --bone: #FBEFD9; --muted: #E9BFB0; --gold: #E8B04B; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 402px; background: #000; font-family: 'SF Pro'; -webkit-font-smoothing: antialiased; }
 .s { position: relative; width: 402px; height: 874px; overflow: hidden; background: var(--ground); color: var(--bone); font-size: 15px; line-height: 20px; }
@@ -16,22 +16,22 @@ svg { display: block; }
 .h { font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.3px; }
 .film { font-weight: 900; font-stretch: 50%; text-transform: uppercase; }
 .status { left: 0; top: 0; width: 402px; height: 54px; padding: 8px 28px 0 44px; z-index: 5; font-size: 17px; }
-.btn { height: 54px; border-radius: 27px; background: var(--pink); color: var(--ground); font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+.btn { height: 54px; border-radius: 27px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; }
 .round { width: 44px; height: 44px; border-radius: 22px; background: var(--surface); display: flex; align-items: center; justify-content: center; }
 .seg { height: 44px; border-radius: 22px; background: var(--surface); padding: 4px; display: flex; }
 .seg div { flex: 1; height: 36px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 500; }
-.seg .on { background: var(--bone); color: var(--ground); font-weight: 700; }
+.seg .on { background: var(--bone); color: var(--ink); font-weight: 700; }
 .tabs { left: 0; bottom: 0; width: 402px; height: 84px; background: var(--ground); border-top: 1px solid var(--raise); display: flex; padding: 10px 12px 0; }
 .tabs div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--muted); }
-.tabs .on { color: var(--pink); font-weight: 700; }
+.tabs .on { color: var(--gold); font-weight: 700; }
 .home { left: 134px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: var(--bone); }
 .chip { height: 36px; padding: 0 16px; border-radius: 18px; background: var(--surface); display: flex; align-items: center; font-weight: 500; white-space: nowrap; }
 .day { width: 54px; height: 62px; border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .day .n { font-size: 20px; line-height: 24px; font-weight: 700; }
-.on-bone { background: var(--bone); color: var(--ground); }
+.on-bone { background: var(--bone); color: var(--ink); }
 .time { flex: 1; height: 48px; border-radius: 16px; border: 1px solid var(--raise); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 500; }
-.time.on { background: var(--pink); border-color: var(--pink); color: var(--ground); font-weight: 700; }
-.seat { width: 30px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 16px; font-weight: 500; }
-.free { border: 1.5px solid var(--bone); color: var(--bone); }
-.sel { background: var(--pink); color: var(--ground); font-weight: 700; }
+.time.on { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 700; }
+.seat { width: 34px; height: 32px; border-radius: 12px 12px 7px 7px; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 16px; font-weight: 500; }
+.free { background: #C4283A; color: var(--bone); }
+.sel { background: var(--gold); color: var(--ink); font-weight: 700; }
 .field { height: 56px; border-radius: 14px; background: var(--surface); padding: 8px 16px; }

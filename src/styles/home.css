@@ -236,10 +236,9 @@ html:not(.motion) .lens { display: none; }
 .project__screens--wide { padding: 6%; }
 .project__screens--wide img { height: auto; width: 46%; }
 .project__screens--wide img:nth-child(2) { translate: 0 8%; }
-/* Give the actual screens a setting: projector light, contours, road markings and a barcode. */
+/* Give the actual screens a setting: warm dusk, contours, road markings and a barcode. */
 [data-case="callao"] .project__clip {
-  background: radial-gradient(ellipse at 50% 115%, #f2b56b, transparent 60%),
-    repeating-linear-gradient(90deg, #06161c40, transparent 5%, #06161c40 9%), linear-gradient(#0d2b35, var(--accent));
+  background: linear-gradient(#c98a5a, var(--accent) 70%);
 }
 [data-case="callao"] img:first-child { rotate: -6deg; }
 [data-case="callao"] img:last-child { rotate: 6deg; }
