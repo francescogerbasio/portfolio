@@ -1,6 +1,8 @@
 /* Cines Callao, 402 x 874 pt. The one accent is the brand pink; its text is always ink (5.4:1). */
 @font-face { font-family: 'SF Pro'; src: url('file:///System/Library/Fonts/SFNS.ttf'); font-weight: 1 1000; font-stretch: 30% 150%; }
-:root { --ground: #15101A; --surface: #231A29; --raise: #33273A; --bone: #F7F0EA; --muted: #B9ABBD; --pink: #EB4E92; }
+:root { --ground: #15101A; --surface: #231A29; --raise: #33273A; --bone: #F7F0EA; --muted: #B9ABBD; --pink: #EB4E92;
+  /* The page around the prototype. */
+  --page: #0D0910; --page-ink: #F7F0EA; --page-muted: #B9ABBD; --page-accent: #EB4E92; --page-line: #33273A; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 402px; background: #000; font-family: 'SF Pro'; -webkit-font-smoothing: antialiased; }
 .s { position: relative; width: 402px; height: 874px; overflow: hidden; background: var(--ground); color: var(--bone); font-size: 15px; line-height: 20px; }

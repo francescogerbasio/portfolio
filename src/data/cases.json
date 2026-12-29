@@ -166,10 +166,10 @@
    ]
   },
   "proto": {
-   "heading": "Try the 2025 prototype",
-   "sub": "The interactive Figma prototype still shows my first version. The 2026 screens on this page are static designs.",
-   "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
-   "label": "Open Figma prototype"
+   "heading": "Book a seat yourself",
+   "sub": "Pick a time, choose up to four seats and get your ticket. The prototype is in Spanish, only The Brutalist can be booked, and no payment is taken.",
+   "href": "prototypes/callao/index.html",
+   "label": "Open the prototype"
   },
   "locales": {
    "heading": "Butaca, seat, posto",
