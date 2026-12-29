@@ -132,6 +132,9 @@ const jsonLd = {
         {c.proto.href && (
           <a class="btn" href={c.proto.href.startsWith('http') ? c.proto.href : asset(c.proto.href)} target="_blank" rel="noopener" data-fill><span class="btn__fill" aria-hidden="true"></span>{c.proto.label || 'View Figma prototype'} <span class="btn__arrow" aria-hidden="true">↗</span></a>
         )}
+        {'credits' in c && c.credits && (
+          <details class="case-credits"><summary>Photo credits (photos are cropped)</summary><ul>{c.credits.map((k) => <li><a href={k.href} target="_blank" rel="noopener">{k.text}</a></li>)}</ul></details>
+        )}
       </section>
     )}
 

@@ -31,7 +31,7 @@ export async function pic(path, w, h, { r = 0, focus = [0.5, 0.5], zoom = 1, cli
 }
 
 /** Paint-ordered layer tree. The importer appends children in reverse, so each list is reversed here. */
-const toLayers = () => {
+export const toLayers = () => {
   // One layer per sentence: fold the prototype's text hooks back into their parent.
   document.querySelectorAll('span[data-b]').forEach((e) => { const p = e.parentElement; e.replaceWith(e.textContent); p.normalize(); });
   const rgb = (c) => { const [r, g, b, a = 1] = c.match(/[\d.]+/g).map(Number); return a ? { type: 'SOLID', color: { r: r / 255, g: g / 255, b: b / 255 }, opacity: a } : null; };

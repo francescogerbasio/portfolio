@@ -110,6 +110,9 @@
 /* Prototype */
 .case-proto { padding-block: clamp(3rem, 7vw, 6rem); display: grid; gap: 1.25rem; justify-items: start; }
 .case-proto p { max-width: 50ch; color: var(--c-muted); }
+.case-credits { color: var(--c-muted); }
+.case-credits summary { cursor: pointer; padding-block: 0.75rem; }
+.case-credits a { display: inline-block; padding-block: 0.6rem; }
 
 /* Next project: poster link in the next project's color */
 .case-next a {

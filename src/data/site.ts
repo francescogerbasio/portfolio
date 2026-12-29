@@ -135,8 +135,8 @@ const caseMeta: Record<string, { summary: string; discipline: string; year: numb
   },
   abruzzo: {
     summary:
-      'One app connecting residents and visitors to activities across Italy’s most underrated region. Dual-persona onboarding, offline-first detail.',
-    discipline: 'Travel app',
+      'An events app for Abruzzo. One list by day, filtered by mountains, hills or sea, for what is now spread across town websites, Facebook and group chats.',
+    discipline: 'Events app',
     year: 2024,
     cover: 'AbruzzoExperience',
   },

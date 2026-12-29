@@ -201,59 +201,55 @@
  },
  {
   "slug": "abruzzo",
-  "accent": "#2d6a4f",
+  "accent": "#0b7a43",
   "title": "Abruzzo Experience",
-  "eyebrow": "Personal Project · UX/UI · iOS App · 2024",
+  "eyebrow": "Personal project · UX/UI · iOS app · 2024, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "iOS · Android"
+    "value": "iOS"
    },
    {
     "label": "Duration",
-    "value": "1 month"
-   },
-   {
-    "label": "Period",
-    "value": "Aug 2024"
+    "value": "1 month in 2024, redrawn in 2026"
    }
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Abruzzo/hero-1.webp",
-    "alt": "Abruzzo app welcome screen in Italian: “Events for every taste” over photos of concerts and mountains",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Abruzzo/benvenuto.webp",
+    "alt": "Welcome screen in Italian, asking what you like to do, under a photo of someone climbing a greasy pole on the beach in Pescara",
+    "w": 402,
+    "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Abruzzo/hero-2.webp",
-    "alt": "Abruzzo app profile setup: a name field and a list of interests to choose from",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Abruzzo/eventi.webp",
+    "alt": "Events for Saturday 24 August in Italian: a white, green and blue filter for mountains, hills and sea above a food festival and three more events",
+    "w": 402,
+    "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Abruzzo/hero-3.webp",
-    "alt": "Abruzzo app categories: photo tiles such as water parks, cinema, museums and nature",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Abruzzo/dettaglio.webp",
+    "alt": "Event page in Italian for the Festival del Peperone Dolce in Altino: when, where, parking, the shuttle bus and a save button",
+    "w": 402,
+    "h": 874
    }
   ],
   "stats": [
    {
-    "num": "3",
-    "desc": "User groups defined as core audience, tourists, locals, and local businesses"
+    "num": "9",
+    "desc": "Screens I redrew in 2026"
    },
    {
-    "num": "2",
-    "desc": "Direct competitors analyzed, Airbnb Experiences and Abruzzocosafare"
+    "num": "3",
+    "desc": "Colors, one for each part of the region"
    },
    {
     "num": "1",
-    "desc": "Platform centralizing what was scattered across dozens of sites and social pages"
+    "desc": "List shared by residents, visitors and organizers"
    }
   ],
   "sections": [
@@ -273,24 +269,26 @@
     "tag": "Research",
     "heading": "The gap wasn't in Abruzzo. It was in the infrastructure around it.",
     "body": [
-     "Competitive analysis of Airbnb Experiences and Abruzzocosafare, combined with personal experience as someone from the region. The gap wasn't in Abruzzo itself, it was in the digital infrastructure around it. No single app serves tourists, locals, and businesses together."
+     "I compared Airbnb Experiences and Abruzzocosafare, and added what I know from growing up in the region. I haven't interviewed anyone, so the points I still need to test are marked as assumptions."
     ],
     "insights": [
      {
       "title": "Scattered information",
-      "body": "Finding events meant checking multiple websites, social media pages, and organizer platforms separately. No single source of truth existed for what is actually happening."
+      "body": "Finding events meant checking several websites, social media pages and organizer platforms separately."
      },
      {
-      "title": "Missed opportunities",
-      "body": "Without a centralized source, both locals and tourists regularly miss events they would have attended. The problem is not interest, it is visibility."
+      "title": "Three different needs",
+      "body": "Visitors need guidance. Residents want to know what's on nearby. Organizers need a place to be found."
      },
      {
-      "title": "Invisible local businesses",
-      "body": "Small operators and event organizers had no scalable way to reach an audience. Word of mouth and Facebook posts were the primary distribution channels."
+      "title": "Missed events",
+      "body": "I assumed residents and visitors miss events they would have gone to, because they never see them.",
+      "kind": "Assumption"
      },
      {
-      "title": "Three distinct user needs",
-      "body": "Tourists need curation and guidance. Residents want to discover what is nearby. Businesses need a channel. One app, three different jobs to support."
+      "title": "Hard to reach people",
+      "body": "I assumed small organizers rely mostly on word of mouth and Facebook posts.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -299,84 +297,111 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "One app. Three audiences. One visual identity rooted in the region.",
+    "heading": "Three colors that tell you where",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Identity",
-      "name": "Colors from the Abruzzo flag",
-      "body": "The visual identity was grounded directly in Abruzzo's regional flag, not a generic travel palette. Green and white with red accents. The design immediately communicates where it belongs."
+      "phase": "Color",
+      "name": "Turn the flag into the filter",
+      "body": "The shield on Abruzzo's flag has three bands: white for the snowy mountains, green for the hills and blue for the sea. Here they are the filter. Tap “Mare” and you only see events by the sea. Everything else is black and white, so a color always means a place."
      },
      {
-      "phase": "Structure",
-      "name": "Centralized discovery",
-      "body": "Events, activities, and local businesses in one feed. Filterable by category, date, and location, so both a tourist planning a weekend and a local checking what is on tonight find what they need."
+      "phase": "List",
+      "name": "Start with one day",
+      "body": "The home screen shows a single day, with one event in a photo and the rest listed with their times. In the calendar, each day carries the colors of the areas that have something on."
      },
      {
-      "phase": "Audience",
-      "name": "Wireframes across three user journeys",
-      "body": "Low-fidelity wireframes were built separately for each of the three user groups before moving to hi-fi, to ensure the same architecture served different entry points and goals. Accessibility considered from the start: contrast and text size checked against WCAG, and large touch targets for one-handed outdoor use."
+      "phase": "Source",
+      "name": "Say where the details come from",
+      "body": "Every event page ends with a link to the page its details come from, so you can check them before you leave."
      },
      {
-      "phase": "Multilingual",
-      "name": "Built for Italian and English",
-      "body": "Abruzzo's audience spans multiple languages. The UI was designed with text expansion in mind, Italian labels are ~20% longer than English equivalents. Layouts flex without truncation. Date and time formats follow locale conventions."
+      "phase": "Organizers",
+      "name": "Let organizers add their own",
+      "body": "The form asks for a name, a town, an area, a day and a time. The event then appears in the same list as all the others."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Abruzzo/process-1.webp",
-      "alt": "Abruzzo app home screen: events near Pescara, saved events and the most anticipated ones",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Abruzzo/calendario.webp",
+      "alt": "Calendar for August 2024 in Italian, with small white, green and blue marks on the days that have events",
+      "w": 402,
+      "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Abruzzo/process-2.webp",
-      "alt": "Abruzzo app event page for a concert, with date, tags, description and a map",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Abruzzo/esperienze.webp",
+      "alt": "Experiences in Italian: the same three-color filter above the Guerriero di Capestrano statue and a photo of arrosticini",
+      "w": 402,
+      "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Abruzzo/process-3.webp",
-      "alt": "Abruzzo app experiences: a featured ski area above category tiles",
-      "w": 1179,
-      "h": 2556
+      "src": "Assets/Images/CaseStudies/Abruzzo/pubblica.webp",
+      "alt": "Form in Italian to publish an event: name, town, area, day, time and description, with the sea selected",
+      "w": 402,
+      "h": 874
      }
     ],
-    "caption": "Events near you · Event detail · Experiences"
+    "caption": "Calendar · Experiences · Publish an event"
    }
   ],
   "results": {
-   "headline": "One platform designed to serve three audiences. Here's what I'd validate next.",
+   "headline": "What I could verify in the prototype",
    "items": [
     {
-     "num": "3",
-     "desc": "User groups served by a single unified architecture"
+     "num": "9",
+     "desc": "Real events from August 2024, each linked to its source"
     },
     {
-     "num": "2",
-     "desc": "Direct competitors benchmarked during research"
+     "num": "200%",
+     "desc": "Text size at which I checked that the main screens still work"
     },
     {
-     "num": "1",
-     "desc": "Regional identity system built from the Abruzzo flag"
-    },
-    {
-     "num": "0",
-     "desc": "Existing apps that cover tourists, locals, and businesses together"
+     "num": "AA",
+     "desc": "I checked text and button colors against WCAG AA contrast requirements."
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organizers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian and English would ensure no truncation or cultural misalignment."
+    "The app is only in Italian for now. The festival photo on the home screen is from another town, Caldari di Ortona.",
+    "Next I'd test it with visitors, residents and organizers. I'd ask each of them to find something for Saturday, and watch whether they read the three colors as places without being told."
    ]
   },
   "proto": {
-   "heading": "Explore the app.",
-   "sub": "Prototype covers discovery, event detail, and the local business view across all three user journeys.",
-   "href": "https://www.figma.com/proto/SfANddsMfisBDcyyWKor8F/AbruzzoExperience-App-iOS?page-id=0%3A1&node-id=84-852&starting-point-node-id=2%3A3&t=pW0iDZgQi16NpGdq-1",
-   "label": "View Figma Prototype"
-  }
+   "heading": "Find something for Saturday",
+   "sub": "Filter by area, open an event, save it or publish your own. The prototype is in Italian, and anything you publish stays in your browser.",
+   "href": "prototypes/abruzzo/index.html",
+   "label": "Open the prototype"
+  },
+  "credits": [
+   {
+    "text": "Greasy pole in Pescara: Ra Boe, CC BY-SA 2.5",
+    "href": "https://commons.wikimedia.org/wiki/File:Ferragosto_2007_Pescara_lungomare_da_sud_by-RaBoe.jpg"
+   },
+   {
+    "text": "Food festival in Caldari di Ortona: Andreach90, public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Sagra_delle_penne_all%27arrabbiata_(Caldari,_Ortona).JPG"
+   },
+   {
+    "text": "Perdonanza in L’Aquila: Tenan, CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Vestidos_medievales,_Aquila,_Italia.jpg"
+   },
+   {
+    "text": "Guerriero di Capestrano: Fabrizio Garrisi, CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:01-_Sala_del_Guerriero_di_Capestrano_-FG01.jpg"
+   },
+   {
+    "text": "Arrosticini: Ra Boe, CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Campo_Imperatore_2009_-Ristoro_Mucciante_Arrosticini-_by_RaBoe_016.jpg"
+   },
+   {
+    "text": "Confetti in Sulmona: Ra Boe, CC BY-SA 2.5",
+    "href": "https://commons.wikimedia.org/wiki/File:Sulmona_82.jpg"
+   },
+   {
+    "text": "Trabocco in San Vito Chietino: Francesca Piersanti, CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Trabocco_di_San_Vito_Chietino.jpg"
+   }
+  ]
  },
  {
   "slug": "dicarlobus",
