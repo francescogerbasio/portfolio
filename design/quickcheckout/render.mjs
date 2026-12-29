@@ -58,7 +58,7 @@ async function flatten(p) {
 const basket = ['pepper', 'eggs', 'pumpkin', 'carrots', 'dragonfruit', 'zucchini'].map((id) => ({ id, qty: id === 'eggs' ? 2 : 1 }));
 const screens = { // name: [state, used in the case study]
   start: [{ basket: [] }], item: [{ cur: 0, just: true }, true], quantity: [{ view: 'item', cur: 1 }], fail: [{}, true], code: [{ code: '4735', basket: basket.filter((l) => l.id !== 'pumpkin') }, true],
-  removed: [{ basket: basket.slice(1), gone: { line: basket[0], at: 0 } }, true], staff: [{}], loyalty: [{}], how: [{}, true], tap: [{}], voucher: [{ paid: 800 }], coins: [{}], refused: [{}], done: [{}, true],
+  removed: [{ basket: basket.slice(1), gone: { line: basket[0], at: 0 } }, true], staff: [{}], loyalty: [{}], how: [{}, true], tap: [{}], voucher: [{ paid: 800 }], coins: [{}], refused: [{}], paid: [{ view: 'done' }, true],
 };
 for (const [name, [state, still]] of Object.entries(screens)) {
   if (!still && !figma) continue;
