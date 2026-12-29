@@ -165,7 +165,7 @@ function toast(text, undo) {
   if (undo) $('#toast button').onclick = () => { undo(); $('#toast').innerHTML = ''; };
   clearTimeout(timer); timer = setTimeout(() => { $('#toast').innerHTML = ''; }, 6000);
 }
-const sheet = (html) => { const d = $('#sheet'); d.innerHTML = html; d.style.setProperty('--b', `${innerHeight - $('#app').getBoundingClientRect().bottom + 1}px`); if (!d.open) d.showModal(); };
+const sheet = (html) => { const d = $('#sheet'); d.innerHTML = html; if (!d.open) d.showModal(); };
 const sheetHead = (t) => `<header><h2 id="sheetT">${t}</h2><button class="icon" data-close aria-label="Chiudi">${svg(I.close, 26)}</button></header>`;
 function calendar(key) {
   const now = key === 'move' ? store.move ?? store.items.find((i) => i.id === location.hash.split('/')[2]).from : store[key], blue = store.mode === 'b' && key === 'day';

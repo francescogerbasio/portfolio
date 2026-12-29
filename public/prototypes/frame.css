@@ -1,0 +1,24 @@
+/* Desktop page around the Abruzzo and Dicarlobus prototypes: same phone, scale and layout as design/shared/shell.css (Callao). */
+@font-face { font-family: 'Supreme'; src: url('../fonts/supreme-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Supreme'; src: url('../fonts/supreme-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+#demo { display: none; }
+@media (min-width: 761px) {
+  body { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 22rem) auto; justify-content: center; align-items: center; gap: clamp(2rem, 8vw, 8rem); padding: 1.5rem; background: var(--off); }
+  #demo { display: block; font: 500 1.0625rem/1.5 'Supreme', system-ui, sans-serif; }
+  #demo .name { font-size: 2.5rem; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+  #demo .intro { margin: 1rem 0 1.75rem; color: var(--soft); }
+  #demo .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  #demo .links > * { font: inherit; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
+  /* 402 x 874 pt, an iPhone screen. --k shrinks the whole phone in a short window instead of cropping it. */
+  #app { width: 402px; height: 874px; zoom: var(--k, 1); border-radius: 54px; box-shadow: 0 0 0 9px #000, 0 0 0 10px var(--edge); }
+  #app .status { display: flex; height: 54px; padding: 8px 28px 0 44px; }
+  #app .status > * { display: block; }
+  #app main { padding-top: 0; }
+  #app::before { content: ''; position: absolute; z-index: 4; left: 134px; bottom: 8px; width: 134px; height: 5px; border-radius: 3px; background: var(--ink); pointer-events: none; }
+  #app nav, #app .act { padding-bottom: 28px; }
+  #app .demo { display: none; }
+  /* A modal dialog is placed against the window, so frame.js gives it the phone's edges. */
+  #app dialog { position: fixed; inset: auto auto var(--b) var(--l); width: 402px; max-height: 820px; margin: 0; border-radius: 20px 20px 54px 54px; }
+  #app dialog::backdrop { background: none; }
+  #app:has(dialog[open])::after { content: ''; position: absolute; inset: 0; z-index: 5; background: #0008; }
+}
