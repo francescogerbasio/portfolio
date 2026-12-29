@@ -15,7 +15,7 @@ export const ITEMS = {
   pepper: { en: 'Red pepper', it: 'Peperone', color: '#FF8B78', code: '4688', grams: 290, perKg: 399, tall: true },
 };
 export const NOTES = [2000, 1000, 500], VOUCHER = 800;
-export const GROUND = { start: '#FFB81C', pay: '#BFD4EE', stop: '#DDE2E7', staff: '#1D2A36' };
+export const GROUND = { start: '#FFB81C', pay: '#BFD4EE', stop: '#DDE2E7', staff: '#1D2A36', done: '#B5E0B0' };
 export const TEXT = {
   en: {
     other: 'Italiano', otherLang: 'it', mine: 'Your shopping, newest first', open: (n, p) => `${n}, ${p}. Open`, items: (n) => `${n} item${n === 1 ? '' : 's'}`, empty: 'Your shopping shows up here.',

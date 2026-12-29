@@ -39,18 +39,18 @@ const VIEWS = {
   voucher: () => ({ top: t().voucher[0], h1: t().voucher[1], more: S.paid ? t().paid(euro(S.paid)) : t().voucherMore, art: pile(), ground: GROUND.pay, slot: btn('how', t().way), ...(S.paid ? { next: ['tap', t().rest, euro(due())] } : { wait: [t().left, euro(due())] }) }),
   coins: () => ({ top: t().coins[0], h1: t().coins[1], more: S.paid ? t().paid(euro(S.paid)) : t().coinsMore, art: pile(), ground: GROUND.pay, slot: btn('how', t().way), wait: [t().left, euro(due())] }),
   refused: () => ({ top: t().refused[0], h1: t().refused[1], more: t().refusedMore(euro(due())), ground: GROUND.stop, stuck: true, slot: btn('how', t().way), next: ['tap', t().retry, euro(due())] }),
-  done: () => ({ top: t().done[0], h1: t().done[1], more: S.change ? t().change(euro(S.change)) : t().bags, ground: 'basket', slot: btn('finish', t().noReceipt), next: ['print', t().receipt, euro(total())] }),
+  done: () => ({ top: t().done[0], h1: t().done[1], more: S.change ? t().change(euro(S.change)) : t().bags, art: pile(), ground: GROUND.done, slot: btn('finish', t().noReceipt), next: ['print', t().receipt, euro(total())] }),
 };
 
 /** The ground changes as a barcode: bars grow from the scanner side until they close. A stuck one never closes. */
 function paint(v, move) {
   const key = v.ground + (v.stuck ? S.view : '') + (S.view === 'item' ? S.cur + S.basket.length : '');
   if (key === shown) return; shown = key;
-  const colors = v.ground === 'basket' ? S.basket.map((l) => ITEMS[l.id].color) : [v.ground], bars = document.createElement('div'), n = BARS.length;
-  bars.className = 'bars'; bars.innerHTML = BARS.map((w, i) => `<i style="flex:${w};background:${colors[i % colors.length]}"></i>`).join('');
+  const bars = document.createElement('div'), n = BARS.length;
+  bars.className = 'bars'; bars.innerHTML = BARS.map((w) => `<i style="flex:${w};background:${v.ground}"></i>`).join('');
   $('#ground').append(bars);
   const clear = () => { while (bars.previousSibling) bars.previousSibling.remove(); };
-  const close = () => { if (colors.length === 1) bars.style.background = colors[0]; clear(); };
+  const close = () => { bars.style.background = v.ground; clear(); };
   if (v.stuck) {
     const under = document.createElement('div'); under.className = 'bars'; under.style.background = '#EEF1F4'; bars.before(under);
     const end = [...bars.children].map((b, i) => `scaleX(${i > 10 ? [.5, .35, .62, .28][i % 4] : 0})`); // clear behind the text
