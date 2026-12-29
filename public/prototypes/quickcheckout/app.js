@@ -2,7 +2,7 @@ import { ITEMS, NOTES, VOUCHER, GROUND, TEXT } from './data.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const q = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)');
 const OUT = 'cubic-bezier(.16,1,.3,1)', BARS = [3, 1, 2, 5, 1, 1, 4, 2, 1, 6, 1, 3, 2, 1, 5, 1, 2, 4, 1, 1, 3, 6, 1, 2]; // widths of a printed barcode
-const fresh = () => ({ view: 'start', basket: [], cur: -1, just: false, code: '', bad: '', gone: null, back: 'start', paid: 0, points: false, change: 0, printed: false });
+const fresh = () => ({ view: 'start', basket: [], cur: -1, just: false, light: false, code: '', bad: '', gone: null, back: 'start', paid: 0, points: false, change: 0, printed: false });
 let S = { ...fresh(), lang: q.get('lang') === 'it' ? 'it' : 'en' }, shown = '';
 
 const t = () => TEXT[S.lang], name = (l) => ITEMS[l.id][S.lang];
@@ -13,6 +13,8 @@ const weight = (g) => g < 1000 ? `${g} g` : `${String(g / 1000).replace('.', S.l
 const detail = (l) => { const i = ITEMS[l.id]; return i.cents ? t().each(euro(i.cents)) : t().weighed(weight(i.grams), euro(i.perKg)); };
 const shot = (id) => `<img class="shot${ITEMS[id].tall ? ' tall' : ''}" src="img/${id}.webp" alt="">`;
 const pile = () => `<div class="pile">${S.basket.slice(0, 5).map((l) => `<img src="img/${l.id}.webp" alt="">`).join('')}</div>`;
+/** Adding an item always changes the color: when its own is already on screen, a lighter shade takes over. */
+const lighter = (c) => `color-mix(in srgb, ${c} 45%, white)`;
 const btn = (act, label, more = '') => `<button data-act="${act}"${more}>${label}</button>`;
 const PAY = ['loyalty', 'how', 'tap', 'voucher', 'coins', 'refused'], paying = () => PAY.includes(S.view === 'staff' ? S.back : S.view);
 
@@ -21,7 +23,7 @@ const VIEWS = {
   start: () => ({ top: S.printed ? t().printing : t().start[0], h1: t().start[1], more: t().startMore, art: '<div class="print"></div>', ground: GROUND.start, next: null }),
   item: () => {
     const l = S.basket[S.cur], i = ITEMS[l.id];
-    return { top: S.just ? t().scan : t().inBasket, h1: name(l), art: shot(l.id), ground: i.color, slot: btn('remove', t().remove, ` aria-label="${t().remove}: ${name(l)}"`), next: ['pay', t().pay, euro(total())],
+    return { top: S.just ? t().scan : t().inBasket, h1: name(l), art: shot(l.id), ground: S.light ? lighter(i.color) : i.color, slot: btn('remove', t().remove, ` aria-label="${t().remove}: ${name(l)}"`), next: ['pay', t().pay, euro(total())],
       body: `<div class="cost"><p class="price">${euro(cost(l))}</p><p class="unit">${detail(l)}</p></div>${i.cents ? `<div class="qty">${btn('less', '−', ` aria-label="${t().less}"${l.qty < 2 ? ' disabled' : ''}`)}<b>${l.qty}</b>${btn('more', '+', ` aria-label="${t().more}"`)}</div>` : ''}` };
   },
   fail: () => ({ top: t().fail[0], h1: t().fail[1], more: t().failMore, ground: GROUND.stop, stuck: true, slot: S.basket.length ? btn('home', t().back) : '', next: ['code', t().type, '····'] }),
@@ -98,13 +100,14 @@ function render({ move = true, slide = false } = {}) {
   });
 }
 
-const to = (view, more = {}, how) => { S = { ...S, view, ...more }; render(how); };
+const to = (view, more = {}, how) => { S = { ...S, view, light: false, ...more }; render(how); };
 const home = (how) => S.basket.length ? to('item', { cur: Math.min(Math.max(S.cur, 0), S.basket.length - 1), just: true }, how) : to('start', {}, how);
 function add(id) {
   const same = ITEMS[id].cents ? S.basket.findIndex((l) => l.id === id) : -1;
   const line = same < 0 ? { id, qty: 1 } : { id, qty: S.basket[same].qty + 1 };
+  const light = VIEWS[S.view]().ground === ITEMS[id].color; // read before the basket changes
   S.basket = [line, ...S.basket.filter((_, i) => i !== same)];
-  to('item', { cur: 0, just: true, code: '', bad: '', gone: null }, { slide: 'new' });
+  to('item', { cur: 0, just: true, light, code: '', bad: '', gone: null }, { slide: 'new' });
 }
 const settle = () => due() ? render() : to('done', { change: S.paid - total() });
 const ACT = {
