@@ -149,7 +149,7 @@ const caseMeta: Record<string, { summary: string; discipline: string; year: numb
   },
   quickcheckout: {
     summary:
-      'A self-checkout kiosk designed from observation in supermarkets. Error recovery first, card-first payment.',
+      'A self-checkout that takes the color of what you scan. If the color doesn’t change, the item wasn’t added.',
     discipline: 'Kiosk',
     year: 2024,
     cover: 'QuickCheckout',

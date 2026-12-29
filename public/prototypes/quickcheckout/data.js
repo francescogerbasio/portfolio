@@ -1,0 +1,56 @@
+// Example products and prices. grams + cents per kg: sold by weight. cents: sold by the piece, so it has a quantity.
+// torn: the printed barcode doesn't read, so this one has to be typed in.
+export const ITEMS = {
+  zucchini: { en: 'Zucchini', it: 'Zucchina', color: '#A8D672', code: '4067', grams: 640, perKg: 229 },
+  tomatoes: { en: 'Tomatoes', it: 'Pomodorini', color: '#86D3C5', code: '3282', cents: 249, tall: true },
+  carrots: { en: 'Carrots', it: 'Carote', color: '#FFA763', code: '4562', grams: 500, perKg: 189 },
+  eggs: { en: 'Six eggs', it: 'Sei uova', color: '#A9CBF0', code: '2106', cents: 215, torn: true },
+  rhubarb: { en: 'Rhubarb', it: 'Rabarbaro', color: '#FFA3A6', code: '4745', grams: 550, perKg: 499 },
+  pumpkin: { en: 'Pumpkin', it: 'Zucca', color: '#F5D98B', code: '4735', grams: 1240, perKg: 249, tall: true },
+  bagel: { en: 'Bagel', it: 'Bagel', color: '#F2BE83', code: '3910', cents: 90, tall: true },
+  kale: { en: 'Kale', it: 'Cavolo riccio', color: '#A3D3A2', code: '4627', grams: 300, perKg: 399 },
+  dragonfruit: { en: 'Dragon fruit', it: 'Pitaya', color: '#FF9CBF', code: '3040', grams: 410, perKg: 899 },
+  onions: { en: 'Spring onions', it: 'Cipollotti', color: '#C9E08A', code: '4068', grams: 200, perKg: 445 },
+  'yellow-squash': { en: 'Yellow squash', it: 'Zucca gialla', color: '#FFDC4F', code: '4784', grams: 480, perKg: 279 },
+  pepper: { en: 'Red pepper', it: 'Peperone', color: '#FF8B78', code: '4688', grams: 290, perKg: 399, tall: true },
+};
+export const NOTES = [2000, 1000, 500], VOUCHER = 800;
+export const GROUND = { start: '#FFB81C', pay: '#BFD4EE', stop: '#DDE2E7', staff: '#1D2A36' };
+export const TEXT = {
+  en: {
+    other: 'Italiano', otherLang: 'it', mine: 'Your shopping, newest first', open: (n, p) => `${n}, ${p}. Open`, items: (n) => `${n} item${n === 1 ? '' : 's'}`, empty: 'Your shopping shows up here.',
+    weighed: (w, p) => `${w} at ${p} per kg`, each: (p) => `${p} each`, total: 'Total', less: 'One less', more: 'One more',
+    start: ['Welcome', 'Scan an item'], startMore: 'Hold the barcode over the glass, or type its code.',
+    scan: 'Scan your next item', inBasket: 'In your shopping',
+    fail: ['That barcode didn’t read', 'Try again'], failMore: 'Nothing was added. Hold it flat over the glass, or type the four digits printed under the barcode.',
+    code: ['Four digits, printed under the barcode', 'Type the code'], codeNone: (c) => `No item has the code ${c}. Check the digits.`, erase: 'Delete last digit',
+    removed: ['Removed', (n) => n], removedMore: (p) => `${p} taken off the total.`, undo: 'Put it back',
+    staff: ['Staff have been called', 'Help is coming'], staffMore: 'Your shopping stays here. You can go on scanning.', cancel: 'Cancel the call', goOn: 'Go on',
+    loyalty: ['Before you pay', 'Loyalty card?'], loyaltyMore: 'Scan it over the glass now to collect your points.', noCard: 'Go on without', loyaltyOk: 'Points added',
+    how: ['Choose how to pay', 'To pay'], card: 'Card', vouchers: 'Meal vouchers', cash: 'Cash', paid: (p) => `${p} already paid`,
+    tap: ['Card or phone', 'Tap to pay'], tapMore: 'On the reader below the screen.', waiting: 'Waiting for your card', 
+    voucher: ['Meal vouchers', 'Scan a voucher'], voucherMore: 'One at a time, over the glass.', rest: 'Pay the rest',
+    coins: ['Cash', 'Insert notes'], coinsMore: 'In the slot on the right. You get change.', left: 'Left to pay',
+    refused: ['Your bank refused the card', 'Not paid'], refusedMore: (p) => `You haven’t been charged. ${p} is still to pay and your shopping is still here.`, retry: 'Try again',
+    done: ['Thank you', 'Paid'], change: (p) => `Take your change, ${p}.`, bags: 'Don’t forget your bags.', receipt: 'Print the receipt', noReceipt: 'No receipt', printing: 'Your receipt is printing',
+    remove: 'Remove', type: 'Type a code', call: 'Call staff', back: 'Back', way: 'Other ways', pay: 'Pay', add: 'Add',
+  },
+  it: {
+    other: 'English', otherLang: 'en', mine: 'La tua spesa, dal più recente', open: (n, p) => `${n}, ${p}. Apri`, items: (n) => `${n} articol${n === 1 ? 'o' : 'i'}`, empty: 'La tua spesa compare qui.',
+    weighed: (w, p) => `${w} a ${p} al kg`, each: (p) => `${p} l’uno`, total: 'Totale', less: 'Uno in meno', more: 'Uno in più',
+    start: ['Benvenuto', 'Passa un articolo'], startMore: 'Tieni il codice a barre sul vetro, o digita il codice.',
+    scan: 'Passa il prossimo articolo', inBasket: 'Nella tua spesa',
+    fail: ['Il codice a barre non si legge', 'Riprova'], failMore: 'Non è stato aggiunto niente. Tienilo piatto sul vetro, o digita le quattro cifre sotto il codice a barre.',
+    code: ['Quattro cifre, sotto il codice a barre', 'Digita il codice'], codeNone: (c) => `Nessun articolo ha il codice ${c}. Controlla le cifre.`, erase: 'Cancella l’ultima cifra',
+    removed: ['Tolto', (n) => n], removedMore: (p) => `${p} in meno sul totale.`, undo: 'Rimettilo',
+    staff: ['Il personale è stato chiamato', 'Arriva aiuto'], staffMore: 'La tua spesa resta qui. Puoi continuare a passare gli articoli.', cancel: 'Annulla chiamata', goOn: 'Continua',
+    loyalty: ['Prima di pagare', 'Carta fedeltà?'], loyaltyMore: 'Passala ora sul vetro per raccogliere i punti.', noCard: 'Continua senza', loyaltyOk: 'Punti aggiunti',
+    how: ['Scegli come pagare', 'Da pagare'], card: 'Carta', vouchers: 'Buoni pasto', cash: 'Contanti', paid: (p) => `${p} già pagati`,
+    tap: ['Carta o telefono', 'Avvicina la carta'], tapMore: 'Al lettore sotto lo schermo.', waiting: 'In attesa della carta',
+    voucher: ['Buoni pasto', 'Passa un buono'], voucherMore: 'Uno alla volta, sul vetro.', rest: 'Paga il resto',
+    coins: ['Contanti', 'Inserisci banconote'], coinsMore: 'Nella fessura a destra. Ricevi il resto.', left: 'Da pagare',
+    refused: ['La banca ha rifiutato la carta', 'Non pagato'], refusedMore: (p) => `Non ti è stato addebitato niente. Restano da pagare ${p} e la tua spesa è ancora qui.`, retry: 'Riprova',
+    done: ['Grazie', 'Pagato'], change: (p) => `Prendi il resto, ${p}.`, bags: 'Non dimenticare le borse.', receipt: 'Stampa lo scontrino', noReceipt: 'Non stampare', printing: 'Lo scontrino è in stampa',
+    remove: 'Togli', type: 'Digita codice', call: 'Chiama', back: 'Indietro', way: 'Altri modi', pay: 'Paga', add: 'Aggiungi',
+  },
+};

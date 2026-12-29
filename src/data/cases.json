@@ -579,51 +579,65 @@
  },
  {
   "slug": "quickcheckout",
-  "accent": "#2563eb",
+  "accent": "#ffb81c",
+  "stage": "#14191e",
   "title": "QuickCheckout",
-  "eyebrow": "Personal Project · UX/UI · Kiosk · 2024",
+  "eyebrow": "Personal project · UX/UI · Kiosk · 2024, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "Kiosk · Tablet"
+    "value": "Supermarket kiosk"
    },
    {
-    "label": "Duration",
-    "value": "1 month"
+    "label": "Tools",
+    "value": "Figma · HTML"
    }
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-1.webp",
-    "alt": "QuickCheckout start screen asking the shopper to slide items over the reader",
+    "src": "Assets/Images/CaseStudies/QuickCheckout/item.webp",
+    "alt": "A red pepper has just been scanned: the screen is red, with its name, its price of €1.16 and a large photo. The other items and a button to pay €14.66 are below",
     "w": 1366,
     "h": 1024
    },
    {
-    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-2.webp",
-    "alt": "QuickCheckout card payment: swipe the card, with the total and the list of items",
+    "src": "Assets/Images/CaseStudies/QuickCheckout/fail.webp",
+    "alt": "The barcode didn’t read: grey bars stop halfway across the screen. It says try again and that nothing was added",
     "w": 1366,
     "h": 1024
    },
    {
-    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-3.webp",
-    "alt": "QuickCheckout confirmation: payment successful, collect products and receipts",
+    "src": "Assets/Images/CaseStudies/QuickCheckout/done.webp",
+    "alt": "Paid: the screen is covered in stripes in the colors of everything in the basket",
     "w": 1366,
     "h": 1024
    }
   ],
-  "stats": [],
+  "stats": [
+   {
+    "num": "1",
+    "desc": "Place for the next step: the amber block, bottom right"
+   },
+   {
+    "num": "4",
+    "desc": "Digits to type when a barcode doesn’t read"
+   },
+   {
+    "num": "2",
+    "desc": "Languages, one tap apart on every screen"
+   }
+  ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "Self-checkout promises speed. Usually delivers frustration.",
+    "heading": "Self-checkout is quick until something goes wrong",
     "body": [
-     "Supermarket self-checkout machines are everywhere, and almost universally disliked. As someone who has used them, I kept encountering the same friction points: scanner errors with no recovery path, frozen screens with no context, unclear payment hierarchies, and error states that required staff intervention.",
-     "This personal project explores how a kiosk redesign could address those pain points through clear feedback, honest error recovery, and a payment flow that reflects how people actually pay, not how systems assume they do."
+     "A self-checkout works well when every barcode reads. When one doesn’t, the machine often stops and you wait for someone to come and unlock it.",
+     "I first designed this kiosk in 2024 and came back to it in 2026. The new version is built around one idea: the whole screen takes the color of what you scan. If the color doesn’t change, the item wasn’t added."
     ],
     "insights": [],
     "steps": [],
@@ -632,26 +646,27 @@
    },
    {
     "tag": "Research",
-    "heading": "Tested in real supermarkets.",
+    "heading": "What I noticed at the self-checkout",
     "body": [
-     "Research combined heuristic evaluation of self-checkout interfaces and direct personal testing across multiple stores. The problems that surfaced were consistent regardless of brand, suggesting systemic design failures, not isolated bugs."
+     "I used self-checkouts in several supermarkets and looked at where they got in the way. I haven’t tested the redesign with shoppers, so the last point is an assumption."
     ],
     "insights": [
      {
-      "title": "Frequent technical failures",
-      "body": "Scanner malfunctions, frozen screens, and software errors were encountered across every system tested. Each one breaks the promise of a faster checkout and leaves the user without a next step."
+      "title": "Errors had no next step",
+      "body": "The scanner failed or the screen froze, and the machine didn’t say what to do about it."
      },
      {
-      "title": "Interfaces designed for no one",
-      "body": "Navigation logic that confused first-time users and offered nothing faster for experienced ones. The interface assumed a middle-ground user that does not exist."
+      "title": "Staff had to fix small things",
+      "body": "I couldn’t get out of many errors alone. Self-checkout became assisted checkout."
      },
      {
-      "title": "Payment step as a dead end",
-      "body": "Limited or unclear payment options disrupted the final step."
+      "title": "Paying was unclear",
+      "body": "The last step didn’t always show which ways to pay it accepted."
      },
      {
-      "title": "No way back from errors",
-      "body": "When something went wrong, the machine offered no path forward without staff assistance. The system failed without a recovery mechanism, turning self-checkout into assisted checkout."
+      "title": "People look at their shopping",
+      "body": "I think shoppers watch their hands and their bags more than the screen, so it has to make sense from the corner of the eye.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -660,70 +675,80 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "Every screen answers one question: what does the user need right now?",
+    "heading": "The screen takes the color of what you scan",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Clarity",
-      "name": "Item illustrations + photo confirmation",
-      "body": "Each scanned item displays its photo and name. Visual confirmation reduces mis-scans and gives users real-time confidence in what is in their cart."
+      "phase": "Color",
+      "name": "The color tells you it worked",
+      "body": "Scan a pepper and the screen turns red. Scan a zucchini and it turns green. The new color comes in as the bars of a barcode. The name, the photo and the price say the same thing, so you don’t need to see the colors. Amber and navy come from the project’s 2024 logo, and amber marks the block for the next step."
      },
      {
-      "phase": "Recovery",
-      "name": "Errors with a next step",
-      "body": "Every error state tells the user exactly what to do next. No dead ends, no waiting, the system guides recovery without requiring staff involvement."
+      "phase": "Errors",
+      "name": "A failed scan looks unfinished",
+      "body": "The bars turn grey and stop halfway. The screen says that nothing was added, then gives you two ways out: scan it again, or type the four digits under the barcode. The color arrives when the code matches a product."
+     },
+     {
+      "phase": "Control",
+      "name": "You can fix your own mistakes",
+      "body": "Tap any item to open it, change how many you have or remove it. If you remove the wrong one, you can put it back. You don’t have to call anyone, but the button to call staff is there until you’ve paid."
      },
      {
       "phase": "Payment",
-      "name": "Card-first, options visible",
-      "body": "Payment method hierarchy: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment, before payment, not after."
-     },
-     {
-      "phase": "Accessibility",
-      "name": "Kiosk-specific constraints",
-      "body": "Large touch targets for public screens, high contrast for bright retail environments, and clear error states that do not rely on color alone. Every screen was designed with these constraints in mind."
+      "name": "Card first, then the other ways",
+      "body": "The kiosk asks for the loyalty card before you pay, because afterwards it’s too late. Card is the main button, with meal vouchers and cash next to it. If the bank refuses the card, the screen says you haven’t been charged and lets you try again."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/QuickCheckout/process-1.webp",
-      "alt": "QuickCheckout scanning: a mango is validated and added to the list of items",
+      "src": "Assets/Images/CaseStudies/QuickCheckout/code.webp",
+      "alt": "Typing a code: the digits 4735 match a pumpkin, so the screen turns yellow and the button says add, €3.09",
       "w": 1366,
       "h": 1024
      },
      {
-      "src": "Assets/Images/CaseStudies/QuickCheckout/process-2.webp",
-      "alt": "QuickCheckout help message: wait for an employee to arrive at your station",
-      "w": 1024,
-      "h": 655
+      "src": "Assets/Images/CaseStudies/QuickCheckout/removed.webp",
+      "alt": "A red pepper has been removed: its photo is grey and there is a button to put it back",
+      "w": 1366,
+      "h": 1024
      },
      {
-      "src": "Assets/Images/CaseStudies/QuickCheckout/process-3.webp",
-      "alt": "QuickCheckout payment methods: credit card, debit card, food stamps or cash",
+      "src": "Assets/Images/CaseStudies/QuickCheckout/how.webp",
+      "alt": "Choosing how to pay €14.66: meal vouchers and cash on the left, a pile of the shopping on the right, and card in the amber block",
       "w": 1366,
       "h": 1024
      }
     ],
-    "caption": "Scan · Staff help · Payment method"
+    "caption": "Type a code · Undo · Payment"
    }
   ],
   "results": {
-   "headline": "Design decisions built on observation, not assumptions.",
+   "headline": "What I checked, and what I still have to test",
    "items": [
     {
-     "num": "0",
-     "desc": "Error states designed without a clear next step"
+     "num": "6.4:1",
+     "desc": "Lowest contrast of the dark text on a product color"
     },
     {
-     "num": "1",
-     "desc": "Unified kiosk UI that scales across store formats"
+     "num": "80 px",
+     "desc": "Height of the smallest button, on a 1366 × 1024 screen"
+    },
+    {
+     "num": "8",
+     "desc": "Journeys tested in the prototype, errors included"
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with moderated usability testing in actual supermarket environments, A/B testing the error recovery flow against the current interface, and accessibility testing with users who have motor and visual impairments. I would also run card-sorting exercises to confirm the payment hierarchy reflects real user priorities."
+    "The products, prices and codes are examples. The scanner, the card reader and the cash slot are buttons next to the kiosk, so I haven’t tried it on a real machine. It also needs a way to clear a basket that someone leaves behind.",
+    "Next I’d put it in front of shoppers with a real scanner and a few torn barcodes. I’d check if they notice a failed scan without reading, and if they find the four digits on their own. I’d also test it with people who don’t see colors well and with people who use a wheelchair, because the buttons have to be easy to reach."
    ]
   },
-  "proto": null
+  "proto": {
+   "heading": "Do the shopping",
+   "sub": "Scan what’s on the shelf, then pay. The eggs have a torn barcode, so you’ll have to type their code. You don’t pay anything. It’s best on a computer or a tablet.",
+   "href": "prototypes/quickcheckout/index.html",
+   "label": "Open the prototype"
+  }
  }
 ]
