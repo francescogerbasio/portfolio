@@ -1,7 +1,7 @@
 // Announcement payload for an unannounced credit. It only exists in builds made on or after the
 // credit's reveal date, so before then nothing about the project is in the deployed site. The home
 // page's countdown fetches this when it reaches zero and keeps retrying until a rebuild publishes
-// it (.github/workflows/deploy-pages.yml schedules one).
+// it. Nothing schedules that rebuild: deploy on the day.
 import type { APIRoute } from 'astro';
 import { credited, isAnnounced } from '../../data/site';
 import { privateCredits } from '../../data/private';

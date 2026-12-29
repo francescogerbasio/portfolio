@@ -62,7 +62,7 @@ export const credited: Credit[] = [
   { title: 'Kiln', studio: 'Double Fine Productions', year: 2026, href: 'https://www.doublefine.com/games/kiln', cover: 'Kiln' },
   { title: 'Dead Take', studio: 'Surgent Studios', year: 2025, href: 'https://www.surgentstudios.com/projects/dead-take', cover: 'DeadTake' },
   // Unannounced: title, studio, link and cover come only from src/data/private.enc.
-  { title: 'Unannounced project', studio: '', year: 2027, reveal: { id: 'u1', at: '2027-01-01T00:00:00+01:00', label: 'Unannounced project' } },
+  { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u1', label: 'Unannounced project' } },
   { title: 'Unannounced project', studio: '', year: 2027, reveal: { id: 'u2', label: 'Unannounced project' } }, // no date yet: blurred cover, no countdown
   { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u3', label: 'Unannounced project' } },
 ];
