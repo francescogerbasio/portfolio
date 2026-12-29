@@ -1,17 +1,17 @@
 [
  {
   "slug": "callao",
-  "accent": "#c1121f",
+  "accent": "#1f5566",
   "title": "Cines Callao",
-  "eyebrow": "Personal Project · UX/UI · iOS App · 2025",
+  "eyebrow": "Personal project · UX/UI · iOS app · 2025, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "iOS Mobile"
+    "value": "iOS"
    },
    {
     "label": "Tools",
@@ -20,45 +20,45 @@
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Callao/hero-1.webp",
-    "alt": "Browse",
+    "src": "Assets/Images/CaseStudies/Callao/detalle.webp",
+    "alt": "Film details for The Brutalist in Spanish: synopsis, cast and a buy tickets button",
     "w": 402,
     "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Callao/hero-2.webp",
-    "alt": "Detail",
+    "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
+    "alt": "Seat selection in Spanish: 19:00 is selected, rows run A to G, and seats 4 and 5 in row F are picked",
     "w": 402,
     "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Callao/hero-3.webp",
-    "alt": "Ticket",
+    "src": "Assets/Images/CaseStudies/Callao/entrada.webp",
+    "alt": "Digital ticket for The Brutalist at Cines Callao, with the full date, time, row, seats and a QR code",
     "w": 402,
     "h": 874
    }
   ],
   "stats": [
    {
-    "num": "4",
-    "desc": "Insight patterns identified from heuristic evaluation"
+    "num": "8",
+    "desc": "Screens I redrew in 2026"
+   },
+   {
+    "num": "2",
+    "desc": "Ways to browse showtimes"
    },
    {
     "num": "3",
-    "desc": "Primary jobs to be done defined"
-   },
-   {
-    "num": "25",
-    "desc": "Hi-fi mockups, built on Apple's design system components"
+    "desc": "Languages for seat selection"
    }
   ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "A beloved cinema, a frustrating experience.",
+    "heading": "A landmark cinema with no app of its own.",
     "body": [
-     "Cines Callao is one of Madrid's most iconic cultural landmarks. Yet its digital experience hadn't kept pace. As a Madrid resident and regular cinema-goer, I kept running into the same frustrations: showtimes buried behind multiple taps, a booking flow that felt transactional rather than exciting, and digital tickets nobody trusted.",
-     "This personal project explores how a mobile-first redesign could address those pain points through simplified navigation, improved schedule visibility, and a booking experience that feels like it belongs to a premium cinema, not a generic template."
+     "Cines Callao is one of the best-known cinemas in Madrid. When I started this project in 2025, I couldn't find a mobile experience made for it, so I designed one.",
+     "Today the cinema sells its tickets through ReservaEntradas, a booking service it shares with other cinemas. You can buy a ticket there, but nothing about it feels like Callao. That is still the gap I'm designing for."
     ],
     "insights": [],
     "steps": [],
@@ -66,27 +66,29 @@
     "caption": null
    },
    {
-    "tag": "Research & Insights",
-    "heading": "4 patterns that shaped everything.",
+    "tag": "Research",
+    "heading": "What a shared app leaves out",
     "body": [
-     "Rather than conducting formal user interviews, I relied on heuristic evaluation of the existing app, competitive analysis of cinema apps in Spain and abroad, and my own experience as a regular user. The patterns that emerged were consistent with common usability failures in entertainment booking apps."
+     "I compared my design with ReservaEntradas, using its App Store page. I haven't interviewed cinema-goers, so the points I still need to test are marked as assumptions."
     ],
     "insights": [
      {
-      "title": "Navigation paralysis",
-      "body": "Finding showtimes took more than 3 taps. The app lost the first moment of intent."
+      "title": "The same look for every cinema",
+      "body": "The App Store screenshots show Cines Lys, a different cinema, under a red ReservaEntradas header. The service's name comes before the cinema's."
      },
      {
-      "title": "No discovery mode",
-      "body": "\"I don't always know what I want to watch.\" The app assumed decision-made users. Most weren't."
+      "title": "The basics are covered",
+      "body": "It already has posters, dates, a seat map and tickets. A Callao app needs to do those things well and add the character of the place."
      },
      {
-      "title": "Checkout as chore",
-      "body": "Seat selection and payment felt transactional, not anticipatory. The excitement of going to the cinema was absent."
+      "title": "Some people start with the time",
+      "body": "I assumed some people choose the evening first and the film second, so the design lets them browse either way.",
+      "kind": "Assumption"
      },
      {
-      "title": "Digital ticket distrust",
-      "body": "The digital ticket lacked the trust signals needed to rely on it."
+      "title": "A clear ticket is easier to trust",
+      "body": "I assumed people feel safer with a ticket that shows the cinema, the full date and their seats in one place.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -95,149 +97,373 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "From sticky notes to flows that breathe.",
+    "heading": "From the listings to the cinema door",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Define",
-      "name": "Jobs to be done",
-      "body": "Synthesized research into 3 primary JTBDs: browse movies, find a showtime fast, book with confidence. Cut every feature that didn't map to a real job."
+      "phase": "Browse",
+      "name": "Start with the evening or the film",
+      "body": "“Por hora” lists tonight's sessions in time order, with a small meter showing how full each one is. “Por película” shows the posters, each with its own showtimes."
      },
      {
-      "phase": "Explore",
-      "name": "Information architecture",
-      "body": "IA sitemap mapped in FigJam and evaluated through heuristic review. Discarded movie-first nav in favor of dual entry, browse by film OR by showtime."
+      "phase": "Seats",
+      "name": "Show which seats are free",
+      "body": "A still from the film sits above the seats, and rows A to G are labeled on both sides. A free seat is a numbered outline, a selected seat fills with pink and a taken seat shrinks to a dot, so color alone never has to carry the choice."
      },
      {
-      "phase": "Build",
-      "name": "Built on Apple's design system",
-      "body": "Screens were assembled from Apple's design system components instead of a custom system, carried through 25 hi-fi mockups and an interactive Figma prototype. Contrast and text size checked against WCAG."
+      "phase": "Payment",
+      "name": "Keep the booking in view",
+      "body": "The order summary stays above the form, and the total is repeated on the pay button. The form asks for a name, an email and a card, with no phone number."
      },
      {
-      "phase": "Multilingual",
-      "name": "Designed for Spanish, English, and Italian",
-      "body": "Cinema terminology varies significantly across languages, \"butaca\" (ES) vs. \"seat\" (EN) vs. \"posto\" (IT). Labels and date formats account for text expansion and locale conventions. Time formats use 24h for Spanish/Italian, 12h for English."
+      "phase": "Entry",
+      "name": "Make the ticket the brightest screen",
+      "body": "The app is dark like an auditorium until you open your ticket. The ticket is pale on pink, with the cinema's name and address, the full date, the seats and the QR code."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Callao/process-1.webp",
-      "alt": "Callao browse screen",
+      "src": "Assets/Images/CaseStudies/Callao/inicio.webp",
+      "alt": "Home screen in Spanish: The Brutalist is recommended above today’s sessions, listed by time",
       "w": 402,
       "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Callao/process-2.webp",
-      "alt": "Callao showtimes screen",
+      "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
+      "alt": "Film listings in Spanish: search, genre filters and four film posters, the top two with their showtimes",
       "w": 402,
       "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Callao/process-3.webp",
-      "alt": "Callao digital ticket",
+      "src": "Assets/Images/CaseStudies/Callao/pago.webp",
+      "alt": "Payment screen in Spanish: order summary, name, email and card details for two tickets, 14,90 €",
       "w": 402,
       "h": 874
      }
     ],
-    "caption": "Browse · Showtimes · Digital ticket"
+    "caption": "Browse by time · Browse by film · Payment"
    }
   ],
   "results": {
-   "headline": "Key design decisions and what I'd validate next.",
+   "headline": "What I could verify in the mockups",
    "items": [
     {
-     "num": "Dual",
-     "desc": "Dual-entry navigation lets users browse by film or showtime, reducing decision points from the original app's linear flow"
+     "num": "1",
+     "desc": "Booking you can follow across the screens, from the film page to the ticket"
     },
     {
-     "num": "25",
-     "desc": "Hi-fi mockups built with Apple's design system components for consistency across all screens"
+     "num": "QR",
+     "desc": "The code on the ticket scans."
     },
     {
-     "num": "Ticket",
-     "desc": "Digital ticket redesign prioritizes scannability and trust signals, timestamps, QR codes, and clear seat info"
-    },
-    {
-     "num": "WCAG",
-     "desc": "Contrast and text size checked against WCAG"
+     "num": "AA",
+     "desc": "I checked text and button colors against WCAG AA contrast requirements."
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with moderated usability testing with regular cinema-goers in Madrid, A/B testing the dual-entry navigation against the original linear flow, and accessibility audits with screen reader users. I would also test the multilingual interface with native Spanish, English, and Italian speakers to catch truncation and cultural misalignment."
+    "Next I’d ask someone with a free evening to find a film after 18:00 and choose two seats together. At the door, I’d ask them to find their row on the ticket and tell me what they’d do if their phone lost its signal."
    ]
   },
   "proto": {
-   "heading": "See it in motion.",
-   "sub": "The interactive Figma prototype walks the full booking journey, browse, seat selection, payment, and digital ticket.",
-   "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
-   "label": "View Figma Prototype"
+   "heading": "Book a seat yourself",
+   "sub": "Pick a time, choose up to four seats and get your ticket. The prototype is in Spanish, only The Brutalist can be booked, and no payment is taken.",
+   "href": "prototypes/callao/index.html",
+   "label": "Open the prototype"
+  },
+  "locales": {
+   "heading": "Butaca, seat, posto",
+   "body": "I changed the date from “24 de enero” in Spanish to “24 gennaio” in Italian and “January 24” in English. Spanish and Italian show 19:00 and 14,90 €. The English screen shows 7:00 PM and €14.90.",
+   "media": [
+    {
+     "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
+     "alt": "Seat selection in Spanish, with “butacas”, 19:00 and a 14,90 € button",
+     "w": 402,
+     "h": 874,
+     "lang": "Spanish"
+    },
+    {
+     "src": "Assets/Images/CaseStudies/Callao/seats-en.webp",
+     "alt": "Seat selection in English, with “seats”, 7:00 PM and a €14.90 button",
+     "w": 402,
+     "h": 874,
+     "lang": "English"
+    },
+    {
+     "src": "Assets/Images/CaseStudies/Callao/posti-it.webp",
+     "alt": "Seat selection in Italian, with “posti”, 19:00 and a 14,90 € button",
+     "w": 402,
+     "h": 874,
+     "lang": "Italian"
+    }
+   ]
   }
  },
  {
   "slug": "abruzzo",
-  "accent": "#2d6a4f",
+  "accent": "#0b7a43",
   "title": "Abruzzo Experience",
-  "eyebrow": "Personal Project · UX/UI · iOS App · 2024",
+  "eyebrow": "Personal project · UX/UI · iOS app · 2024, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "iOS · Android"
+    "value": "iOS"
    },
    {
     "label": "Duration",
-    "value": "1 month"
-   },
-   {
-    "label": "Period",
-    "value": "Aug 2024"
+    "value": "1 month in 2024, redrawn in 2026"
    }
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Abruzzo/hero-1.webp",
-    "alt": "Abruzzo discovery feed",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Abruzzo/benvenuto.webp",
+    "alt": "Welcome screen in Italian, asking what you like to do, under a photo of someone climbing a greasy pole on the beach in Pescara",
+    "w": 402,
+    "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Abruzzo/hero-2.webp",
-    "alt": "Abruzzo experience detail",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Abruzzo/eventi.webp",
+    "alt": "Events for Saturday 24 August in Italian: a white, green and blue filter for mountains, hills and sea above a food festival and three more events",
+    "w": 402,
+    "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Abruzzo/hero-3.webp",
-    "alt": "Abruzzo map exploration",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Abruzzo/dettaglio.webp",
+    "alt": "Event page in Italian for the Festival del Peperone Dolce in Altino: when, where, parking, the shuttle bus and a save button",
+    "w": 402,
+    "h": 874
+   }
+  ],
+  "stats": [
+   {
+    "num": "9",
+    "desc": "Screens in the new version"
+   },
+   {
+    "num": "3",
+    "desc": "Colors, each one a part of the region"
+   },
+   {
+    "num": "9",
+    "desc": "Real events in the prototype, from August 2024"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "Problem",
+    "heading": "The hard part is finding out what’s on.",
+    "body": [
+     "I grew up in Abruzzo. A food festival might be on the town’s website, a concert on Facebook and a day at the beach in a WhatsApp group. If you don’t know where to look, you don’t know it’s happening.",
+     "Visitors have it harder, because they don’t know which pages and groups to check. Small organizers have the opposite problem: they need people to find them. I wanted one place for all three, without turning Abruzzo into another generic travel feed."
+    ],
+    "insights": [],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Research",
+    "heading": "What I looked at, and what I’m guessing",
+    "body": [
+     "I compared two services, Airbnb Experiences and Abruzzocosafare, and used what I know from growing up there. I haven’t interviewed anyone yet, so two of these points are assumptions."
+    ],
+    "insights": [
+     {
+      "title": "The information is scattered",
+      "body": "To plan a weekend you go through town websites, Facebook pages, group chats and the organizers’ own sites."
+     },
+     {
+      "title": "Three groups, three needs",
+      "body": "Visitors need a starting point. Residents want to know what’s on near them. Organizers want to be found."
+     },
+     {
+      "title": "People miss things they’d enjoy",
+      "body": "My guess is that people often skip an event only because they never heard about it.",
+      "kind": "Assumption"
+     },
+     {
+      "title": "Small organizers rely on word of mouth",
+      "body": "I think village associations and small venues reach people mostly through friends and Facebook.",
+      "kind": "Assumption"
+     }
+    ],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Design decisions",
+    "heading": "White for mountains, green for hills, blue for sea",
+    "body": [],
+    "insights": [],
+    "steps": [
+     {
+      "phase": "Color",
+      "name": "The flag became the filter",
+      "body": "Abruzzo’s flag carries a shield with three slanted bands: white for the snow, green for the hills and blue for the Adriatic. I turned the bands into buttons. Tap the blue one and only the events by the sea stay. Menus and buttons are black and white, so blue always means sea."
+     },
+     {
+      "phase": "Day",
+      "name": "One day at a time",
+      "body": "The app opens on a single day. One event gets a photo, and the others follow with their start times. If nothing suits you, the calendar shows which days have something on, and in which area."
+     },
+     {
+      "phase": "Event",
+      "name": "Enough to decide and get there",
+      "body": "For the festival in Altino, the page gives you the opening hours, the free parking and the €1 shuttle to the center. It ends with a link to the original source, so you can check that nothing has changed."
+     },
+     {
+      "phase": "Organizers",
+      "name": "Room for the small events",
+      "body": "Organizers fill in a name, a town, an area, a day and a time. Their event goes into the same list as everyone else’s."
+     }
+    ],
+    "media": [
+     {
+      "src": "Assets/Images/CaseStudies/Abruzzo/calendario.webp",
+      "alt": "Calendar for August 2024 in Italian, with small white, green and blue marks on the days that have events",
+      "w": 402,
+      "h": 874
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Abruzzo/esperienze.webp",
+      "alt": "Experiences in Italian: the same three-color filter above the Guerriero di Capestrano statue and a photo of arrosticini",
+      "w": 402,
+      "h": 874
+     },
+     {
+      "src": "Assets/Images/CaseStudies/Abruzzo/pubblica.webp",
+      "alt": "Form in Italian to publish an event: name, town, area, day, time and description, with the sea selected",
+      "w": 402,
+      "h": 874
+     }
+    ],
+    "caption": "Calendar · Experiences · Publish an event"
+   }
+  ],
+  "results": {
+   "headline": "What works, and what I don’t know yet",
+   "items": [
+    {
+     "num": "1",
+     "desc": "Tap to see only the mountains, the hills or the sea"
+    },
+    {
+     "num": "200%",
+     "desc": "Text size I tested on the main screens"
+    },
+    {
+     "num": "AA",
+     "desc": "WCAG contrast level I checked for text and buttons"
+    }
+   ],
+   "body": [
+    "The events are real, but the photo on the home screen isn’t from the festival in Altino. It was taken at another one, in Caldari di Ortona. The app is only in Italian for now.",
+    "Next I’d give the prototype to a visitor, a resident and an organizer. I’d ask the first two to find something for Saturday and the third to add an event, and see if they understand the three colors without an explanation."
+   ]
+  },
+  "proto": {
+   "heading": "What’s on this Saturday?",
+   "sub": "It’s 24 August 2024. Pick an area, open an event, save it or add your own. The prototype is in Italian, and what you add stays in your browser.",
+   "href": "prototypes/abruzzo/index.html",
+   "label": "Open the prototype"
+  },
+  "credits": [
+   {
+    "text": "Greasy pole in Pescara: Ra Boe, CC BY-SA 2.5",
+    "href": "https://commons.wikimedia.org/wiki/File:Ferragosto_2007_Pescara_lungomare_da_sud_by-RaBoe.jpg"
+   },
+   {
+    "text": "Food festival in Caldari di Ortona: Andreach90, public domain",
+    "href": "https://commons.wikimedia.org/wiki/File:Sagra_delle_penne_all%27arrabbiata_(Caldari,_Ortona).JPG"
+   },
+   {
+    "text": "Perdonanza in L’Aquila: Tenan, CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Vestidos_medievales,_Aquila,_Italia.jpg"
+   },
+   {
+    "text": "Guerriero di Capestrano: Fabrizio Garrisi, CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:01-_Sala_del_Guerriero_di_Capestrano_-FG01.jpg"
+   },
+   {
+    "text": "Arrosticini: Ra Boe, CC BY-SA 3.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Campo_Imperatore_2009_-Ristoro_Mucciante_Arrosticini-_by_RaBoe_016.jpg"
+   },
+   {
+    "text": "Confetti in Sulmona: Ra Boe, CC BY-SA 2.5",
+    "href": "https://commons.wikimedia.org/wiki/File:Sulmona_82.jpg"
+   },
+   {
+    "text": "Trabocco in San Vito Chietino: Francesca Piersanti, CC BY-SA 4.0",
+    "href": "https://commons.wikimedia.org/wiki/File:Trabocco_di_San_Vito_Chietino.jpg"
+   }
+  ]
+ },
+ {
+  "slug": "dicarlobus",
+  "accent": "#f47c20",
+  "stage": "#14161c",
+  "title": "Dicarlobus",
+  "eyebrow": "Personal project · UX/UI · iOS app · 2024, revised 2026",
+  "meta": [
+   {
+    "label": "Role",
+    "value": "UX/UI designer"
+   },
+   {
+    "label": "Platform",
+    "value": "iOS"
+   },
+   {
+    "label": "Tools",
+    "value": "Figma · FigJam · HTML"
+   }
+  ],
+  "hero": [
+   {
+    "src": "Assets/Images/CaseStudies/Dicarlobus/prenota.webp",
+    "alt": "Home screen in Italian on orange: Pescara to Fiumicino airport, with the next coach at 10:15, its price and a buy button below",
+    "w": 402,
+    "h": 874
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Dicarlobus/biglietto.webp",
+    "alt": "Ticket in Italian on orange for the 10:15 to Fiumicino, with a QR code, the passenger and where to get on",
+    "w": 402,
+    "h": 874
+   },
+   {
+    "src": "Assets/Images/CaseStudies/Dicarlobus/abbonamenti.webp",
+    "alt": "Passes in Italian on blue: Castiglione to Castelguidone, with the next coach at 12:30 and a button to choose a pass",
+    "w": 402,
+    "h": 874
    }
   ],
   "stats": [
    {
     "num": "3",
-    "desc": "User groups defined as core audience, tourists, locals, and local businesses"
+    "desc": "Tabs, down from five in the current app"
    },
    {
     "num": "2",
-    "desc": "Direct competitors analyzed, Airbnb Experiences and Abruzzocosafare"
+    "desc": "Colors: orange for tickets, blue for passes"
    },
    {
-    "num": "1",
-    "desc": "Platform centralizing what was scattered across dozens of sites and social pages"
+    "num": "21",
+    "desc": "Stops in the prototype’s local timetable"
    }
   ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "Abruzzo has a lot to offer. None of it is easy to find.",
+    "heading": "The same app as other companies, with a different logo",
     "body": [
-     "As someone from Abruzzo, I have watched the region's experiences stay invisible online while Tuscany and the Amalfi Coast dominate every travel app. Events, activities, and local experiences are scattered across municipal websites, Facebook groups, WhatsApp chats, and niche organizer pages. For tourists, that means missed opportunities. For locals, it means never knowing what is happening in their own backyard.",
-     "The goal was a single platform connecting tourists, residents, and local businesses, centralizing discovery without flattening the character of the region into a generic travel feed."
+     "Dicarlobus has been running coaches in Abruzzo since 1961. Its app comes from Sitrap, a supplier that also makes apps for other coach companies. Put it next to the MarinoBus app and the two look almost the same: only the logo, the photo and the main color change.",
+     "I first redesigned it in 2024 and came back to it in 2026. The new version is simpler. It uses the orange and blue of the coaches, and it shows the next departure as soon as you open it."
     ],
     "insights": [],
     "steps": [],
@@ -246,26 +472,27 @@
    },
    {
     "tag": "Research",
-    "heading": "The gap wasn't in Abruzzo. It was in the infrastructure around it.",
+    "heading": "What I noted in the current app",
     "body": [
-     "Competitive analysis of Airbnb Experiences and Abruzzocosafare, combined with personal experience as someone from the region. The gap wasn't in Abruzzo itself, it was in the digital infrastructure around it. No single app serves tourists, locals, and businesses together."
+     "I took screenshots of the app and wrote down what gets in the way. I haven’t tested the redesign with passengers, so the last point is an assumption."
     ],
     "insights": [
      {
-      "title": "Scattered information",
-      "body": "Finding events meant checking multiple websites, social media pages, and organizer platforms separately. No single source of truth existed for what is actually happening."
+      "title": "The photo comes first",
+      "body": "A decorative photo fills the top of the home screen. The search has to start below it."
      },
      {
-      "title": "Missed opportunities",
-      "body": "Without a centralized source, both locals and tourists regularly miss events they would have attended. The problem is not interest, it is visibility."
+      "title": "There are too many tabs",
+      "body": "Tickets and passes have a tab each, although they do nearly the same job. Stops have one too."
      },
      {
-      "title": "Invisible local businesses",
-      "body": "Small operators and event organizers had no scalable way to reach an audience. Word of mouth and Facebook posts were the primary distribution channels."
+      "title": "The buttons are red",
+      "body": "Red usually warns you that you’re about to cancel or delete something. Here it’s the color for buying a ticket."
      },
      {
-      "title": "Three distinct user needs",
-      "body": "Tourists need curation and guidance. Residents want to discover what is nearby. Businesses need a channel. One app, three different jobs to support."
+      "title": "There are two kinds of trip",
+      "body": "I think people who travel every day want a pass and a timetable, while people with a flight to catch want a ticket.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -274,303 +501,143 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "One app. Three audiences. One visual identity rooted in the region.",
+    "heading": "Orange for tickets, blue for passes",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Identity",
-      "name": "Colors from the Abruzzo flag",
-      "body": "The visual identity was grounded directly in Abruzzo's regional flag, not a generic travel palette. Green and white with red accents. The design immediately communicates where it belongs."
+      "phase": "Color",
+      "name": "The colors come from the coaches",
+      "body": "Orange and blue are the colors of Dicarlobus’s coaches, so the app looks like the coach you’re waiting for. Each color also has a job: orange when you buy a ticket, blue when you use a pass. The tabs have a label and an underline too, so you don’t need to see the colors to tell them apart. The text is dark, because white on this orange is hard to read."
      },
      {
-      "phase": "Structure",
-      "name": "Centralized discovery",
-      "body": "Events, activities, and local businesses in one feed. Filterable by category, date, and location, so both a tourist planning a weekend and a local checking what is on tonight find what they need."
+      "phase": "Home",
+      "name": "The next coach is already there",
+      "body": "I took out the search button. The app shows the next departure for the route on screen, with its price. Change a stop, the day or the number of passengers, and the times below follow."
      },
      {
-      "phase": "Audience",
-      "name": "Wireframes across three user journeys",
-      "body": "Low-fidelity wireframes were built separately for each of the three user groups before moving to hi-fi, to ensure the same architecture served different entry points and goals. Accessibility considered from the start: contrast and text size checked against WCAG, and large touch targets for one-handed outdoor use."
+      "phase": "Passes",
+      "name": "A timetable for every day",
+      "body": "The local line from Castiglione Messer Marino to Vasto uses the company’s own timetable. It leaves out the coaches that don’t run on Saturdays, on holidays or when schools are closed. Your two stops are in bold. Once you have a pass, the main button opens it."
      },
      {
-      "phase": "Multilingual",
-      "name": "Built for Italian and English",
-      "body": "Abruzzo's audience spans multiple languages. The UI was designed with text expansion in mind, Italian labels are ~20% longer than English equivalents. Layouts flex without truncation. Date and time formats follow locale conventions."
+      "phase": "Ticket",
+      "name": "Change your trip from the ticket",
+      "body": "Dicarlobus lets you change the date and time of a ticket on the same route. Open the ticket, pick another coach, and undo it if you tapped the wrong one."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Abruzzo/process-1.webp",
-      "alt": "Discover experiences screen",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Dicarlobus/orario.webp",
+      "alt": "Timetable in Italian on blue for the 12:30 from Castiglione, stop by stop, with the two chosen stops in bold",
+      "w": 402,
+      "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Abruzzo/process-2.webp",
-      "alt": "Event detail screen",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Dicarlobus/scegli.webp",
+      "alt": "Pass options in Italian on blue: one trip 2,30 €, weekly 10,20 € and monthly 35,90 €, with the monthly pass selected",
+      "w": 402,
+      "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Abruzzo/process-3.webp",
-      "alt": "Nearby map screen",
-      "w": 1179,
-      "h": 2556
+      "src": "Assets/Images/CaseStudies/Dicarlobus/cambia.webp",
+      "alt": "Change trip screen in Italian on orange: the 10:15 is marked as your coach, with the 11:55 below it",
+      "w": 402,
+      "h": 874
      }
     ],
-    "caption": "Discover · Event detail · Explore nearby"
+    "caption": "Timetable · Passes · Change trip"
    }
   ],
   "results": {
-   "headline": "One platform designed to serve three audiences. Here's what I'd validate next.",
+   "headline": "What I checked, and what I still have to test",
    "items": [
     {
-     "num": "3",
-     "desc": "User groups served by a single unified architecture"
+     "num": "6.7:1",
+     "desc": "Contrast of the dark text on orange. White would be 2.7:1"
     },
     {
-     "num": "2",
-     "desc": "Direct competitors benchmarked during research"
+     "num": "200%",
+     "desc": "Text size I tested on the main screens"
     },
     {
      "num": "1",
-     "desc": "Regional identity system built from the Abruzzo flag"
-    },
-    {
-     "num": "0",
-     "desc": "Existing apps that cover tourists, locals, and businesses together"
+     "desc": "Tap from the home screen to checkout, for the next coach"
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with user interviews across all three groups, tourists visiting Abruzzo, local residents, and event organizers or business owners. I would run usability testing of the onboarding flows for each persona, and A/B test the discovery feed algorithm against the current scattered approach. Multilingual testing with native speakers of Italian and English would ensure no truncation or cultural misalignment."
+    "The stops, the luggage rules and the timetable of the local line come from the company. The prices and the Fiumicino times are examples, and so is the QR code. The app is only in Italian for now.",
+    "Next I’d ask someone who travels every day to find the 06:30 from Castiglione and buy a monthly pass. I’d ask someone with a flight to pick a coach that gets them to Fiumicino on time. I’d also check if they understand the two colors without an explanation."
    ]
   },
   "proto": {
-   "heading": "Explore the app.",
-   "sub": "Prototype covers discovery, event detail, and the local business view across all three user journeys.",
-   "href": "https://www.figma.com/proto/SfANddsMfisBDcyyWKor8F/AbruzzoExperience-App-iOS?page-id=0%3A1&node-id=84-852&starting-point-node-id=2%3A3&t=pW0iDZgQi16NpGdq-1",
-   "label": "View Figma Prototype"
-  }
- },
- {
-  "slug": "dicarlobus",
-  "accent": "#f77f00",
-  "title": "Dicarlobus",
-  "eyebrow": "Personal Project · UX/UI · Transport · 2024",
-  "meta": [
-   {
-    "label": "Role",
-    "value": "UX/UI Designer"
-   },
-   {
-    "label": "Platform",
-    "value": "Mobile · Web"
-   },
-   {
-    "label": "Tools",
-    "value": "Figma · FigJam"
-   }
-  ],
-  "hero": [
-   {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-1.webp",
-    "alt": "Dicarlobus home screen",
-    "w": 393,
-    "h": 852
-   },
-   {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-2.webp",
-    "alt": "Dicarlobus live schedule",
-    "w": 393,
-    "h": 852
-   },
-   {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-3.webp",
-    "alt": "Dicarlobus digital ticket",
-    "w": 393,
-    "h": 852
-   }
-  ],
-  "stats": [
-   {
-    "num": "0→1",
-    "desc": "Brand identity built from scratch, extracted from a generic shared template"
-   },
-   {
-    "num": "2",
-    "desc": "Distinct user needs addressed, commuters and tourists"
-   },
-   {
-    "num": "WCAG",
-    "desc": "Contrast and text size checked against WCAG"
-   }
-  ],
-  "sections": [
-   {
-    "tag": "Problem",
-    "heading": "Same template. Different company. No one could tell.",
-    "body": [
-     "Dicarlobus is a regional bus operator in Abruzzo serving both local commuters and tourists. Their existing app was built on a generic public transport template shared with other operators, same layout, same components, barely differentiated branding.",
-     "The significant challenge: extracting a distinct brand identity from an application that shared a generic template with other public transportation services. Every design decision had to earn its place: it had to mean something to the people who relied on this service daily."
-    ],
-    "insights": [],
-    "steps": [],
-    "media": [],
-    "caption": null
-   },
-   {
-    "tag": "Research & Insights",
-    "heading": "Commuters and tourists. One app. Completely different urgency levels.",
-    "body": [
-     "Heuristic evaluation of the existing app, competitive analysis of transit apps in Italy and abroad, and personal observation as a regular user. Two distinct user groups emerged: daily commuters who needed speed, and tourists who needed guidance and confidence. The existing app served neither, it was built for an abstract transit user who does not exist."
-    ],
-    "insights": [
-     {
-      "title": "Commuters need speed",
-      "body": "Daily users needed their route in one tap, not buried under content meant for first-timers. The current app treated every user as a tourist."
-     },
-     {
-      "title": "Tourists need reassurance",
-      "body": "Visitors could not tell if the schedule was live or outdated. Trust signals, timestamps, real-time indicators, were completely absent."
-     },
-     {
-      "title": "Generic means invisible",
-      "body": "Zero brand recall eroded trust before the service was even evaluated."
-     },
-     {
-      "title": "Accessibility checks",
-      "body": "Contrast and text size in the existing interface were checked against WCAG, and the same checks carried into the redesign."
-     }
-    ],
-    "steps": [],
-    "media": [],
-    "caption": null
-   },
-   {
-    "tag": "Design decisions",
-    "heading": "Identity first. Interface second.",
-    "body": [],
-    "insights": [],
-    "steps": [
-     {
-      "phase": "Brand",
-      "name": "Extracting identity from nothing",
-      "body": "Built a color system, type hierarchy, and iconography language from scratch, rooted in the amber and terracotta palette of Abruzzo's landscape. Starting from the one asset Dicarlobus owned: the name."
-     },
-     {
-      "phase": "Structure",
-      "name": "Context-aware homepage",
-      "body": "Commuters see saved routes immediately. Tourists see curated routes and onboarding. Same architecture, different surface, adapts to returning vs. first-time users."
-     },
-     {
-      "phase": "Clarity",
-      "name": "Schedules as the product",
-      "body": "Redesigned the schedule view as the primary product surface. Realtime status, departure countdown, and platform info scannable in under 2 seconds, a design hypothesis to test with real users."
-     },
-     {
-      "phase": "Accessibility",
-      "name": "Contrast and text size checked against WCAG",
-      "body": "The rebuilt color system and type hierarchy were checked against WCAG for contrast and text size."
-     }
-    ],
-    "media": [
-     {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/process-1.webp",
-      "alt": "Context-aware home",
-      "w": 393,
-      "h": 852
-     },
-     {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/process-2.webp",
-      "alt": "Real-time schedule view",
-      "w": 393,
-      "h": 852
-     },
-     {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/process-3.webp",
-      "alt": "Ticket validation screen",
-      "w": 393,
-      "h": 852
-     }
-    ],
-    "caption": "Context-aware home · Real-time schedule · Digital ticket"
-   }
-  ],
-  "results": {
-   "headline": "From generic template to recognizable brand. Built from the ground up.",
-   "items": [
-    {
-     "num": "0→1",
-     "desc": "Distinct brand identity extracted from a shared template"
-    },
-    {
-     "num": "WCAG",
-     "desc": "Contrast and text size checked against WCAG"
-    },
-    {
-     "num": "IT",
-     "desc": "Multilingual layout designed for Italian and English text expansion"
-    }
-   ],
-   "body": [
-    "In a real-world scenario, I would validate these designs with moderated usability testing with both commuter and tourist personas, A/B testing the context-aware homepage against the original, and accessibility audits with assistive technology users. I would also test the multilingual interface with native speakers of each language to catch truncation and layout issues."
-   ]
-  },
-  "proto": {
-   "heading": "Ride the route.",
-   "sub": "Interactive prototype covers both commuter and visitor flows, from route search to digital ticket, including the real-time schedule view.",
-   "href": "https://www.figma.com/proto/jH5fTnwgC5xnkMW7GPUPNJ/Dicarlo-Bus-Redesign-App-iOS?page-id=0%3A1&node-id=115-1628&p=f&viewport=195%2C176%2C0.09&t=PcGWeQT0xejdsURO-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=115%3A1578",
-   "label": "View Figma Prototype"
+   "heading": "Catch the 10:15 to Fiumicino",
+   "sub": "It’s 29 December 2026, 9:41 in the morning. Buy a ticket, move it to another day, or switch to passes. The prototype is in Italian and you don’t pay anything.",
+   "href": "prototypes/dicarlobus/index.html",
+   "label": "Open the prototype"
   }
  },
  {
   "slug": "quickcheckout",
-  "accent": "#2563eb",
+  "accent": "#ffb81c",
+  "stage": "#14191e",
   "title": "QuickCheckout",
-  "eyebrow": "Personal Project · UX/UI · Kiosk · 2024",
+  "eyebrow": "Personal project · UX/UI · Kiosk · 2024, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "Kiosk · Tablet"
+    "value": "Supermarket kiosk"
    },
    {
-    "label": "Duration",
-    "value": "1 month"
+    "label": "Tools",
+    "value": "Figma · HTML"
    }
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-1.webp",
-    "alt": "QuickCheckout cart step",
+    "src": "Assets/Images/CaseStudies/QuickCheckout/item.webp",
+    "alt": "A red pepper has just been scanned: the screen is red, with its name, its price of €1.16 and a large photo. The other items and a button to pay €14.66 are below",
     "w": 1366,
     "h": 1024
    },
    {
-    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-2.webp",
-    "alt": "QuickCheckout payment step",
+    "src": "Assets/Images/CaseStudies/QuickCheckout/fail.webp",
+    "alt": "The barcode didn’t read: grey bars stop halfway across the screen. It says try again and that nothing was added",
     "w": 1366,
     "h": 1024
    },
    {
-    "src": "Assets/Images/CaseStudies/QuickCheckout/hero-3.webp",
-    "alt": "QuickCheckout order confirmation",
+    "src": "Assets/Images/CaseStudies/QuickCheckout/paid.webp",
+    "alt": "Paid: a calm green screen with a photo of the whole shopping and a button to print the receipt",
     "w": 1366,
     "h": 1024
    }
   ],
-  "stats": [],
+  "stats": [
+   {
+    "num": "1",
+    "desc": "Place for the next step: the amber block, bottom right"
+   },
+   {
+    "num": "4",
+    "desc": "Digits to type when a barcode doesn’t read"
+   },
+   {
+    "num": "2",
+    "desc": "Languages, one tap apart on every screen"
+   }
+  ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "Self-checkout promises speed. Usually delivers frustration.",
+    "heading": "Self-checkout is quick until something goes wrong",
     "body": [
-     "Supermarket self-checkout machines are everywhere, and almost universally disliked. As someone who has used them, I kept encountering the same friction points: scanner errors with no recovery path, frozen screens with no context, unclear payment hierarchies, and error states that required staff intervention.",
-     "This personal project explores how a kiosk redesign could address those pain points through clear feedback, honest error recovery, and a payment flow that reflects how people actually pay, not how systems assume they do."
+     "A self-checkout works well when every barcode reads. When one doesn’t, the machine often stops and you wait for someone to come and unlock it.",
+     "I first designed this kiosk in 2024 and came back to it in 2026. The new version is built around one idea: the whole screen takes the color of what you scan. If the color doesn’t change, the item wasn’t added."
     ],
     "insights": [],
     "steps": [],
@@ -579,26 +646,27 @@
    },
    {
     "tag": "Research",
-    "heading": "Tested in real supermarkets.",
+    "heading": "What I noticed at the self-checkout",
     "body": [
-     "Research combined heuristic evaluation of self-checkout interfaces and direct personal testing across multiple stores. The problems that surfaced were consistent regardless of brand, suggesting systemic design failures, not isolated bugs."
+     "I used self-checkouts in several supermarkets and looked at where they got in the way. I haven’t tested the redesign with shoppers, so the last point is an assumption."
     ],
     "insights": [
      {
-      "title": "Frequent technical failures",
-      "body": "Scanner malfunctions, frozen screens, and software errors were encountered across every system tested. Each one breaks the promise of a faster checkout and leaves the user without a next step."
+      "title": "Errors had no next step",
+      "body": "The scanner failed or the screen froze, and the machine didn’t say what to do about it."
      },
      {
-      "title": "Interfaces designed for no one",
-      "body": "Navigation logic that confused first-time users and offered nothing faster for experienced ones. The interface assumed a middle-ground user that does not exist."
+      "title": "Staff had to fix small things",
+      "body": "I couldn’t get out of many errors alone. Self-checkout became assisted checkout."
      },
      {
-      "title": "Payment step as a dead end",
-      "body": "Limited or unclear payment options disrupted the final step."
+      "title": "Paying was unclear",
+      "body": "The last step didn’t always show which ways to pay it accepted."
      },
      {
-      "title": "No way back from errors",
-      "body": "When something went wrong, the machine offered no path forward without staff assistance. The system failed without a recovery mechanism, turning self-checkout into assisted checkout."
+      "title": "People look at their shopping",
+      "body": "I think shoppers watch their hands and their bags more than the screen, so it has to make sense from the corner of the eye.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -607,70 +675,80 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "Every screen answers one question: what does the user need right now?",
+    "heading": "The screen takes the color of what you scan",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Clarity",
-      "name": "Item illustrations + photo confirmation",
-      "body": "Each scanned item displays its photo and name. Visual confirmation reduces mis-scans and gives users real-time confidence in what is in their cart."
+      "phase": "Color",
+      "name": "The color tells you it worked",
+      "body": "Scan a pepper and the screen turns red. Scan a zucchini and it turns green. Scan the same thing twice and the color switches to a lighter shade, then back. The new color comes in as the bars of a barcode. The name, the photo and the price say the same thing, so you don’t need to see the colors. Amber and navy come from the project’s 2024 logo, and amber marks the block for the next step."
      },
      {
-      "phase": "Recovery",
-      "name": "Errors with a next step",
-      "body": "Every error state tells the user exactly what to do next. No dead ends, no waiting, the system guides recovery without requiring staff involvement."
+      "phase": "Errors",
+      "name": "A failed scan looks unfinished",
+      "body": "The bars turn grey and stop halfway. The screen says that nothing was added, then gives you two ways out: scan it again, or type the four digits under the barcode. The color arrives when the code matches a product."
+     },
+     {
+      "phase": "Control",
+      "name": "You can fix your own mistakes",
+      "body": "Tap any item to open it, change how many you have or remove it. If you remove the wrong one, you can put it back. You don’t have to call anyone, but the button to call staff is there until you’ve paid."
      },
      {
       "phase": "Payment",
-      "name": "Card-first, options visible",
-      "body": "Payment method hierarchy: card primary, then meal vouchers, then cash. Loyalty cards and coupons surface at the right moment, before payment, not after."
-     },
-     {
-      "phase": "Accessibility",
-      "name": "Kiosk-specific constraints",
-      "body": "Large touch targets for public screens, high contrast for bright retail environments, and clear error states that do not rely on color alone. Every screen was designed with these constraints in mind."
+      "name": "Card first, then the other ways",
+      "body": "The kiosk asks for the loyalty card before you pay, because afterwards it’s too late. Card is the main button, with meal vouchers and cash next to it. If the bank refuses the card, the screen says you haven’t been charged and lets you try again."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/QuickCheckout/process-1.webp",
-      "alt": "Cart scanning interface",
+      "src": "Assets/Images/CaseStudies/QuickCheckout/code.webp",
+      "alt": "Typing a code: the digits 4735 match a pumpkin, so the screen turns yellow and the button says add, €3.09",
       "w": 1366,
       "h": 1024
      },
      {
-      "src": "Assets/Images/CaseStudies/QuickCheckout/process-2.webp",
-      "alt": "Error recovery flow",
-      "w": 1024,
-      "h": 655
+      "src": "Assets/Images/CaseStudies/QuickCheckout/removed.webp",
+      "alt": "A red pepper has been removed: its photo is grey and there is a button to put it back",
+      "w": 1366,
+      "h": 1024
      },
      {
-      "src": "Assets/Images/CaseStudies/QuickCheckout/process-3.webp",
-      "alt": "Payment completion screen",
+      "src": "Assets/Images/CaseStudies/QuickCheckout/how.webp",
+      "alt": "Choosing how to pay €14.66: meal vouchers and cash on the left, a pile of the shopping on the right, and card in the amber block",
       "w": 1366,
       "h": 1024
      }
     ],
-    "caption": "Scan · Error recovery · Payment"
+    "caption": "Type a code · Undo · Payment"
    }
   ],
   "results": {
-   "headline": "Design decisions built on observation, not assumptions.",
+   "headline": "What I checked, and what I still have to test",
    "items": [
     {
-     "num": "0",
-     "desc": "Error states designed without a clear next step"
+     "num": "6.4:1",
+     "desc": "Lowest contrast of the dark text on a product color"
     },
     {
-     "num": "1",
-     "desc": "Unified kiosk UI that scales across store formats"
+     "num": "80 px",
+     "desc": "Height of the smallest button, on a 1366 × 1024 screen"
+    },
+    {
+     "num": "6",
+     "desc": "Journeys tested in the prototype, errors included"
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with moderated usability testing in actual supermarket environments, A/B testing the error recovery flow against the current interface, and accessibility testing with users who have motor and visual impairments. I would also run card-sorting exercises to confirm the payment hierarchy reflects real user priorities."
+    "The products, prices and codes are examples. The scanner, the card reader and the cash slot are buttons next to the kiosk, so I haven’t tried it on a real machine. It also needs a way to clear a basket that someone leaves behind.",
+    "Next I’d put it in front of shoppers with a real scanner and a few torn barcodes. I’d check if they notice a failed scan without reading, and if they find the four digits on their own. I’d also test it with people who don’t see colors well and with people who use a wheelchair, because the buttons have to be easy to reach."
    ]
   },
-  "proto": null
+  "proto": {
+   "heading": "Do the shopping",
+   "sub": "Scan what’s on the shelf, then pay. The eggs have a torn barcode, so you’ll have to type their code. You don’t pay anything. It’s best on a computer or a tablet.",
+   "href": "prototypes/quickcheckout/index.html",
+   "label": "Open the prototype"
+  }
  }
 ]

@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- QuickCheckout, a self-checkout kiosk with a 1366 x 1024 touch screen. The screen takes the color of the item you scanned.
+     Add ?shot for the kiosk screen alone, ?lang=it for Italian. -->
+<html lang="en"><head><meta charset="utf-8"><title>QuickCheckout</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header id="demo"><p class="name">QuickCheckout</p><p class="intro">A self-checkout that takes the color of what you scan.</p><a href="../../work/quickcheckout.html">Read the case study</a></header>
+<div id="place"><div id="kiosk">
+<main class="stage"><div id="ground"></div><p class="top"><span id="top"></span><span>QuickCheckout</span></p><div id="now" aria-live="polite"></div></main>
+<section class="belt" aria-label="Your shopping"><ul id="items"></ul><div class="help"></div><div id="next"></div></section></div></div>
+<section id="counter" aria-label="Outside the kiosk"></section>
+<script type="module" src="app.js"></script></body></html>

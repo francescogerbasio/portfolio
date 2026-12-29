@@ -4,7 +4,10 @@
 import { site, creditedCount, workedCount } from '../data/site';
 interface Props { qa?: boolean }
 const { qa = false } = Astro.props;
-const Name = qa ? 'div' : 'h1';
+const Heading = qa ? 'div' : 'h1';
+const Link = qa ? 'span' : 'a';
+const first = 'I design interfaces.';
+const last = 'I break them, too.';
 const id = (s: string) => (qa ? `qa${s}` : `hero${s}`);
 // The QA copy paints sentences from data-text (CSS ::before) so crawlers and the audit read them once.
 const role = 'UX/UI designer and Italian localization QA tester.';
@@ -15,16 +18,21 @@ const fact = `Italian LQA on ${workedCount} games, credited in ${creditedCount} 
     <div class="qa-cols" aria-hidden="true">{Array.from({ length: 12 }, () => <span />)}</div>
   )}
   <div class="hero__grid" id={id('Grid')}>
-    <Name class="hero__name display" aria-label={qa ? undefined : `${site.first} ${site.last}`}>
-      <span class="hero__line hero__line--1" id={id('First')} data-split={qa ? undefined : 'chars'} data-intro={qa ? undefined : ''}>
-        {site.first}
-        {qa && <span class="qa-tag mono">STR_HERO_FIRST · <span data-m="size:#qaFirst" /> · <span data-m="chars:#qaFirst" /> · it-IT ✓</span>}
+    <Heading class="hero__name display" aria-label={qa ? undefined : `${first} ${last}`} data-lens-anchor={qa ? undefined : ''}>
+      <span class="hero__line hero__line--1" id={id('First')} data-split={qa ? undefined : 'lines'} data-intro={qa ? undefined : ''}>
+        {first}
+        {qa && <span class="qa-tag mono">STR_DESIGN · <span data-m="size:#qaFirst" /> · <span data-m="chars:#qaFirst" /> · en-US</span>}
       </span>
-      <span class="hero__line hero__line--2" id={id('Last')} data-lens-anchor={qa ? undefined : ''} data-split={qa ? undefined : 'chars'} data-intro={qa ? undefined : ''} data-delay={qa ? undefined : '0.08'}>
-        {site.last}
-        {qa && <span class="qa-tag qa-tag--right mono">STR_HERO_LAST · <span data-m="w:#qaLast" /> wide · tracking <span data-m="track:#qaLast" /></span>}
+      <span class="hero__line hero__line--2" id={id('Last')} data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay={qa ? undefined : '0.08'}>
+        {last}
+        {!qa && (
+          <svg class="hero__proof" viewBox="0 0 400 155" fill="none" aria-hidden="true">
+            <path d="M296 13C215 4 41 21 13 83C-15 148 161 164 299 126C441 87 411 6 258 11C189 13 98 27 61 47" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        )}
+        {qa && <span class="qa-tag qa-tag--right mono">STR_TEST · <span data-m="w:#qaLast" /> wide · tracking <span data-m="track:#qaLast" /></span>}
       </span>
-    </Name>
+    </Heading>
     {qa && (
       <>
         <span class="qa-gutter mono"><span data-m="gutter:#qaGrid" /></span>
@@ -41,10 +49,13 @@ const fact = `Italian LQA on ${workedCount} games, credited in ${creditedCount} 
         {!qa && role}
         {qa && <span class="qa-tag mono">STR_ROLE · <span data-m="size:#qaRole" /> · <span data-m="chars:#qaRole" /></span>}
       </p>
-      <p class="hero__fact" data-text={qa ? fact : undefined} data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay="0.58">
-        {!qa && fact}
-        {qa && <span class="qa-tag mono">STR_FACT · counts from data, not copy</span>}
-      </p>
+      <div class="hero__fact" data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay="0.58">
+        <p data-text={qa ? fact : undefined}>{!qa && fact}</p>
+        <div class="hero__paths">
+          <Link href={qa ? undefined : '#work'} data-astro-reload>Design work <span aria-hidden="true">↓</span></Link>
+          <Link href={qa ? undefined : '#playground'} data-astro-reload>Try the QA demo <span aria-hidden="true">↓</span></Link>
+        </div>
+      </div>
       <div class="hero__live" data-reveal={qa ? undefined : 'up'} data-intro={qa ? undefined : ''} data-delay="0.66">
         <p class="mono">
           <span>{site.city}</span>
@@ -56,7 +67,7 @@ const fact = `Italian LQA on ${workedCount} games, credited in ${creditedCount} 
           <button class="btn" type="button" aria-pressed={qa ? undefined : 'false'} tabindex={qa ? -1 : undefined} data-lens-toggle={qa ? undefined : ''} data-fill={qa ? undefined : ''}>
             <span class="btn__fill" aria-hidden="true"></span>Inspect
           </button>
-          <span class="hero__hint hero__hint--pointer">Point at the name to see the QA pass.</span>
+          <span class="hero__hint hero__hint--pointer">Move over the headline to inspect it.</span>
           <span class="hero__hint hero__hint--touch">Press Inspect to see the QA pass.</span>
         </div>
         {qa && <span class="qa-tag mono qa-tag--live">Live · Europe/Madrid · open-meteo</span>}
