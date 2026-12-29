@@ -247,7 +247,7 @@ html:not(.motion) .lens { display: none; }
   background: linear-gradient(112deg, #e4eae6 34%, var(--accent) 34.1% 66%, #0b5cad 66.1%);
 }
 [data-case="dicarlobus"] .project__clip {
-  background: linear-gradient(112deg, var(--accent) 57%, #14161c 57.1% 57.6%, #3ba3de 57.7%);
+  background: linear-gradient(112deg, #14161c 80%, var(--accent) 80.1% 84%, #3ba3de 84.1% 88%, #14161c 88.1%);
 }
 [data-case="quickcheckout"] .project__clip {
   background: repeating-linear-gradient(90deg, #fff5 0 2px, transparent 2px 6px, #fff5 6px 12px, transparent 12px 15px, #fff5 15px 16px, transparent 16px 21px) bottom / 100% 9% no-repeat,

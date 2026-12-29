@@ -21,7 +21,7 @@ const jsonLd = {
 };
 ---
 <Base path={`work/${c.slug}.html`} title={`${c.title} case study`} description={c.summary} jsonLd={jsonLd}>
-  <article class="case" style={`--accent:${c.accent}`}>
+  <article class="case" style={`--accent:${c.accent};--stage:${c.stage ?? c.accent}`}>
     <header class="case-head wrap" data-inspect>
       <p class="case-head__key mono" data-reveal="fade" data-intro>{c.eyebrow}</p>
       <h1 class="case-head__title display" style={`--chars:${c.title.length};--longest:${Math.max(...c.title.split(' ').map((w) => w.length))}`} data-split="chars" data-intro data-qa={`STR_CASE_${key}_TITLE`}>{c.title}</h1>

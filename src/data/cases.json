@@ -406,6 +406,7 @@
  {
   "slug": "dicarlobus",
   "accent": "#f47c20",
+  "stage": "#14161c",
   "title": "Dicarlobus",
   "eyebrow": "Personal project · UX/UI · iOS app · 2024, revised 2026",
   "meta": [
@@ -506,8 +507,8 @@
     "steps": [
      {
       "phase": "Color",
-      "name": "Each color has one job",
-      "body": "The screen is orange when you buy a ticket and blue when you use a pass. The two tabs also have a label and an underline, so you don’t need to see the colors to tell them apart. The text on both is dark, because white on this orange is hard to read."
+      "name": "The colors come from the coaches",
+      "body": "Orange and blue are the colors of Dicarlobus’s coaches, so the app looks like the coach you’re waiting for. Each color also has a job: orange when you buy a ticket, blue when you use a pass. The tabs have a label and an underline too, so you don’t need to see the colors to tell them apart. The text is dark, because white on this orange is hard to read."
      },
      {
       "phase": "Home",
