@@ -236,7 +236,8 @@ html:not(.motion) .lens { display: none; }
 .project__screens--wide { padding: 6%; }
 .project__screens--wide img { height: auto; width: 46%; }
 .project__screens--wide img:nth-child(2) { translate: 0 8%; }
-/* Give the actual screens a setting: projector light, Abruzzo's three bands, the two coach colors and a barcode. */
+/* Give the actual screens a setting: projector light, Abruzzo's three bands, a road at dusk and a barcode.
+   The last two stay away from the colors of their screens, or the screens would blend in. */
 [data-case="callao"] .project__clip {
   background: radial-gradient(ellipse at 50% 115%, #f2b56b, transparent 60%),
     repeating-linear-gradient(90deg, #06161c40, transparent 5%, #06161c40 9%), linear-gradient(#0d2b35, var(--accent));
@@ -247,10 +248,13 @@ html:not(.motion) .lens { display: none; }
   background: linear-gradient(112deg, #e4eae6 34%, var(--accent) 34.1% 66%, #0b5cad 66.1%);
 }
 [data-case="dicarlobus"] .project__clip {
-  background: linear-gradient(112deg, #14161c 80%, var(--accent) 80.1% 84%, #3ba3de 84.1% 88%, #14161c 88.1%);
+  background: linear-gradient(90deg, #fff 60%, transparent 60.1%) 0 95% / 14% 1.6% repeat-x,
+    linear-gradient(#14161c 0 0) bottom / 100% 15% no-repeat,
+    radial-gradient(ellipse 62% 48% at 18% 100%, #3a1240 99.5%, transparent), radial-gradient(ellipse 75% 62% at 82% 100%, #5c1f57 99.5%, transparent),
+    linear-gradient(#7d2a68, #e8a0a8);
 }
 [data-case="quickcheckout"] .project__clip {
-  background: linear-gradient(90deg, #ff8b78 0 9%, #a9cbf0 9% 12%, #f5d98b 12% 20%, #ffa763 20% 24%, #ff9cbf 24% 37%, #a8d672 37% 41%, #ff8b78 41% 44%, #a9cbf0 44% 55%, #f5d98b 55% 58%, #ffa763 58% 71%, #ff9cbf 71% 74%, #a8d672 74% 85%, #ff8b78 85% 88%, #a9cbf0 88% 92%, var(--accent) 92%) bottom / 100% 9% no-repeat, #14191e;
+  background: linear-gradient(90deg, #1d2a36 0% 3.09%, transparent 3.09% 4.12%, #1d2a36 4.12% 6.19%, transparent 6.19% 11.34%, #1d2a36 11.34% 12.37%, transparent 12.37% 13.4%, #1d2a36 13.4% 17.53%, transparent 17.53% 19.59%, #1d2a36 19.59% 20.62%, transparent 20.62% 26.8%, #1d2a36 26.8% 27.84%, transparent 27.84% 30.93%, #1d2a36 30.93% 32.99%, transparent 32.99% 34.02%, #1d2a36 34.02% 39.18%, transparent 39.18% 40.21%, #1d2a36 40.21% 42.27%, transparent 42.27% 46.39%, #1d2a36 46.39% 47.42%, transparent 47.42% 48.45%, #1d2a36 48.45% 51.55%, transparent 51.55% 57.73%, #1d2a36 57.73% 58.76%, transparent 58.76% 60.82%, #1d2a36 60.82% 63.92%, transparent 63.92% 64.95%, #1d2a36 64.95% 67.01%, transparent 67.01% 72.16%, #1d2a36 72.16% 73.2%, transparent 73.2% 74.23%, #1d2a36 74.23% 78.35%, transparent 78.35% 80.41%, #1d2a36 80.41% 81.44%, transparent 81.44% 87.63%, #1d2a36 87.63% 88.66%, transparent 88.66% 91.75%, #1d2a36 91.75% 93.81%, transparent 93.81% 94.85%, #1d2a36 94.85% 100%) bottom / 100% 24% no-repeat, #8fd6c4;
 }
 .project__img { width: 100%; height: 100%; object-fit: cover; scale: 1.001; transition: scale 0.9s var(--e-out); }
 .project__text { grid-column: 9 / span 4; container-type: inline-size; display: grid; gap: 1rem; justify-items: start; padding-bottom: 0.5rem; }
