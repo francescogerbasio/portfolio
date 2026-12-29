@@ -1,7 +1,7 @@
 [
  {
   "slug": "callao",
-  "accent": "#e3c792",
+  "accent": "#1f5566",
   "title": "Cines Callao",
   "eyebrow": "Personal project · UX/UI · iOS app · 2025, revised 2026",
   "meta": [
@@ -20,20 +20,20 @@
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Callao/inicio.webp",
-    "alt": "Home screen in Spanish: the Cines Callao building at dusk, with The Brutalist and Flow on its two big screens and tonight's sessions below",
+    "src": "Assets/Images/CaseStudies/Callao/detalle.webp",
+    "alt": "Film details for The Brutalist in Spanish: synopsis, cast and a buy tickets button",
     "w": 402,
     "h": 874
    },
    {
     "src": "Assets/Images/CaseStudies/Callao/butacas.webp",
-    "alt": "Seat selection in Spanish: red seats on both sides of a carpeted aisle, with 19:00 selected and seats 3 and 4 in row F picked in gold",
+    "alt": "Seat selection in Spanish: 19:00 is selected, rows run A to G, and seats 4 and 5 in row F are picked",
     "w": 402,
     "h": 874
    },
    {
     "src": "Assets/Images/CaseStudies/Callao/entrada.webp",
-    "alt": "Digital ticket for The Brutalist with the cinema facade at the top, the full date, time, row, seats and a QR code",
+    "alt": "Digital ticket for The Brutalist at Cines Callao, with the full date, time, row, seats and a QR code",
     "w": 402,
     "h": 874
    }
@@ -58,7 +58,7 @@
     "heading": "A landmark cinema with no app of its own.",
     "body": [
      "Cines Callao is one of the best-known cinemas in Madrid. When I started this project in 2025, I couldn't find a mobile experience made for it, so I designed one.",
-     "Today the cinema sells its tickets through ReservaEntradas, a booking service it shares with other cinemas. You can buy a ticket there, but you lose what makes Callao unique: the building and its big screens on the square, the red auditorium and the premieres. It's one of Madrid's main attractions, and I want the app to feel like going there."
+     "Today the cinema sells its tickets through ReservaEntradas, a booking service it shares with other cinemas. You can buy a ticket there, but nothing about it feels like Callao. That is still the gap I'm designing for."
     ],
     "insights": [],
     "steps": [],
@@ -97,41 +97,41 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "From the square to your seat",
+    "heading": "From the listings to the cinema door",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "The square",
-      "name": "Open on the building",
-      "body": "The home screen is the corner of Plaza del Callao, with its turret, its vertical sign and its two big screens. The screens show what's on. Below them, tonight's sessions are listed by time, and one tap switches to browsing by film."
+      "phase": "Browse",
+      "name": "Start with the evening or the film",
+      "body": "“Por hora” lists tonight's sessions in time order, with a small meter showing how full each one is. “Por película” shows the posters, each with its own showtimes."
      },
      {
-      "phase": "The premiere",
-      "name": "Treat a premiere as an event",
-      "body": "Premieres have their own filter in the listings and a gold label on the film page. Gold is kept for premieres, your choices and the buttons that move the booking forward."
+      "phase": "Seats",
+      "name": "Show which seats are free",
+      "body": "A still from the film sits above the seats, and rows A to G are labeled on both sides. A free seat is a numbered outline, a selected seat fills with pink and a taken seat shrinks to a dot, so color alone never has to carry the choice."
      },
      {
-      "phase": "The auditorium",
-      "name": "Pick a seat in the red room",
-      "body": "Seat selection has curtains, a carpeted aisle and red seats. A free seat shows its number, a selected seat turns gold and a taken seat shrinks to a small dark shape, so color alone never has to carry the choice."
+      "phase": "Payment",
+      "name": "Keep the booking in view",
+      "body": "The order summary stays above the form, and the total is repeated on the pay button. The form asks for a name, an email and a card, with no phone number."
      },
      {
-      "phase": "The door",
-      "name": "Keep the building on the ticket",
-      "body": "The facade is at the top of the ticket, above the address, the nearest metro, the full date and your seats. The QR code sits below on a pale background."
+      "phase": "Entry",
+      "name": "Make the ticket the brightest screen",
+      "body": "The app is dark like an auditorium until you open your ticket. The ticket is pale on pink, with the cinema's name and address, the full date, the seats and the QR code."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
-      "alt": "Film listings in Spanish: search, genre filters and four posters with their showtimes",
+      "src": "Assets/Images/CaseStudies/Callao/inicio.webp",
+      "alt": "Home screen in Spanish: The Brutalist is recommended above today’s sessions, listed by time",
       "w": 402,
       "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Callao/detalle.webp",
-      "alt": "Film details for The Brutalist in Spanish, marked as a premiere at Callao: synopsis, cast and a buy tickets button",
+      "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
+      "alt": "Film listings in Spanish: search, genre filters and four posters with their showtimes",
       "w": 402,
       "h": 874
      },
@@ -142,7 +142,7 @@
       "h": 874
      }
     ],
-    "caption": "Listings · Film details · Payment"
+    "caption": "Browse by time · Browse by film · Payment"
    }
   ],
   "results": {
@@ -166,10 +166,10 @@
    ]
   },
   "proto": {
-   "heading": "Book a seat yourself",
-   "sub": "Pick a time, choose up to four seats and get your ticket. The prototype is in Spanish, only The Brutalist can be booked, and no payment is taken.",
-   "href": "prototypes/callao/index.html",
-   "label": "Open the prototype"
+   "heading": "Try the 2025 prototype",
+   "sub": "The interactive Figma prototype still shows my first version. The 2026 screens on this page are static designs.",
+   "href": "https://www.figma.com/proto/wSXhtDWuYmhRh2pEOh9WSo/Cines-Callao?page-id=49%3A246&node-id=49-278&starting-point-node-id=49%3A278&t=fcDYXe1t42vWsqup-1",
+   "label": "Open Figma prototype"
   },
   "locales": {
    "heading": "Butaca, seat, posto",
@@ -380,17 +380,17 @@
  },
  {
   "slug": "dicarlobus",
-  "accent": "#f47c20",
+  "accent": "#f77f00",
   "title": "Dicarlobus",
-  "eyebrow": "Personal project · UX/UI · iOS app · 2024, revised 2026",
+  "eyebrow": "Personal Project · UX/UI · Transport · 2024",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI designer"
+    "value": "UX/UI Designer"
    },
    {
     "label": "Platform",
-    "value": "iOS"
+    "value": "Mobile · Web"
    },
    {
     "label": "Tools",
@@ -399,45 +399,45 @@
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/prenota.webp",
-    "alt": "Ticket search in Italian: an orange Dicarlobus coach with FIUMICINO on its sign, above a form for Pescara to Fiumicino airport",
-    "w": 402,
-    "h": 874
+    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-1.webp",
+    "alt": "Dicarlobus ticket search: Pescara to Fiumicino airport, with date and passengers",
+    "w": 393,
+    "h": 852
    },
    {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/corse.webp",
-    "alt": "Departures in Italian, drawn as the side of the coach: five windows with the time in amber lights, the arrival, the duration and the price",
-    "w": 402,
-    "h": 874
+    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-2.webp",
+    "alt": "Dicarlobus departures for July 23, with times, duration and price for each trip",
+    "w": 393,
+    "h": 852
    },
    {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/biglietto.webp",
-    "alt": "Digital ticket drawn as the front of the coach: the destination on the sign, the trip and a QR code behind the windshield, the booking code on the plate",
-    "w": 402,
-    "h": 874
+    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-3.webp",
+    "alt": "Dicarlobus season pass search: Castelguidone to Castiglione Messer Marino",
+    "w": 393,
+    "h": 852
    }
   ],
   "stats": [
    {
-    "num": "7",
-    "desc": "Screens I redrew in 2026"
-   },
-   {
-    "num": "3",
-    "desc": "Tabs, down from five"
+    "num": "0→1",
+    "desc": "Brand identity built from scratch, extracted from a generic shared template"
    },
    {
     "num": "2",
-    "desc": "Coaches: orange for tickets, blue for passes"
+    "desc": "Distinct user needs addressed, commuters and tourists"
+   },
+   {
+    "num": "WCAG",
+    "desc": "Contrast and text size checked against WCAG"
    }
   ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "The same app as everyone else, with another logo.",
+    "heading": "Same template. Different company. No one could tell.",
     "body": [
-     "Dicarlobus has been running coaches in Abruzzo since 1961. Its app comes from Sitrap, a supplier that publishes almost the same one for other coach companies. Open the MarinoBus app next to it and you see the same layout with a different logo, photo and main color.",
-     "I first redesigned it in 2024. In 2026 I went back and built the whole app around Dicarlobus’s own orange and blue coaches."
+     "Dicarlobus is a regional bus operator in Abruzzo serving both local commuters and tourists. Their existing app was built on a generic public transport template shared with other operators, same layout, same components, barely differentiated branding.",
+     "The significant challenge: extracting a distinct brand identity from an application that shared a generic template with other public transportation services. Every design decision had to earn its place: it had to mean something to the people who relied on this service daily."
     ],
     "insights": [],
     "steps": [],
@@ -445,28 +445,27 @@
     "caption": null
    },
    {
-    "tag": "Research",
-    "heading": "What I marked up in the old app",
+    "tag": "Research & Insights",
+    "heading": "Commuters and tourists. One app. Completely different urgency levels.",
     "body": [
-     "I took screenshots of the app and noted what got in the way. I haven’t tested the redesign with passengers, so the point I still need to check is marked as an assumption."
+     "Heuristic evaluation of the existing app, competitive analysis of transit apps in Italy and abroad, and personal observation as a regular user. Two distinct user groups emerged: daily commuters who needed speed, and tourists who needed guidance and confidence. The existing app served neither, it was built for an abstract transit user who does not exist."
     ],
     "insights": [
      {
-      "title": "The photo came first",
-      "body": "A decorative photo filled the top of the home screen, where the eye lands. The search had to start below it."
+      "title": "Commuters need speed",
+      "body": "Daily users needed their route in one tap, not buried under content meant for first-timers. The current app treated every user as a tourist."
      },
      {
-      "title": "Too many tabs",
-      "body": "Tickets and passes had a tab each, although they do nearly the same job. Stops had one too, and it wasn’t essential."
+      "title": "Tourists need reassurance",
+      "body": "Visitors could not tell if the schedule was live or outdated. Trust signals, timestamps, real-time indicators, were completely absent."
      },
      {
-      "title": "Red buttons",
-      "body": "Red usually warns you that you’re about to cancel or delete something. It was the wrong color for buying a ticket."
+      "title": "Generic means invisible",
+      "body": "Zero brand recall eroded trust before the service was even evaluated."
      },
      {
-      "title": "Two kinds of trip",
-      "body": "I assumed people who travel every day want a pass and a timetable, while people with a flight to catch want a ticket.",
-      "kind": "Assumption"
+      "title": "Accessibility checks",
+      "body": "Contrast and text size in the existing interface were checked against WCAG, and the same checks carried into the redesign."
      }
     ],
     "steps": [],
@@ -475,79 +474,79 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "The app is the coach",
+    "heading": "Identity first. Interface second.",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "The livery",
-      "name": "Orange for tickets, blue for passes",
-      "body": "Dicarlobus has coaches in both colors, so each one gets a job. Switch from tickets to passes and the orange coach gives way to the blue one. The label and the sign change too, so you don’t have to rely on color."
+      "phase": "Brand",
+      "name": "Extracting identity from nothing",
+      "body": "Built a color system, type hierarchy, and iconography language from scratch, rooted in the amber and terracotta palette of Abruzzo's landscape. Starting from the one asset Dicarlobus owned: the name."
      },
      {
-      "phase": "The windows",
-      "name": "Put every departure in a window",
-      "body": "The list of departures is the side of the coach. Each window has the time in amber lights, like the sign on the front, with the arrival, the duration and the price next to it."
+      "phase": "Structure",
+      "name": "Context-aware homepage",
+      "body": "Commuters see saved routes immediately. Tourists see curated routes and onboarding. Same architecture, different surface, adapts to returning vs. first-time users."
      },
      {
-      "phase": "The road",
-      "name": "Draw the timetable as the road",
-      "body": "The line from Castiglione Messer Marino to Vasto uses the company’s own timetable. On screen the road bends between the mountain villages and straightens out on the way to the sea, and your two stops are marked."
+      "phase": "Clarity",
+      "name": "Schedules as the product",
+      "body": "Redesigned the schedule view as the primary product surface. Realtime status, departure countdown, and platform info scannable in under 2 seconds, a design hypothesis to test with real users."
      },
      {
-      "phase": "The windshield",
-      "name": "Show the ticket behind the glass",
-      "body": "After you pay, the coach pulls up in front of you. Your destination is on the sign, the QR code is behind the windshield and the booking code is on the license plate."
+      "phase": "Accessibility",
+      "name": "Contrast and text size checked against WCAG",
+      "body": "The rebuilt color system and type hierarchy were checked against WCAG for contrast and text size."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/abbonamenti.webp",
-      "alt": "Pass options in Italian under a blue coach: single trip 2,30 €, weekly 10,20 € and monthly 35,90 €, with the monthly pass selected",
-      "w": 402,
-      "h": 874
+      "src": "Assets/Images/CaseStudies/Dicarlobus/process-1.webp",
+      "alt": "Dicarlobus tickets tab, listing a single ride and a weekly pass on the same route",
+      "w": 393,
+      "h": 852
      },
      {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/orario.webp",
-      "alt": "Timetable in Italian for the 06:00 from Castiglione to Vasto: a winding road links the mountain stops, then runs straight, with two stops highlighted",
-      "w": 402,
-      "h": 874
+      "src": "Assets/Images/CaseStudies/Dicarlobus/process-2.webp",
+      "alt": "Dicarlobus season pass options, with validity dates and prices",
+      "w": 393,
+      "h": 852
      },
      {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/tessera.webp",
-      "alt": "Monthly pass drawn as the front of the blue coach, with the route, the holder, the expiry date and a QR code",
-      "w": 402,
-      "h": 874
+      "src": "Assets/Images/CaseStudies/Dicarlobus/process-3.webp",
+      "alt": "Dicarlobus digital ticket from Pescara to Fiumicino airport, with a QR code and an Apple Wallet button",
+      "w": 393,
+      "h": 852
      }
     ],
-    "caption": "Passes · Timetable · Monthly pass"
+    "caption": "Tickets · Season passes · Digital ticket"
    }
   ],
   "results": {
-   "headline": "What I could verify in the mockups",
+   "headline": "From generic template to recognizable brand. Built from the ground up.",
    "items": [
     {
-     "num": "3",
-     "desc": "Taps from the search to a ticket, if you keep the suggested trip"
+     "num": "0→1",
+     "desc": "Distinct brand identity extracted from a shared template"
     },
     {
-     "num": "QR",
-     "desc": "The code on the ticket scans."
+     "num": "WCAG",
+     "desc": "Contrast and text size checked against WCAG"
     },
     {
-     "num": "AA",
-     "desc": "I checked text and button colors against WCAG AA contrast requirements."
+     "num": "IT",
+     "desc": "Multilingual layout designed for Italian and English text expansion"
     }
    ],
    "body": [
-    "Next I’d ask someone who travels every day to find the 06:30 from Castiglione and buy a monthly pass. I’d ask someone with a flight to pick a coach that gets them to Fiumicino on time, then show me what they’d hold up to the driver."
+    "In a real-world scenario, I would validate these designs with moderated usability testing with both commuter and tourist personas, A/B testing the context-aware homepage against the original, and accessibility audits with assistive technology users. I would also test the multilingual interface with native speakers of each language to catch truncation and layout issues."
    ]
   },
   "proto": {
-   "heading": "Get on board",
-   "sub": "Book a coach from Pescara to Fiumicino, or switch to passes and check the timetable. The prototype is in Italian and no payment is taken.",
-   "href": "prototypes/dicarlobus/index.html",
-   "label": "Open the prototype"
+   "heading": "Ride the route.",
+   "sub": "Interactive prototype covers both commuter and visitor flows, from route search to digital ticket, including the real-time schedule view.",
+   "href": "https://www.figma.com/proto/jH5fTnwgC5xnkMW7GPUPNJ/Dicarlo-Bus-Redesign-App-iOS?page-id=0%3A1&node-id=115-1628&p=f&viewport=195%2C176%2C0.09&t=PcGWeQT0xejdsURO-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=115%3A1578",
+   "label": "View Figma Prototype"
   }
  },
  {
