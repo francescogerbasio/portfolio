@@ -896,7 +896,7 @@
    }
   ],
   "results": {
-   "headline": "What I checked, and what I can’t say yet",
+   "headline": "What I checked, and where it still slips",
    "items": [
     {
      "num": "212 of 220",
@@ -913,7 +913,7 @@
    ],
    "body": [
     "The check proves that the words are in the ad, not that the AI understood them. One ad offered “formación presencial”, which means training in person, and the app marked the whole job as on-site.",
-    "I’m the only person using it, and I can’t say yet if it leads to more interviews. The jobs, companies and answers on this page are invented."
+    "The jobs, companies and answers on this page are invented."
    ]
   }
  }
