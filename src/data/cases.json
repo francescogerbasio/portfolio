@@ -131,7 +131,7 @@
      },
      {
       "src": "Assets/Images/CaseStudies/Callao/cartelera.webp",
-      "alt": "Film listings in Spanish: search, genre filters and four posters with their showtimes",
+      "alt": "Film listings in Spanish: search, genre filters and four film posters, the top two with their showtimes",
       "w": 402,
       "h": 874
      },
@@ -682,7 +682,7 @@
      {
       "phase": "Color",
       "name": "The color tells you it worked",
-      "body": "Scan a pepper and the screen turns red. Scan a zucchini and it turns green. The new color comes in as the bars of a barcode. The name, the photo and the price say the same thing, so you don’t need to see the colors. Amber and navy come from the project’s 2024 logo, and amber marks the block for the next step."
+      "body": "Scan a pepper and the screen turns red. Scan a zucchini and it turns green. Scan the same thing twice and the color switches to a lighter shade, then back. The new color comes in as the bars of a barcode. The name, the photo and the price say the same thing, so you don’t need to see the colors. Amber and navy come from the project’s 2024 logo, and amber marks the block for the next step."
      },
      {
       "phase": "Errors",
@@ -735,7 +735,7 @@
      "desc": "Height of the smallest button, on a 1366 × 1024 screen"
     },
     {
-     "num": "8",
+     "num": "6",
      "desc": "Journeys tested in the prototype, errors included"
     }
    ],

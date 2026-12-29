@@ -5,7 +5,7 @@ import LocalizationDemo from '../components/LocalizationDemo.astro';
 import HeroLayer from '../components/HeroLayer.astro';
 import { credited, workedOn, creditedCount, workedCount, cases, href, yearsDesigning, isAnnounced } from '../data/site';
 import sharp from 'sharp';
-import { readFile } from 'node:fs/promises';
+import { privateCredits, bytes } from '../data/private';
 import '../styles/home.css';
 
 // Case-study covers are unused here (project tiles use the case screens); keep them out of the bundle.
@@ -14,17 +14,19 @@ const img = (name: string) => images[`../assets/images/${name}.webp`].default;
 
 // Before its date an unannounced credit gets only a 24px, heavily blurred stand-in for its cover,
 // made here at build time: the real image, title, studio and link are not in the build at all.
-// Unannounced covers live in src/assets/unannounced (outside the image import above), so the real
-// file can't reach the build early; after the date pages/reveal/[id].webp.ts serves it.
-const standIn = async (cover: string) =>
-  `data:image/webp;base64,${(await sharp(await readFile(`src/assets/unannounced/${cover}.webp`)).resize({ width: 24 }).blur(3).webp({ quality: 40 }).toBuffer()).toString('base64')}`;
+// Without PRIVATE_KEY there is no cover to blur, and an announced credit stays redacted.
+const standIn = async (image: string) =>
+  `data:image/webp;base64,${(await sharp(bytes(image)).resize({ width: 24 }).blur(3).webp({ quality: 40 }).toBuffer()).toString('base64')}`;
+const hidden = await privateCredits();
 const rows = await Promise.all(
   credited.map(async (c) => {
-    const announced = isAnnounced(c);
-    const preview = c.nda || !c.cover ? undefined
-      : c.reveal ? (announced ? href(`reveal/${c.reveal.id}.webp`) : await standIn(c.cover))
-      : (await getImage({ src: img(c.cover), width: 480, format: 'webp' })).src;
-    return { ...c, preview, timed: !announced };
+    if (c.reveal) {
+      const secret = hidden.find((h) => h.id === c.reveal!.id);
+      if (secret && isAnnounced(c)) return { ...c, ...secret, preview: secret.image, timed: false };
+      return { ...c, preview: secret?.image && (await standIn(secret.image)), timed: true };
+    }
+    const preview = c.cover && (await getImage({ src: img(c.cover), width: 480, format: 'webp' })).src;
+    return { ...c, preview, timed: false };
   }),
 );
 const years = yearsDesigning();
@@ -164,8 +166,8 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
       <div><dt>Games tested in Italian</dt><dd>{workedCount}</dd></div>
       <div><dt>Credited in-game</dt><dd>{creditedCount}</dd></div>
       <div><dt>Languages I work in</dt><dd>3</dd></div>
-      <div><dt>App and kiosk redesigns, research to prototype</dt><dd>{cases.length}</dd></div>
-      <div><dt>Years designing</dt><dd>{years}</dd></div>
+      <div><dt>App and kiosk designs, research to prototype</dt><dd>{cases.length}</dd></div>
+      <div><dt>Years of design practice, on personal projects</dt><dd>{years}</dd></div>
     </dl>
   </section>
 
@@ -180,7 +182,7 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
       </dl>
     </div>
     <div class="tester__text">
-      <h2 id="tester-title" data-split="lines" data-qa="STR_TESTER_H">Half my week is spent breaking games in Italian. The other half, drawing apps that shouldn’t break.</h2>
+      <h2 id="tester-title" data-split="lines" data-qa="STR_TESTER_H">At work I break games in Italian. In my own time, I draw apps that shouldn’t break.</h2>
       <a class="btn" href={href('about.html')} data-fill data-ticket="About"><span class="btn__fill" aria-hidden="true"></span>More about me <span class="btn__arrow" aria-hidden="true">→</span></a>
     </div>
   </section>

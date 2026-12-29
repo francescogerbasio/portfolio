@@ -1,6 +1,6 @@
 // Every visible string of the redesign lives here (case studies: cases.json, fun page: travel/music/games.ts).
 // Assumptions (owner to confirm): single light theme; the NDA credit and its link are not shown;
-// the unannounced Bandai Namco title is revealed in the browser at reveal.at (its title ships in the HTML).
+// unannounced credits stay redacted until reveal.at (their details live encrypted in private.enc).
 import casesJson from './cases.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -47,7 +47,7 @@ export type Credit = {
   studio: string;
   year: number;
   href?: string;
-  cover?: string; // file in src/assets/images (src/assets/unannounced for credits with `reveal`)
+  cover?: string; // file in src/assets/images
   /** NDA: title, studio, link and cover ship only encrypted (src/pages/nda/[id].json.ts) and unlock with the password. */
   nda?: { id: string };
   /** Unannounced: shown redacted with a countdown; the browser reveals it at this date. */
@@ -57,27 +57,13 @@ export type Credit = {
 
 // Credited in-game: Italian Localization QA.
 export const credited: Credit[] = [
-  // NDA: title, studio, link and cover come only from the NDA_CREDITS build secret.
+  // NDA: title, studio, link and cover come only from src/data/private.enc.
   { title: 'Under NDA', studio: '', year: 0, nda: { id: 'c1' } }, // year ships inside the payload too
   { title: 'Kiln', studio: 'Double Fine Productions', year: 2026, href: 'https://www.doublefine.com/games/kiln', cover: 'Kiln' },
   { title: 'Dead Take', studio: 'Surgent Studios', year: 2025, href: 'https://www.surgentstudios.com/projects/dead-take', cover: 'DeadTake' },
-  {
-    title: 'Unannounced project',
-    studio: 'Bandai Namco Studios Inc.',
-    year: 2027,
-    href: 'https://www.bandainamcoent.eu',
-    cover: 'Unannounced1',
-    reveal: { id: 'u1', at: '2027-01-01T00:00:00+01:00', label: 'Unannounced project' },
-  },
-  // No release date yet: title, studio and link stay out of the repo until it is announced.
-  {
-    title: 'Unannounced project',
-    studio: 'Bandai Namco',
-    year: 2027,
-    href: 'https://example.com',
-    cover: 'Unannounced2',
-    reveal: { id: 'u2', label: 'Unannounced project' }, // no date yet: blurred cover, no countdown
-  },
+  // Unannounced: title, studio, link and cover come only from src/data/private.enc.
+  { title: 'Unannounced project', studio: '', year: 2027, reveal: { id: 'u1', at: '2027-01-01T00:00:00+01:00', label: 'Unannounced project' } },
+  { title: 'Unannounced project', studio: '', year: 2027, reveal: { id: 'u2', label: 'Unannounced project' } }, // no date yet: blurred cover, no countdown
   { title: 'Unannounced project', studio: '', year: 0, reveal: { id: 'u3', label: 'Unannounced project' } },
 ];
 
@@ -108,7 +94,7 @@ export const workedOn: Credit[] = [
 
 export const creditedCount = credited.length;
 
-/** An unannounced credit ships its title, studio, link and cover only in builds made on or after its date. */
+/** An unannounced credit ships its details only in builds made on or after its date. */
 export const isAnnounced = (c: Credit, now = Date.now()) => !c.reveal || (!!c.reveal.at && now >= Date.parse(c.reveal.at));
 
 /** Whole years since site.designSince, counted at build time (every deploy rebuilds). */
@@ -161,7 +147,7 @@ export const cases: CaseStudy[] = casesJson.map((c) => ({ ...c, ...caseMeta[c.sl
 export const about = {
   headline: 'Designing clarity from chaos.',
   bio: [
-    'I grew up in Abruzzo, Italy, a region most people can’t place on a map, which probably explains why I’ve always been drawn to making things clearer. I got into design the hard way: by using software that frustrated me until I figured out how to fix it myself. No epiphany. Just a low tolerance for bad interfaces and a Computer Science background that made me dangerous with code.',
+    'I grew up in Abruzzo, Italy, a region most people can’t place on a map, which probably explains why I’ve always been drawn to making things clearer. I got into design the hard way: by using software that frustrated me until I figured out how to fix it myself. No epiphany. Just a low tolerance for bad interfaces, and a technical diploma in Computer Science and Telecommunications.',
     'I moved to Madrid and built a career at the crossroads of two disciplines: UX/UI design and Localization QA. One asks me to think in systems and empathy; the other asks me to think in precision and edge cases. Together, they make me unusually good at catching what shouldn’t ship.',
     'Outside the screen, I’m producing music, replaying the games I’ve loved for fifteen years, and photographing corners of cities most people walk past.',
   ],
@@ -180,17 +166,17 @@ export const about = {
 };
 
 export const timeline = [
-  { years: '2025', role: 'Localization QA Tester', org: 'Universally Speaking', place: 'Madrid', body: 'Italian LQA on console, PC and mobile titles. Bugs logged in JIRA, strings checked in Bonsai.' },
-  { years: '2024', role: 'UX/UI Designer', org: 'Independent projects', place: 'Italy', body: 'Three app redesigns and one kiosk, from research to prototype.' },
+  { years: '2025 to present', role: 'Localization QA Tester', org: 'Universally Speaking', place: 'Madrid', body: 'Italian LQA on console, PC and mobile titles. Bugs logged in JIRA, strings checked in Bonsai.' },
+  { years: '2024 to present', role: 'UX/UI Designer', org: 'Independent projects', place: 'Italy, Madrid', body: 'Two app concepts, one app redesign and one kiosk, from research to prototype.' },
   { years: '2024', role: 'UX/UI Design', org: 'Talent Garden', place: 'Italy', body: 'Formal UX training, followed by the Google UX and W3C accessibility courses.' },
   { years: '2019 to 2022', role: 'Music Producer', org: 'BeatStars, independent', place: 'Italy', body: 'Original tracks, one official release. SAE Urban Music Production certificate.' },
-  { years: '2014 to 2019', role: 'Computer Science & Telecommunications', org: 'I.I.S. E. Alessandrini', place: 'Abruzzo', body: 'Where the habit of opening things up to see how they work started.' },
+  { years: '2014 to 2019', role: 'Technical Diploma in Computer Science & Telecommunications', org: 'I.I.S. E. Alessandrini', place: 'Abruzzo', body: 'Where the habit of opening things up to see how they work started.' },
 ];
 
 export const skills = [
   { group: 'UX & product design', items: ['UX research', 'Heuristic evaluation', 'Competitive analysis', 'Personas & journey maps', 'Wireframing & prototyping', 'Figma, FigJam', 'Information architecture', 'Design systems', 'Responsive design'] },
   { group: 'Quality & localization', items: ['Localization QA', 'Functional QA', 'JIRA, Bonsai', 'WCAG 2.1 accessibility', 'Italian ↔ English', 'Spanish', 'Multilingual UX'] },
-  { group: 'Development & AI', items: ['HTML, CSS', 'JavaScript', 'Prompt engineering', 'AI workflow design', 'Design thinking'] },
+  { group: 'Development & AI', items: ['HTML, CSS', 'Prompt engineering', 'AI workflow design', 'Design thinking'] },
 ];
 
 export const certifications = [
@@ -198,7 +184,7 @@ export const certifications = [
   { year: 2026, title: 'Claude Code in Action', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/ofmedfi8drx2' },
   { year: 2026, title: 'AI Fluency: Framework & Foundations', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/6xugt8e5ypmg' },
   { year: 2026, title: 'Claude 101', issuer: 'Anthropic', href: 'https://verify.skilljar.com/c/xtz5jmetku9d' },
-  { year: 2026, title: 'Introduction to Web Accessibility', issuer: 'edX', href: 'https://courses.edx.org/certificates/527babc16eb744c2862a58c73f4c6267' },
+  { year: 2026, title: 'Introduction to Web Accessibility', issuer: 'W3C, edX', href: 'https://courses.edx.org/certificates/527babc16eb744c2862a58c73f4c6267' },
   { year: 2025, title: 'Google UX Design', issuer: 'Google, Coursera', href: 'https://coursera.org/share/88ca0ac7c867b3ec6d35d9daf85cefdd' },
   { year: 2024, title: 'Introduction to UX/UI Design', issuer: 'Talent Garden', href: 'https://certificates.talentgarden.com/30a9f83b-e966-417a-a7a3-563c1a39467f#acc.Fom4xjda' },
   { year: 2021, title: 'Certificate in Urban Music Production', issuer: 'SAE Institute Milan', href: href('Assets/Certificates/SAE-Urban-Music-Production.pdf') },

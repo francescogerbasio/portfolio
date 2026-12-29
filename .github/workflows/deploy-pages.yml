@@ -39,12 +39,12 @@ jobs:
       - name: Build site
         run: npm run build
         env:
-          # NDA_KEYS: PBKDF2 keys of the accepted passwords, comma-separated. NDA_CREDITS: the
-          # credit in PLAINTEXT (base64 JSON; only the build encrypts it), so treat it as secret. Both from scripts/nda-secret.mjs, stored as repo secrets.
+          # NDA_KEYS: PBKDF2 keys of the accepted passwords, comma-separated. PRIVATE_KEY: decrypts
+          # src/data/private.enc. Both from scripts/nda-secret.mjs, stored as repo secrets.
           # The Netlify production build needs the same two values as site env vars.
-          # Without it the NDA credit ships locked with no way to unlock.
+          # Without them the private credits ship redacted with no way to unlock.
           NDA_KEYS: ${{ secrets.NDA_KEYS }}
-          NDA_CREDITS: ${{ secrets.NDA_CREDITS }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

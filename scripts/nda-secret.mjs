@@ -1,13 +1,14 @@
-// Makes the two NDA secrets. Nothing here is written to the repo.
+// Makes the secrets behind the private credits.
 //   node scripts/nda-secret.mjs key       → prompts for a password, writes its key to .nda/NDA_KEYS.txt
 //     (several passwords: join their keys with commas in the secret)
-//   node scripts/nda-secret.mjs credits   → reads .nda/credits.src.json, writes .nda/NDA_CREDITS.txt
-//     (plaintext, base64: upload with `gh secret set NDA_CREDITS < .nda/NDA_CREDITS.txt`)
+//   node scripts/nda-secret.mjs credits   → reads .nda/credits.src.json, writes src/data/private.enc (safe to
+//     commit) and, the first time, its random key to .nda/PRIVATE_KEY.txt: gh secret set PRIVATE_KEY < .nda/PRIVATE_KEY.txt
+// Netlify needs the same NDA_KEYS and PRIVATE_KEY as site env vars.
 // .nda/credits.src.json (gitignored): [{ "id": "c1", "title": "…", "studio": "…", "year": 2025, "href": "…", "cover": ".nda/cover.webp" }]
-// The cover is resized to 360px so NDA_CREDITS stays under GitHub's 48 KB secret limit.
+// Ids match the nda/reveal ids in src/data/site.ts.
 // Keep in sync with src/data/nda.ts.
-import { pbkdf2Sync } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createCipheriv, pbkdf2Sync, randomBytes } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import sharp from 'sharp';
 
@@ -35,14 +36,15 @@ if (mode === 'key') {
   const src = JSON.parse(readFileSync('.nda/credits.src.json', 'utf8'));
   const out = [];
   for (const { cover, ...c } of src) {
-    const image = cover ? `data:image/webp;base64,${(await sharp(readFileSync(cover)).resize({ width: 360 }).webp({ quality: 55 }).toBuffer()).toString('base64')}` : undefined;
+    const image = cover ? `data:image/webp;base64,${(await sharp(readFileSync(cover)).resize({ width: 480 }).webp({ quality: 80 }).toBuffer()).toString('base64')}` : undefined;
     out.push({ ...c, image });
   }
-  writeFileSync('.nda/credits.json', JSON.stringify(out)); // local builds read this
-  const secret = Buffer.from(JSON.stringify(out)).toString('base64');
-  if (secret.length > 48_000) console.error(`warning: ${secret.length} bytes, over GitHub's 48 KB secret limit`);
-  writeFileSync('.nda/NDA_CREDITS.txt', secret); // not stdout: keeps the plaintext out of terminal scrollback
-  console.error(`wrote .nda/NDA_CREDITS.txt (${secret.length} bytes)`);
+  const keyFile = '.nda/PRIVATE_KEY.txt';
+  if (!existsSync(keyFile)) writeFileSync(keyFile, randomBytes(32).toString('hex'), { mode: 0o600 });
+  const iv = randomBytes(12), seal = createCipheriv('aes-256-gcm', Buffer.from(readFileSync(keyFile, 'utf8').trim(), 'hex'), iv);
+  const data = Buffer.concat([seal.update(JSON.stringify(out)), seal.final()]);
+  writeFileSync('src/data/private.enc', Buffer.concat([iv, seal.getAuthTag(), data]));
+  console.error('wrote src/data/private.enc');
 } else {
   console.error('usage: node scripts/nda-secret.mjs key|credits');
   process.exit(1);
