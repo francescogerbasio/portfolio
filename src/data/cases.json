@@ -241,24 +241,24 @@
   "stats": [
    {
     "num": "9",
-    "desc": "Screens I redrew in 2026"
+    "desc": "Screens in the new version"
    },
    {
     "num": "3",
-    "desc": "Colors, one for each part of the region"
+    "desc": "Colors, each one a part of the region"
    },
    {
-    "num": "1",
-    "desc": "List shared by residents, visitors and organizers"
+    "num": "9",
+    "desc": "Real events in the prototype, from August 2024"
    }
   ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "Abruzzo has a lot to offer. None of it is easy to find.",
+    "heading": "The hard part is finding out what’s on.",
     "body": [
-     "As someone from Abruzzo, I have watched the region's experiences stay invisible online while Tuscany and the Amalfi Coast dominate every travel app. Events, activities, and local experiences are scattered across municipal websites, Facebook groups, WhatsApp chats, and niche organizer pages. For tourists, that means missed opportunities. For locals, it means never knowing what is happening in their own backyard.",
-     "The goal was a single platform connecting tourists, residents, and local businesses, centralizing discovery without flattening the character of the region into a generic travel feed."
+     "I grew up in Abruzzo. A food festival might be on the town’s website, a concert on Facebook and a day at the beach in a WhatsApp group. If you don’t know where to look, you don’t know it’s happening.",
+     "Visitors have it harder, because they don’t know which pages and groups to check. Small organizers have the opposite problem: they need people to find them. I wanted one place for all three, without turning Abruzzo into another generic travel feed."
     ],
     "insights": [],
     "steps": [],
@@ -267,27 +267,27 @@
    },
    {
     "tag": "Research",
-    "heading": "The gap wasn't in Abruzzo. It was in the infrastructure around it.",
+    "heading": "What I looked at, and what I’m guessing",
     "body": [
-     "I compared Airbnb Experiences and Abruzzocosafare, and added what I know from growing up in the region. I haven't interviewed anyone, so the points I still need to test are marked as assumptions."
+     "I compared two services, Airbnb Experiences and Abruzzocosafare, and used what I know from growing up there. I haven’t interviewed anyone yet, so two of these points are assumptions."
     ],
     "insights": [
      {
-      "title": "Scattered information",
-      "body": "Finding events meant checking several websites, social media pages and organizer platforms separately."
+      "title": "The information is scattered",
+      "body": "To plan a weekend you go through town websites, Facebook pages, group chats and the organizers’ own sites."
      },
      {
-      "title": "Three different needs",
-      "body": "Visitors need guidance. Residents want to know what's on nearby. Organizers need a place to be found."
+      "title": "Three groups, three needs",
+      "body": "Visitors need a starting point. Residents want to know what’s on near them. Organizers want to be found."
      },
      {
-      "title": "Missed events",
-      "body": "I assumed residents and visitors miss events they would have gone to, because they never see them.",
+      "title": "People miss things they’d enjoy",
+      "body": "My guess is that people often skip an event only because they never heard about it.",
       "kind": "Assumption"
      },
      {
-      "title": "Hard to reach people",
-      "body": "I assumed small organizers rely mostly on word of mouth and Facebook posts.",
+      "title": "Small organizers rely on word of mouth",
+      "body": "I think village associations and small venues reach people mostly through friends and Facebook.",
       "kind": "Assumption"
      }
     ],
@@ -297,29 +297,29 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "Three colors that tell you where",
+    "heading": "White for mountains, green for hills, blue for sea",
     "body": [],
     "insights": [],
     "steps": [
      {
       "phase": "Color",
-      "name": "Turn the flag into the filter",
-      "body": "The shield on Abruzzo's flag has three bands: white for the snowy mountains, green for the hills and blue for the sea. Here they are the filter. Tap “Mare” and you only see events by the sea. Everything else is black and white, so a color always means a place."
+      "name": "The flag became the filter",
+      "body": "Abruzzo’s flag carries a shield with three slanted bands: white for the snow, green for the hills and blue for the Adriatic. I turned the bands into buttons. Tap the blue one and only the events by the sea stay. Menus and buttons are black and white, so blue always means sea."
      },
      {
-      "phase": "List",
-      "name": "Start with one day",
-      "body": "The home screen shows a single day, with one event in a photo and the rest listed with their times. In the calendar, each day carries the colors of the areas that have something on."
+      "phase": "Day",
+      "name": "One day at a time",
+      "body": "The app opens on a single day. One event gets a photo, and the others follow with their start times. If nothing suits you, the calendar shows which days have something on, and in which area."
      },
      {
-      "phase": "Source",
-      "name": "Say where the details come from",
-      "body": "Every event page ends with a link to the page its details come from, so you can check them before you leave."
+      "phase": "Event",
+      "name": "Enough to decide and get there",
+      "body": "For the festival in Altino, the page gives you the opening hours, the free parking and the €1 shuttle to the center. It ends with a link to the original source, so you can check that nothing has changed."
      },
      {
       "phase": "Organizers",
-      "name": "Let organizers add their own",
-      "body": "The form asks for a name, a town, an area, a day and a time. The event then appears in the same list as all the others."
+      "name": "Room for the small events",
+      "body": "Organizers fill in a name, a town, an area, a day and a time. Their event goes into the same list as everyone else’s."
      }
     ],
     "media": [
@@ -346,29 +346,29 @@
    }
   ],
   "results": {
-   "headline": "What I could verify in the prototype",
+   "headline": "What works, and what I don’t know yet",
    "items": [
     {
-     "num": "9",
-     "desc": "Real events from August 2024, each linked to its source"
+     "num": "1",
+     "desc": "Tap to see only the mountains, the hills or the sea"
     },
     {
      "num": "200%",
-     "desc": "Text size at which I checked that the main screens still work"
+     "desc": "Text size I tested on the main screens"
     },
     {
      "num": "AA",
-     "desc": "I checked text and button colors against WCAG AA contrast requirements."
+     "desc": "WCAG contrast level I checked for text and buttons"
     }
    ],
    "body": [
-    "The app is only in Italian for now. The festival photo on the home screen is from another town, Caldari di Ortona.",
-    "Next I'd test it with visitors, residents and organizers. I'd ask each of them to find something for Saturday, and watch whether they read the three colors as places without being told."
+    "The events are real, but the photo on the home screen isn’t from the festival in Altino. It was taken at another one, in Caldari di Ortona. The app is only in Italian for now.",
+    "Next I’d give the prototype to a visitor, a resident and an organizer. I’d ask the first two to find something for Saturday and the third to add an event, and see if they understand the three colors without an explanation."
    ]
   },
   "proto": {
-   "heading": "Find something for Saturday",
-   "sub": "Filter by area, open an event, save it or publish your own. The prototype is in Italian, and anything you publish stays in your browser.",
+   "heading": "What’s on this Saturday?",
+   "sub": "It’s 24 August 2024. Pick an area, open an event, save it or add your own. The prototype is in Italian, and what you add stays in your browser.",
    "href": "prototypes/abruzzo/index.html",
    "label": "Open the prototype"
   },

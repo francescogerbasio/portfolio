@@ -135,7 +135,7 @@ const caseMeta: Record<string, { summary: string; discipline: string; year: numb
   },
   abruzzo: {
     summary:
-      'An events app for Abruzzo. One list by day, filtered by mountains, hills or sea, for what is now spread across town websites, Facebook and group chats.',
+      'An app for finding out what’s on in Abruzzo. Pick a day, then the mountains, the hills or the sea.',
     discipline: 'Events app',
     year: 2024,
     cover: 'AbruzzoExperience',
