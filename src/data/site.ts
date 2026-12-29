@@ -142,7 +142,7 @@ const caseMeta: Record<string, { summary: string; discipline: string; year: numb
   },
   dicarlobus: {
     summary:
-      'A regional bus company rebuilt from a shared template into its own identity, with schedules and tickets redesigned and contrast and text size checked against WCAG.',
+      'A simpler app for a coach company in Abruzzo. Orange for tickets, blue for passes, and the next departure as soon as you open it.',
     discipline: 'Transport app',
     year: 2024,
     cover: 'DicarlobusRedesign',

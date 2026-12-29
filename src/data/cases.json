@@ -405,64 +405,64 @@
  },
  {
   "slug": "dicarlobus",
-  "accent": "#f77f00",
+  "accent": "#f47c20",
   "title": "Dicarlobus",
-  "eyebrow": "Personal Project · UX/UI · Transport · 2024",
+  "eyebrow": "Personal project · UX/UI · iOS app · 2024, revised 2026",
   "meta": [
    {
     "label": "Role",
-    "value": "UX/UI Designer"
+    "value": "UX/UI designer"
    },
    {
     "label": "Platform",
-    "value": "Mobile · Web"
+    "value": "iOS"
    },
    {
     "label": "Tools",
-    "value": "Figma · FigJam"
+    "value": "Figma · FigJam · HTML"
    }
   ],
   "hero": [
    {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-1.webp",
-    "alt": "Dicarlobus ticket search: Pescara to Fiumicino airport, with date and passengers",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Dicarlobus/prenota.webp",
+    "alt": "Home screen in Italian on orange: Pescara to Fiumicino airport, with the next coach at 10:15, its price and a buy button below",
+    "w": 402,
+    "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-2.webp",
-    "alt": "Dicarlobus departures for July 23, with times, duration and price for each trip",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Dicarlobus/biglietto.webp",
+    "alt": "Ticket in Italian on orange for the 10:15 to Fiumicino, with a QR code, the passenger and where to get on",
+    "w": 402,
+    "h": 874
    },
    {
-    "src": "Assets/Images/CaseStudies/Dicarlobus/hero-3.webp",
-    "alt": "Dicarlobus season pass search: Castelguidone to Castiglione Messer Marino",
-    "w": 393,
-    "h": 852
+    "src": "Assets/Images/CaseStudies/Dicarlobus/abbonamenti.webp",
+    "alt": "Passes in Italian on blue: Castiglione to Castelguidone, with the next coach at 12:30 and a button to choose a pass",
+    "w": 402,
+    "h": 874
    }
   ],
   "stats": [
    {
-    "num": "0→1",
-    "desc": "Brand identity built from scratch, extracted from a generic shared template"
+    "num": "3",
+    "desc": "Tabs, down from five in the current app"
    },
    {
     "num": "2",
-    "desc": "Distinct user needs addressed, commuters and tourists"
+    "desc": "Colors: orange for tickets, blue for passes"
    },
    {
-    "num": "WCAG",
-    "desc": "Contrast and text size checked against WCAG"
+    "num": "21",
+    "desc": "Stops in the prototype’s local timetable"
    }
   ],
   "sections": [
    {
     "tag": "Problem",
-    "heading": "Same template. Different company. No one could tell.",
+    "heading": "The same app as other companies, with a different logo",
     "body": [
-     "Dicarlobus is a regional bus operator in Abruzzo serving both local commuters and tourists. Their existing app was built on a generic public transport template shared with other operators, same layout, same components, barely differentiated branding.",
-     "The significant challenge: extracting a distinct brand identity from an application that shared a generic template with other public transportation services. Every design decision had to earn its place: it had to mean something to the people who relied on this service daily."
+     "Dicarlobus has been running coaches in Abruzzo since 1961. Its app comes from Sitrap, a supplier that also makes apps for other coach companies. Put it next to the MarinoBus app and the two look almost the same: only the logo, the photo and the main color change.",
+     "I first redesigned it in 2024 and came back to it in 2026. The new version is simpler. It uses the orange and blue of the coaches, and it shows the next departure as soon as you open it."
     ],
     "insights": [],
     "steps": [],
@@ -470,27 +470,28 @@
     "caption": null
    },
    {
-    "tag": "Research & Insights",
-    "heading": "Commuters and tourists. One app. Completely different urgency levels.",
+    "tag": "Research",
+    "heading": "What I noted in the current app",
     "body": [
-     "Heuristic evaluation of the existing app, competitive analysis of transit apps in Italy and abroad, and personal observation as a regular user. Two distinct user groups emerged: daily commuters who needed speed, and tourists who needed guidance and confidence. The existing app served neither, it was built for an abstract transit user who does not exist."
+     "I took screenshots of the app and wrote down what gets in the way. I haven’t tested the redesign with passengers, so the last point is an assumption."
     ],
     "insights": [
      {
-      "title": "Commuters need speed",
-      "body": "Daily users needed their route in one tap, not buried under content meant for first-timers. The current app treated every user as a tourist."
+      "title": "The photo comes first",
+      "body": "A decorative photo fills the top of the home screen. The search has to start below it."
      },
      {
-      "title": "Tourists need reassurance",
-      "body": "Visitors could not tell if the schedule was live or outdated. Trust signals, timestamps, real-time indicators, were completely absent."
+      "title": "There are too many tabs",
+      "body": "Tickets and passes have a tab each, although they do nearly the same job. Stops have one too."
      },
      {
-      "title": "Generic means invisible",
-      "body": "Zero brand recall eroded trust before the service was even evaluated."
+      "title": "The buttons are red",
+      "body": "Red usually warns you that you’re about to cancel or delete something. Here it’s the color for buying a ticket."
      },
      {
-      "title": "Accessibility checks",
-      "body": "Contrast and text size in the existing interface were checked against WCAG, and the same checks carried into the redesign."
+      "title": "There are two kinds of trip",
+      "body": "I think people who travel every day want a pass and a timetable, while people with a flight to catch want a ticket.",
+      "kind": "Assumption"
      }
     ],
     "steps": [],
@@ -499,79 +500,80 @@
    },
    {
     "tag": "Design decisions",
-    "heading": "Identity first. Interface second.",
+    "heading": "Orange for tickets, blue for passes",
     "body": [],
     "insights": [],
     "steps": [
      {
-      "phase": "Brand",
-      "name": "Extracting identity from nothing",
-      "body": "Built a color system, type hierarchy, and iconography language from scratch, rooted in the amber and terracotta palette of Abruzzo's landscape. Starting from the one asset Dicarlobus owned: the name."
+      "phase": "Color",
+      "name": "Each color has one job",
+      "body": "The screen is orange when you buy a ticket and blue when you use a pass. The two tabs also have a label and an underline, so you don’t need to see the colors to tell them apart. The text on both is dark, because white on this orange is hard to read."
      },
      {
-      "phase": "Structure",
-      "name": "Context-aware homepage",
-      "body": "Commuters see saved routes immediately. Tourists see curated routes and onboarding. Same architecture, different surface, adapts to returning vs. first-time users."
+      "phase": "Home",
+      "name": "The next coach is already there",
+      "body": "I took out the search button. The app shows the next departure for the route on screen, with its price. Change a stop, the day or the number of passengers, and the times below follow."
      },
      {
-      "phase": "Clarity",
-      "name": "Schedules as the product",
-      "body": "Redesigned the schedule view as the primary product surface. Realtime status, departure countdown, and platform info scannable in under 2 seconds, a design hypothesis to test with real users."
+      "phase": "Passes",
+      "name": "A timetable for every day",
+      "body": "The local line from Castiglione Messer Marino to Vasto uses the company’s own timetable. It leaves out the coaches that don’t run on Saturdays, on holidays or when schools are closed. Your two stops are in bold. Once you have a pass, the main button opens it."
      },
      {
-      "phase": "Accessibility",
-      "name": "Contrast and text size checked against WCAG",
-      "body": "The rebuilt color system and type hierarchy were checked against WCAG for contrast and text size."
+      "phase": "Ticket",
+      "name": "Change your trip from the ticket",
+      "body": "Dicarlobus lets you change the date and time of a ticket on the same route. Open the ticket, pick another coach, and undo it if you tapped the wrong one."
      }
     ],
     "media": [
      {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/process-1.webp",
-      "alt": "Dicarlobus tickets tab, listing a single ride and a weekly pass on the same route",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Dicarlobus/orario.webp",
+      "alt": "Timetable in Italian on blue for the 12:30 from Castiglione, stop by stop, with the two chosen stops in bold",
+      "w": 402,
+      "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/process-2.webp",
-      "alt": "Dicarlobus season pass options, with validity dates and prices",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Dicarlobus/scegli.webp",
+      "alt": "Pass options in Italian on blue: one trip 2,30 €, weekly 10,20 € and monthly 35,90 €, with the monthly pass selected",
+      "w": 402,
+      "h": 874
      },
      {
-      "src": "Assets/Images/CaseStudies/Dicarlobus/process-3.webp",
-      "alt": "Dicarlobus digital ticket from Pescara to Fiumicino airport, with a QR code and an Apple Wallet button",
-      "w": 393,
-      "h": 852
+      "src": "Assets/Images/CaseStudies/Dicarlobus/cambia.webp",
+      "alt": "Change trip screen in Italian on orange: the 10:15 is marked as your coach, with the 11:55 below it",
+      "w": 402,
+      "h": 874
      }
     ],
-    "caption": "Tickets · Season passes · Digital ticket"
+    "caption": "Timetable · Passes · Change trip"
    }
   ],
   "results": {
-   "headline": "From generic template to recognizable brand. Built from the ground up.",
+   "headline": "What I checked, and what I still have to test",
    "items": [
     {
-     "num": "0→1",
-     "desc": "Distinct brand identity extracted from a shared template"
+     "num": "6.7:1",
+     "desc": "Contrast of the dark text on orange. White would be 2.7:1"
     },
     {
-     "num": "WCAG",
-     "desc": "Contrast and text size checked against WCAG"
+     "num": "200%",
+     "desc": "Text size I tested on the main screens"
     },
     {
-     "num": "IT",
-     "desc": "Multilingual layout designed for Italian and English text expansion"
+     "num": "1",
+     "desc": "Tap from the home screen to checkout, for the next coach"
     }
    ],
    "body": [
-    "In a real-world scenario, I would validate these designs with moderated usability testing with both commuter and tourist personas, A/B testing the context-aware homepage against the original, and accessibility audits with assistive technology users. I would also test the multilingual interface with native speakers of each language to catch truncation and layout issues."
+    "The stops, the luggage rules and the timetable of the local line come from the company. The prices and the Fiumicino times are examples, and so is the QR code. The app is only in Italian for now.",
+    "Next I’d ask someone who travels every day to find the 06:30 from Castiglione and buy a monthly pass. I’d ask someone with a flight to pick a coach that gets them to Fiumicino on time. I’d also check if they understand the two colors without an explanation."
    ]
   },
   "proto": {
-   "heading": "Ride the route.",
-   "sub": "Interactive prototype covers both commuter and visitor flows, from route search to digital ticket, including the real-time schedule view.",
-   "href": "https://www.figma.com/proto/jH5fTnwgC5xnkMW7GPUPNJ/Dicarlo-Bus-Redesign-App-iOS?page-id=0%3A1&node-id=115-1628&p=f&viewport=195%2C176%2C0.09&t=PcGWeQT0xejdsURO-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=115%3A1578",
-   "label": "View Figma Prototype"
+   "heading": "Catch the 10:15 to Fiumicino",
+   "sub": "It’s 29 December 2026, 9:41 in the morning. Buy a ticket, move it to another day, or switch to passes. The prototype is in Italian and you don’t pay anything.",
+   "href": "prototypes/dicarlobus/index.html",
+   "label": "Open the prototype"
   }
  },
  {

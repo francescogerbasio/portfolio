@@ -42,7 +42,7 @@ export const toLayers = () => {
       const b = range.getBoundingClientRect(), cs = getComputedStyle(n.parentElement), lh = parseFloat(cs.lineHeight), size = parseFloat(cs.fontSize);
       const lines = Math.max(1, Math.round((b.height - size * 1.2) / lh) + 1), h = lines * lh;
       const film = !!n.parentElement.closest('.film');
-      return { type: 'TEXT', name: (film ? 'film ' : '') + n.textContent.trim().slice(0, 40), characters: n.textContent.trim(), x: b.x - ox, y: b.y + b.height / 2 - h / 2 - oy, width: Math.ceil(b.width) + 2, height: h, fills: [rgb(cs.color)], fontFamily: cs.fontFamily.split(',')[0].replace(/["']/g, ''), fontWeight: Number(cs.fontWeight), fontSize: size, lineHeight: { unit: 'PIXELS', value: lh }, letterSpacing: { unit: 'PIXELS', value: parseFloat(cs.letterSpacing) || 0 }, ...(film && { textCase: 'UPPER' }) };
+      return { type: 'TEXT', name: (film ? 'film ' : '') + n.textContent.trim().slice(0, 40), characters: n.textContent.trim(), x: b.x - ox, y: b.y + b.height / 2 - h / 2 - oy, width: Math.ceil(b.width) + 2, height: h, fills: [rgb(cs.color)], fontFamily: cs.fontFamily.split(',')[0].replace(/["']/g, ''), fontWeight: Number(cs.fontWeight), fontSize: size, lineHeight: { unit: 'PIXELS', value: lh }, letterSpacing: { unit: 'PIXELS', value: parseFloat(cs.letterSpacing) || 0 }, ...(film && { textCase: 'UPPER' }), ...(cs.textDecorationLine === 'underline' && { textDecoration: 'UNDERLINE' }) };
     }
     if (n.nodeType !== 1 || n.hidden) return null;
     const b = n.getBoundingClientRect(), cs = getComputedStyle(n);
