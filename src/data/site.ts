@@ -108,10 +108,11 @@ export type CaseStudy = (typeof casesJson)[number] & {
   summary: string;
   discipline: string;
   year: number;
-  cover: string;
+  cover?: string;
+  kind?: 'ai';
 };
 
-const caseMeta: Record<string, { summary: string; discipline: string; year: number; cover: string }> = {
+const caseMeta: Record<string, { summary: string; discipline: string; year: number; cover?: string; kind?: 'ai' }> = {
   callao: {
     summary:
       'A mobile app concept for one of Madrid’s best-known cinemas, from choosing a film or a time to showing the ticket at the door.',
@@ -140,9 +141,18 @@ const caseMeta: Record<string, { summary: string; discipline: string; year: numb
     year: 2024,
     cover: 'QuickCheckout',
   },
+  jobsearch: {
+    summary:
+      'A tool that reads job ads with AI, then checks every quote. If the words aren’t in the ad, they don’t get in.',
+    discipline: 'AI tool',
+    year: 2026,
+    kind: 'ai',
+  },
 };
 
 export const cases: CaseStudy[] = casesJson.map((c) => ({ ...c, ...caseMeta[c.slug] }));
+export const designCases = cases.filter((c) => c.kind !== 'ai');
+export const aiCases = cases.filter((c) => c.kind === 'ai');
 
 export const about = {
   headline: 'Designing clarity from chaos.',

@@ -750,5 +750,171 @@
    "href": "prototypes/quickcheckout/index.html",
    "label": "Open the prototype"
   }
+ },
+ {
+  "slug": "jobsearch",
+  "accent": "#f55627",
+  "stage": "#1d3fbb",
+  "title": "Job Search",
+  "eyebrow": "Personal project · AI tool · 2026",
+  "meta": [
+   {
+    "label": "My part",
+    "value": "Rules, model choice, testing, product decisions"
+   },
+   {
+    "label": "Code",
+    "value": "Written by AI agents, under my direction"
+   },
+   {
+    "label": "AI model",
+    "value": "Gemma 4 12B, running on my Mac"
+   },
+   {
+    "label": "Built with",
+    "value": "Rust · SQLite · Astro"
+   }
+  ],
+  "hero": [
+   {
+    "src": "Assets/Images/CaseStudies/JobSearch/dashboard.webp",
+    "alt": "The dashboard with sample jobs: a chart of the week, a dial that sorts ten jobs by fit, and a list that starts with a junior product designer role at 98 out of 100",
+    "w": 2000,
+    "h": 1389
+   },
+   {
+    "src": "Assets/Images/CaseStudies/JobSearch/requirement.webp",
+    "alt": "A requirement opened in a job: design system is marked with a question mark, and below it is the sentence of the ad that asks for it, with the answers yes, no and not sure",
+    "w": 1000,
+    "h": 700
+   },
+   {
+    "src": "Assets/Images/CaseStudies/JobSearch/improve.webp",
+    "alt": "Skills to learn next: each one shows how far a yes would move a job, such as from weak to maybe",
+    "w": 1200,
+    "h": 840
+   }
+  ],
+  "stats": [
+   {
+    "num": "11",
+    "desc": "Versions of AI models compared on the same ads"
+   },
+   {
+    "num": "20",
+    "desc": "Real job ads in the test, in Spanish and English"
+   },
+   {
+    "num": "9",
+    "desc": "Quotes that even the best model made up"
+   }
+  ],
+  "sections": [
+   {
+    "tag": "Problem",
+    "heading": "More jobs wouldn’t fix a bad fit",
+    "body": [
+     "I had built a version before this one. It found jobs and wrote CVs with AI, but the CVs stayed unreliable after many fixes. Finding even more jobs wouldn’t help. The hard part was telling which ones fit.",
+     "So I started again from zero, with one rule: the AI reads the ad, but it never decides. Code checks what it says and works out the score. I make the final call."
+    ],
+    "insights": [],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Model test",
+    "heading": "The best model still made things up",
+    "body": [
+     "I compared 11 versions of AI models that can run on my Mac. Each one got the same 20 ads and the same instructions. An AI assistant drafted the right answers, and I checked them before the test."
+    ],
+    "insights": [
+     {
+      "title": "The winner found 96% of the skills",
+      "body": "Gemma 4 12B did best on the 237 skills in the ads. The others found between 71% and 95%."
+     },
+     {
+      "title": "It also invented 9 quotes",
+      "body": "I asked for the exact words of the ad. Nine times, the words weren’t there. The worst model did it 76 times."
+     },
+     {
+      "title": "Every model turned a city into an office",
+      "body": "All 11 called at least one job on-site when the ad only named a city."
+     },
+     {
+      "title": "It’s a small test",
+      "body": "The instructions were revised once on these same ads, so new ads could score a little lower. A skill counted as found when most of its words matched.",
+      "kind": "Limit"
+     }
+    ],
+    "steps": [],
+    "media": [],
+    "caption": null
+   },
+   {
+    "tag": "Decisions",
+    "heading": "What I changed along the way",
+    "body": [],
+    "insights": [],
+    "steps": [
+     {
+      "phase": "Evidence",
+      "name": "Every requirement shows its sentence",
+      "body": "“Legal right to work” was too vague on its own. In Spain, or in the EU? Now you can open any requirement and read the sentence of the ad it comes from."
+     },
+     {
+      "phase": "Score",
+      "name": "The label follows the number",
+      "body": "In an early version, a job with a fit of 65 said Maybe and one with 22 said Apply. It confused me, so now 50 or more is Apply, 30 or more is Maybe, and the rest is Weak."
+     },
+     {
+      "phase": "Answers",
+      "name": "No answer is not a no",
+      "body": "When an ad asks for something the tool doesn’t know about me, it asks. I can say yes, no or not sure. Until I do, it says the answer is missing."
+     },
+     {
+      "phase": "CV",
+      "name": "I approve the lines, code picks them",
+      "body": "An AI assistant drafted the lines of my CV once, and I said yes or no to each one. For every job, code picks the lines that match. It can add the name of a skill I’ve said yes to, but no AI writes at that point."
+     }
+    ],
+    "media": [
+     {
+      "src": "Assets/Images/CaseStudies/JobSearch/fit.webp",
+      "alt": "The fit of a sample job: 98 out of 100, split into skills, experience, and place and conditions, with a note that one skill is marked as not sure",
+      "w": 1200,
+      "h": 738
+     },
+     {
+      "src": "Assets/Images/CaseStudies/JobSearch/answers.webp",
+      "alt": "The questions about you: 2 of 16 not answered, with the note that nothing is assumed without an answer",
+      "w": 1200,
+      "h": 386
+     }
+    ],
+    "caption": "Job fit · Your answers"
+   }
+  ],
+  "results": {
+   "headline": "What I checked, and what I can’t say yet",
+   "items": [
+    {
+     "num": "212 of 220",
+     "desc": "Skills found when the finished reader went through 19 of the test ads"
+    },
+    {
+     "num": "65",
+     "desc": "Automatic tests on the engine, the part that reads, checks and scores"
+    },
+    {
+     "num": "15 s",
+     "desc": "About how long it takes to read one ad on my Mac"
+    }
+   ],
+   "body": [
+    "The check proves that the words are in the ad, not that the AI understood them. One ad offered “formación presencial”, which means training in person, and the app marked the whole job as on-site.",
+    "I’m the only person using it, and I can’t say yet if it leads to more interviews. The jobs, companies and answers on this page are invented."
+   ]
+  }
  }
 ]
