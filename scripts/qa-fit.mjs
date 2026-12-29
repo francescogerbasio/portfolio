@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 // Local macOS cache build when present; otherwise Playwright's default browser.
 let exe;
 try { exe = execSync(`ls ${process.env.HOME}/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell 2>/dev/null`).toString().trim().split('\n').pop() || undefined; } catch {}
-const pages = ['/', '/about.html', '/career.html', '/fun.html', '/404.html', '/work/callao.html', '/work/abruzzo.html', '/work/dicarlobus.html', '/work/quickcheckout.html'];
+const pages = ['/', '/about.html', '/career.html', '/fun.html', '/404.html', '/work/callao.html', '/work/abruzzo.html', '/work/dicarlobus.html', '/work/quickcheckout.html', '/work/jobsearch.html'];
 const b = await chromium.launch({ executablePath: exe });
 let bad = 0;
 for (const motion of ['reduce', 'no-preference']) for (const w of [1920, 1440, 1024, 768, 390]) {

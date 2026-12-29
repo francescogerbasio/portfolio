@@ -23,11 +23,11 @@ try {
       assert.ok(x + tagWidth <= width, 'live annotation fits the viewport');
     }
     await inspect.click();
-    assert.equal(await page.locator('.project__link').count(), 4);
+    assert.equal(await page.locator('.project__link').count(), 5);
     const sections = await page.locator('main > section[aria-labelledby]').evaluateAll(
       nodes => nodes.map(node => node.getAttribute('aria-labelledby'))
     );
-    assert.deepEqual(sections, ['work-title', 'credits-title', 'facts-title', 'tester-title', 'playground-title']);
+    assert.deepEqual(sections, ['work-title', 'ai-work-title', 'credits-title', 'facts-title', 'tester-title', 'playground-title']);
 
     await page.getByRole('link', { name: 'Try the QA demo' }).click();
     const demo = page.locator('#playground');

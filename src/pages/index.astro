@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import LocalizationDemo from '../components/LocalizationDemo.astro';
 import HeroLayer from '../components/HeroLayer.astro';
-import { credited, workedOn, creditedCount, workedCount, cases, href, yearsDesigning, isAnnounced } from '../data/site';
+import { credited, workedOn, creditedCount, workedCount, designCases, aiCases, href, yearsDesigning, isAnnounced } from '../data/site';
 import sharp from 'sharp';
 import { privateCredits, bytes } from '../data/private';
 import '../styles/home.css';
@@ -35,8 +35,13 @@ const findings: Record<string, string> = {
   callao: 'Cines Callao is a Madrid landmark with no app of its own. I designed one, from choosing a film to showing the ticket at the door.',
   abruzzo: 'Back home in Abruzzo, finding weekend plans meant checking town websites, Facebook and group chats. I brought those listings into one regional guide.',
   dicarlobus: 'The Dicarlobus app looks almost the same as other coach companies’ apps. I redesigned it with the orange and blue of its coaches, and the next departure comes first.',
+  jobsearch: 'The best AI model I tested still made up 9 quotes. So the app looks for the words in the ad before it believes them.',
   quickcheckout: 'The whole screen takes the color of what you scan. When a barcode doesn’t read, the color stops halfway and you see what to do next.',
 };
+const groups = [
+  { id: 'work', title: 'Design work', key: 'STR_WORK_H', note: `${designCases.length} case studies · 2024 to 2025`, items: designCases },
+  { id: 'ai-work', title: 'AI work', key: 'STR_AI_H', note: 'Built with AI agents · 2026', items: aiCases },
+];
 const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date(d));
 ---
 <Base path="" description={`Francesco Gerbasio designs apps and tests game localization in Italian. UX/UI designer and LQA tester in Madrid: ${workedCount} games tested, ${creditedCount} credited.`}>
@@ -48,36 +53,38 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
     </div>
   </section>
 
-  <section id="work" class="work wrap" aria-labelledby="work-title">
-    <div class="section-title">
-      <h2 id="work-title" data-qa="STR_WORK_H">Design work</h2>
-      <span class="mono">{cases.length} case studies · 2024 to 2025</span>
-    </div>
-    <ol class="work__list">
-      {cases.map((c, i) => (
-        <li class:list={['project', i % 2 && 'project--flip']} data-case={c.slug}>
-          <a href={href(`work/${c.slug}.html`)} class="project__link" data-spec-host data-ticket={c.title} style={`--accent:${c.accent}`}>
-            <div class="project__media spec">
-              <div class="project__clip" data-reveal="clip">
-                <div class:list={['project__screens', c.hero[0].w > c.hero[0].h && 'project__screens--wide']}>
-                  {c.hero.slice(0, c.hero[0].w > c.hero[0].h ? 2 : 3).map((im) => (
-                    <img src={href(im.src)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
-                  ))}
+  {groups.map(({ id, title, key, note, items }) => (
+    <section id={id} class="work wrap" aria-labelledby={`${id}-title`}>
+      <div class="section-title">
+        <h2 id={`${id}-title`} data-qa={key}>{title}</h2>
+        <span class="mono">{note}</span>
+      </div>
+      <ol class="work__list">
+        {items.map((c, i) => (
+          <li class:list={['project', i % 2 && 'project--flip']} data-case={c.slug}>
+            <a href={href(`work/${c.slug}.html`)} class="project__link" data-spec-host data-ticket={c.title} style={`--accent:${c.accent}`}>
+              <div class="project__media spec">
+                <div class="project__clip" data-reveal="clip">
+                  <div class:list={['project__screens', c.hero[0].w > c.hero[0].h && 'project__screens--wide']}>
+                    {c.hero.slice(0, c.hero[0].w > c.hero[0].h ? 2 : 3).map((im) => (
+                      <img src={href(im.src)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                    ))}
+                  </div>
                 </div>
+                <span class="spec__dim mono" aria-hidden="true"></span>
               </div>
-              <span class="spec__dim mono" aria-hidden="true"></span>
-            </div>
-            <div class="project__text">
-              <span class="project__meta mono">{c.discipline} · {c.year}</span>
-              <h3 class="project__title" data-qa={`STR_CASE_${c.slug.toUpperCase()}`}>{c.title}</h3>
-              <p class="project__summary">{findings[c.slug] ?? c.summary}</p>
-              <span class="project__cta">Read the case study <span class="project__arrow" aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
+              <div class="project__text">
+                <span class="project__meta mono">{c.discipline} · {c.year}</span>
+                <h3 class="project__title" data-qa={`STR_CASE_${c.slug.toUpperCase()}`}>{c.title}</h3>
+                <p class="project__summary">{findings[c.slug] ?? c.summary}</p>
+                <span class="project__cta">Read the case study <span class="project__arrow" aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
 
   <section class="credits wrap" aria-labelledby="credits-title">
     <div class="section-title">
@@ -166,7 +173,7 @@ const fmtDate = (d: string) => new Intl.DateTimeFormat('en-US', { month: 'long',
       <div><dt>Games tested in Italian</dt><dd>{workedCount}</dd></div>
       <div><dt>Credited in-game</dt><dd>{creditedCount}</dd></div>
       <div><dt>Languages I work in</dt><dd>3</dd></div>
-      <div><dt>App and kiosk designs, research to prototype</dt><dd>{cases.length}</dd></div>
+      <div><dt>App and kiosk designs, research to prototype</dt><dd>{designCases.length}</dd></div>
       <div><dt>Years of design practice, on personal projects</dt><dd>{years}</dd></div>
     </dl>
   </section>

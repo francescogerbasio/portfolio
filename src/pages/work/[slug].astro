@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import QuoteCheck from '../../components/QuoteCheck.astro';
 import { cases, href, site, type CaseStudy } from '../../data/site';
 import '../../styles/case.css';
 
@@ -17,7 +18,7 @@ const jsonLd = {
   headline: `${c.title}: ${c.summary}`,
   dateCreated: String(c.year),
   creator: { '@type': 'Person', name: site.name, url: site.url },
-  genre: 'UX/UI case study',
+  genre: c.kind === 'ai' ? 'AI case study' : 'UX/UI case study',
 };
 ---
 <Base path={`work/${c.slug}.html`} title={`${c.title} case study`} description={c.summary} jsonLd={jsonLd}>
@@ -72,6 +73,8 @@ const jsonLd = {
         </ul>
       </section>
     )}
+
+    {c.slug === 'jobsearch' && <QuoteCheck />}
 
     {decisions && (
       <section class="case-decisions wrap" aria-labelledby="decisions-h">

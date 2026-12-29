@@ -1,0 +1,25 @@
+import { createRequire } from 'module';
+const require = createRequire(process.cwd() + '/package.json');
+const { chromium } = require('playwright');
+const S = process.env.OUT + '/'; // Needs the source app on :4848, seeded with seed.py. Never capture the real one on :4747.
+import fs from 'fs'; import os from 'os';
+const root=os.homedir()+'/Library/Caches/ms-playwright/chromium_headless_shell-1260';
+const exe=fs.readdirSync(root,{recursive:true}).map(f=>root+'/'+f).find(f=>/chrome-headless-shell$/.test(f)&&fs.statSync(f).isFile());
+const b=await chromium.launch({executablePath:exe});
+const p=await b.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:2,colorScheme:'light'});
+p.on('pageerror',e=>console.log('ERR',e.message));
+const hide='.goal{display:none!important}';
+await p.goto('http://localhost:4848/',{waitUntil:'networkidle'}); await p.addStyleTag({content:hide}); await p.waitForTimeout(700);
+await p.screenshot({path:S+'dash.png'});
+await p.getByText('Junior Product Designer').first().click(); await p.waitForTimeout(700);
+await p.locator('#needs-list button',{hasText:'design system'}).click(); await p.waitForTimeout(500);
+await p.screenshot({path:S+'job.png'});
+const sheet=await p.locator('#job-sheet').boundingBox(); console.log(sheet);
+await p.screenshot({path:S+'needs.png',clip:{x:sheet.x,y:453,width:sheet.width,height:sheet.width*0.7}});
+const top=await p.locator('.sheet-bar').boundingBox(); const v=await p.locator('#job-sheet .verdict').boundingBox();
+await p.screenshot({path:S+'fit.png',clip:{x:sheet.x+20,y:70,width:sheet.width-40,height:v.y+v.height+20-70}});
+await p.goto('http://localhost:4848/profile/index.html',{waitUntil:'networkidle'}); await p.waitForTimeout(700);
+await p.screenshot({path:S+'profile.png',clip:{x:464,y:186,width:700,height:225}});
+await p.goto('http://localhost:4848/improve/index.html',{waitUntil:'networkidle'}); await p.waitForTimeout(700);
+await p.screenshot({path:S+'improve.png',clip:{x:468,y:335,width:850,height:595}});
+await b.close();

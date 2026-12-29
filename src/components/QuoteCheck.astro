@@ -1,0 +1,172 @@
+---
+// The app's own check (confirmed() in its extract.rs), rewritten for the page: a claim stays only
+// if its words are in the ad, and "on-site" only if the ad uses a word for it. The claims are samples.
+const ad = ['You work in Figma every day.', 'You have used or built a design system.', 'You turn ideas into prototypes.', 'The team is in Madrid.'];
+const extra = 'You work on site, five days a week.';
+const claims = [
+  { text: 'Figma', found: true },
+  { text: 'design system', found: true },
+  { text: 'Adobe XD', found: false },
+  { text: 'On-site', found: false, mode: true },
+];
+---
+<section class="gate" data-gate aria-labelledby="gate-h">
+  <div class="gate__intro">
+    <h2 id="gate-h" class="case-h2" data-qa="STR_JOBSEARCH_GATE">Madrid doesn’t mean on-site</h2>
+    <p>The AI suggests, and code looks for the words in the ad. Change the ad, or try to get something past the check.</p>
+  </div>
+
+  <div class="gate__ad">
+    <p class="mono">Sample ad</p>
+    <h3>Junior Product Designer</h3>
+    <p class="gate__place">Pomelo Rail, Madrid</p>
+    <ul data-ad>
+      {ad.map((line) => <li>{line}</li>)}
+      <li data-extra hidden>{extra}</li>
+    </ul>
+    <label class="gate__toggle" data-js hidden>
+      <input type="checkbox" data-toggle />
+      <span aria-hidden="true"></span>Add “{extra}”
+    </label>
+  </div>
+
+  <div class="gate__claims">
+    <p class="mono" id="gate-claims">Example answers from an AI</p>
+    <ul data-claims aria-labelledby="gate-claims">
+      {claims.map(({ text, found, mode }) => (
+        <li data-claim={text} data-mode={mode ? '' : undefined} class:list={[!found && 'is-out']}>
+          <span class="gate__text">{text}</span>
+          <span class="gate__state">{found ? 'In the ad' : mode ? 'Dropped: the ad only names a city' : 'Dropped: not in the ad'}</span>
+        </li>
+      ))}
+    </ul>
+    <form data-js hidden>
+      <label for="gate-try">Try a requirement of your own</label>
+      <div class="gate__try">
+        <input id="gate-try" name="claim" type="text" maxlength="40" autocomplete="off" placeholder="Photoshop" required />
+        <button type="submit">Check it</button>
+      </div>
+    </form>
+    <p class="sr-only" role="status" data-status></p>
+  </div>
+</section>
+
+<script>
+  const ON_SITE = ['on site', 'onsite', 'presencial', 'in person', 'in office', 'in the office', 'in our office'];
+  /** Lowercase words, keeping # and + so that C# and C++ stay different. */
+  const words = (text: string) => [...text.matchAll(/[\p{Alphabetic}\p{N}#+]+/gu)].map((m) => ({ word: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length }));
+
+  /** Where the claim is in the text, as [start, end]. */
+  function find(text: string, claim: string) {
+    const all = words(text);
+    const said = words(claim).map((w) => w.word);
+    const at = said.length ? all.findIndex((_, i) => said.every((word, j) => all[i + j]?.word === word)) : -1;
+    return at < 0 ? null : [all[at].start, all[at + said.length - 1].end];
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const gate = document.querySelector<HTMLElement>('[data-gate]');
+    if (!gate) return;
+    const $ = <T extends HTMLElement>(selector: string) => gate.querySelector<T>(selector)!;
+    const list = $('[data-claims]');
+    const extra = $('[data-extra]');
+    const lines = [...gate.querySelectorAll<HTMLElement>('[data-ad] li')].map((el) => ({ el, text: el.textContent!.trim() }));
+    gate.querySelectorAll<HTMLElement>('[data-js]').forEach((el) => (el.hidden = false));
+
+    function check() {
+      const shown = lines.filter(({ el }) => !el.hidden);
+      const marks = new Map<HTMLElement, number[][]>();
+      for (const item of list.querySelectorAll<HTMLElement>('[data-claim]')) {
+        const isMode = 'mode' in item.dataset;
+        const terms = isMode ? ON_SITE : [item.dataset.claim!];
+        let found = false;
+        for (const { el, text } of shown) {
+          const hit = terms.map((term) => find(text, term)).find(Boolean);
+          if (!hit) continue;
+          marks.set(el, [...(marks.get(el) ?? []), hit]);
+          found = true;
+          break;
+        }
+        item.classList.toggle('is-out', !found);
+        item.querySelector('.gate__state')!.textContent = found ? 'In the ad' : isMode ? 'Dropped: the ad only names a city' : 'Dropped: not in the ad';
+      }
+      for (const { el, text } of lines) {
+        let at = 0;
+        const parts: (string | Node)[] = [];
+        for (const [start, end] of (marks.get(el) ?? []).sort((a, b) => a[0] - b[0])) {
+          if (start < at) continue; // two claims on the same words
+          const mark = document.createElement('mark');
+          mark.textContent = text.slice(start, end);
+          parts.push(text.slice(at, start), mark);
+          at = end;
+        }
+        el.replaceChildren(...parts, text.slice(at));
+      }
+    }
+    const tell = (item: Element) => ($('[data-status]').textContent = `${item.querySelector('.gate__text')!.textContent}. ${item.querySelector('.gate__state')!.textContent}`);
+
+    $<HTMLInputElement>('[data-toggle]').addEventListener('change', (event) => {
+      extra.hidden = !(event.target as HTMLInputElement).checked;
+      check();
+      tell($('[data-mode]'));
+    });
+    $<HTMLFormElement>('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = $<HTMLInputElement>('#gate-try');
+      const claim = input.value.trim();
+      if (!words(claim).length) return;
+      // One extra row, so the list doesn't grow with every try.
+      const item = list.querySelector<HTMLElement>('[data-own]') ?? (list.firstElementChild!.cloneNode(true) as HTMLElement);
+      item.dataset.own = '';
+      item.dataset.claim = claim;
+      item.querySelector('.gate__text')!.textContent = claim;
+      list.append(item);
+      check();
+      tell(item);
+      input.select();
+    });
+    check();
+  });
+</script>
+
+<style>
+  .gate {
+    background: var(--stage); color: #fff; margin-top: 0; padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); align-items: start;
+  }
+  .gate__intro { grid-column: 1 / -1; display: grid; gap: 1.5rem; }
+  .gate__intro p { max-width: 52ch; }
+  .gate__ad { grid-column: 1 / span 6; background: #fff; color: var(--c-ink); padding: clamp(1.5rem, 3vw, 3rem); }
+  .gate__ad .mono { color: var(--c-muted); }
+  h3 { font-size: var(--t-m); font-weight: 800; letter-spacing: -0.03em; margin-top: 1rem; }
+  .gate__place { color: var(--c-muted); }
+  .gate__ad ul { margin-top: 1.75rem; display: grid; gap: 0.6rem; }
+  .gate__ad :global(mark) { background: #ffd3c4; color: inherit; padding: 0.05em 0.15em; margin-inline: -0.15em; }
+  .gate__toggle { position: relative; display: flex; align-items: center; gap: 0.75rem; min-height: 46px; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line); cursor: pointer; }
+  .gate__toggle input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .gate__toggle span { flex: none; width: 2.7rem; padding: 3px; border: 1px solid currentColor; pointer-events: none; }
+  .gate__toggle span::before { content: ''; display: block; width: 1rem; height: 1rem; background: currentColor; }
+  .gate__toggle :checked + span { background: var(--accent); }
+  .gate__toggle :checked + span::before { margin-left: auto; }
+  .gate__toggle:has(:focus-visible) { outline: 2px solid var(--c-ink); outline-offset: 4px; }
+  .gate__claims { grid-column: 7 / -1; padding-left: clamp(0rem, 3vw, 3rem); }
+  .gate__claims ul { margin-top: 1rem; border-bottom: 1px solid rgb(255 255 255 / 0.35); }
+  .gate__claims li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; padding-block: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.35); }
+  .gate__text { position: relative; font-size: var(--t-m); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .gate__text::after { content: ''; position: absolute; left: 0; right: 0; top: 54%; height: 3px; background: var(--accent); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--e-out); }
+  .is-out .gate__text::after { scale: 1 1; }
+  .gate__state { font-size: var(--t-s); }
+  form { margin-top: 1.75rem; display: grid; gap: 0.6rem; }
+  form[hidden], .gate__toggle[hidden], li[hidden] { display: none; }
+  .gate__try { display: flex; }
+  .gate__try input { flex: 1; min-width: 0; min-height: 48px; padding: 0 1rem; border: 1px solid #fff; background: transparent; color: #fff; font: inherit; border-radius: 0; }
+  .gate__try input::placeholder { color: #c9d2f3; opacity: 1; }
+  .gate__try button { min-height: 48px; padding: 0 1.25rem; border: 1px solid #fff; background: #fff; color: var(--c-ink); font: inherit; font-weight: 500; cursor: pointer; border-radius: 0; }
+  .gate__try :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (hover: hover) { .gate__try button:hover { background: var(--c-ink); color: #fff; } }
+  @media (prefers-reduced-motion: reduce) { .gate__text::after { transition: none; } }
+  @media (max-width: 850px) {
+    .gate__ad, .gate__claims { grid-column: 1 / -1; }
+    .gate__claims { padding-left: 0; }
+  }
+</style>
