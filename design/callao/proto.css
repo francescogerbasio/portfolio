@@ -7,8 +7,29 @@
 #s-entrada .foot { pointer-events: none; }
 #s-entrada { background: var(--pink); }
 .on-bone:focus-visible, .seg .on:focus-visible { outline-color: var(--pink); }
-[data-seat]:focus-visible { border-radius: 15px; }
+[data-seat]:focus-visible { border-radius: 22px; outline-offset: -4px; }
+/* Controls drawn smaller than 44 px keep their look and get a larger area to tap. --k is the phone's scale. */
+:is(.round, .seg div, .btn, [data-save], [data-go='detalle'].m)[role] { position: relative; }
+:is(.seg div, .btn, [data-save], [data-go='detalle'].m)[role]::after { content: ''; position: absolute; inset: min(0px, (100% - 45px / var(--k, 1)) / 2) 0; }
+.round[role]::after { content: ''; position: absolute; inset: min(0px, (100% - 45px / var(--k, 1)) / 2); }
+/* The film still on the home screen is a clear layer over the picture. */
+[data-go='detalle']:empty { border-radius: 24px; }
+[data-go='detalle']:empty:active { background: rgb(0 0 0 / 0.35); opacity: 1 !important; }
+/* The smallest text stays at 11 px or more when a narrow phone scales the design down. */
+.tabs div { font-size: max(11px, 11px / var(--k, 1)); }
+.xs { font-size: max(12px, 11px / var(--k, 1)); }
 .btn, .round, .time, .day, .seat { transition: scale 0.16s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.16s, filter 0.16s; }
 @media (hover: hover) { .btn:hover, .round[role]:hover, .time:hover, .day:hover, [role] > .seat:hover { filter: brightness(1.12); } [role] > .seat:hover { scale: 1.08; } }
 :is(.btn, .round, .time, .day)[role]:active, [role]:active > .seat { scale: 0.95; }
+:is(.seg div, .tabs div, .row, .m, [data-go='detalle']):not(.btn)[role]:active { opacity: 0.6; }
 .btn[aria-disabled='true'] { background: var(--raise); color: var(--bone); }
+.big .chip { white-space: normal; }
+.big .chip.row { flex-wrap: nowrap; }
+.big .a:has(> .row > .chip) { width: 370px !important; }
+.big .time { padding-inline: 6px; }
+.big svg { flex: none; }
+.big .show, .big [data-save] { flex-wrap: nowrap; gap: 10px; }
+.big .show > * { margin: 0 !important; width: auto !important; }
+.big .show > :nth-child(2) { flex: 1; min-width: 0; }
+.big [data-save] > div { flex: none; }
+.big [data-go='detalle'].m { width: auto !important; }

@@ -41,6 +41,7 @@ function show() {
   if (from) { el.classList.add('in'); el.classList.toggle('back', depth < was || app.parent[from] === to); el.focus({ preventScroll: true }); }
   current = to; toast.classList.remove('show');
   app.shown?.(to, from);
+  enlarge();
 }
 function go(to) {
   if (to === current) return;
@@ -57,19 +58,69 @@ phone.addEventListener('click', (e) => {
   app.tap(el.dataset);
   if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.act === 'back') back();
+  enlarge();
 });
 phone.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role]')) { e.preventDefault(); e.target.click(); } });
 addEventListener('popstate', show);
 $('#restart').addEventListener('click', () => { app.reset(); go(app.home); });
 
 function fit() {
-  const w = document.documentElement.clientWidth, h = window.innerHeight, small = narrow.matches;
+  const w = document.documentElement.clientWidth, h = window.innerHeight, small = narrow.matches, top = $('header').offsetHeight;
   const k = small ? w / 402 : Math.min(1, (h - 48) / 874);
   // A short phone gets a scrolling screen, never one lower than 560 pt.
-  const height = small ? Math.max(560, (h - 48) / k) : 874;
-  phone.style.setProperty('--k', small ? Math.min(k, (h - 48) / height) : k); phone.style.setProperty('--h', `${height}px`);
+  const height = small ? Math.max(560, (h - top) / k) : 874;
+  phone.style.setProperty('--k', small ? Math.min(k, (h - top) / height) : k); phone.style.setProperty('--h', `${height}px`);
+}
+
+/**
+ * Text size. The screens are drawn at fixed points, so when the visitor's text is larger than the default this
+ * enlarges the text, lets boxes grow, and moves what sits below down. At the default size it changes nothing.
+ */
+const MAX_TEXT = 34; // Headings and prices stop here; they are already large.
+function enlarge() {
+  const t = Math.min(2, parseFloat(getComputedStyle($('#rem')).height) / 16), screen = $(`#s-${current}`);
+  if (!screen) return;
+  phone.classList.remove('big');
+  const inner = $('.scroll > div', screen), bar = $('.foot', screen);
+  inner.style.height = `${screen.dataset.h}px`; bar.style.height = `${874 - screen.dataset.foot}px`;
+  if (t < 1.05) return;
+  phone.style.zoom = 1; // measure in the design's own points
+  const set = (el, key, v) => { el.dataset[key] = ''; el.style.setProperty(`--${key}`, v); };
+  const [a, b] = [inner, bar].map((box) => {
+    const origin = box.getBoundingClientRect().top, size = (el) => { const r = el.getBoundingClientRect(); return { top: r.top - origin, bottom: r.bottom - origin }; };
+    const parts = $$('.a:not(.status, .home)', box).map((el) => ({ el, ...size(el), panel: !el.childElementCount })).filter((p) => p.bottom > p.top).sort((p, q) => p.top - q.top || q.bottom - p.bottom);
+    const texts = $$('.a:not(.status) *', box).filter((el) => !el.closest('svg, .seat, .film, [data-row]') && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && el.getClientRects().length);
+    const sizes = texts.map((el) => { const cs = getComputedStyle(el), from = parseFloat(cs.fontSize); return { el, from, ratio: parseFloat(cs.lineHeight) / from, to: Math.max(from, Math.min(from * t, MAX_TEXT)) }; });
+    const boxes = new Set();
+    for (const el of texts) for (let p = el; p !== box; p = p.parentElement) if (getComputedStyle(p).display !== 'inline') boxes.add(p);
+    [...boxes].map((el) => [el, el.offsetHeight]).forEach(([el, h]) => set(el, 'mh', h));
+    const apply = (s) => { set(s.el, 'fs', s.to); set(s.el, 'lh', s.to * s.ratio); };
+    sizes.forEach(apply);
+    phone.classList.add('big');
+    // A word wider than its column gets as large as fits.
+    const wide = (el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1;
+    const shrink = (s, el) => { while (s.to > s.from && wide(el)) { s.to = Math.max(s.from, s.to - 1); apply(s); } };
+    for (const s of sizes) shrink(s, s.el);
+    for (const s of sizes) shrink(s, s.el.closest('.btn, .seg div, .time, .day, .chip, .tabs div, .a'));
+    parts.forEach((p, i) => {
+      const above = parts.slice(0, i), now = size(p.el);
+      p.y = p.top;
+      for (const q of above) {
+        if (q.bottom <= p.top + 2) p.y = Math.max(p.y, q.end + p.top - q.bottom);
+        else if (q.panel && q.bottom >= p.bottom) p.y = Math.max(p.y, q.y + p.top - q.top);
+      }
+      p.end = p.y + now.bottom - now.top;
+      // A background grows with what is drawn on it.
+      for (const q of above) if (q.panel && q.top <= p.top && q.bottom >= p.bottom) q.end = Math.max(q.end, p.end + q.bottom - p.bottom);
+    });
+    for (const p of parts) { if (!p.el.matches('.tabs')) set(p.el, 'y', p.y); if (p.panel) set(p.el, 'panel', p.end - p.y); }
+    phone.classList.remove('big');
+    return { height: box.offsetHeight, extra: Math.max(0, Math.max(...parts.map((p) => p.end)) - Math.max(...parts.map((p) => p.bottom))) };
+  });
+  phone.classList.add('big'); phone.style.zoom = '';
+  bar.style.height = `${b.height + b.extra}px`; inner.style.height = `${a.height + a.extra + b.extra}px`;
 }
 
 /** home; parent: { screen: the one behind it }; blocked(to): { instead, why } or nothing; tap(dataset); reset(); shown(to, from)? */
-function prototype(config) { app = config; app.reset(); addEventListener('resize', fit); fit(); show(); }
+function prototype(config) { app = config; app.reset(); addEventListener('resize', fit); fit(); show(); new ResizeObserver(() => { fit(); enlarge(); }).observe($('#rem')); }
 

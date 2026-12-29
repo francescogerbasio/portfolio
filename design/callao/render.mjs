@@ -38,7 +38,7 @@ async function inicio() {
   ${at(262, 384, 108, `<div class="btn" ${hot('go="detalle"', 'Ver horas de The Brutalist')} style="height:44px;border-radius:22px;font-size:15px">Ver horas</div>`)}
   ${at(16, 466, 370, seg('Por hora'))}
   ${at(16, 524, 370, `<div class="row between"><div class="h">Hoy, viernes 24</div></div>`)}
-  ${s.map(([t, f, n, l], i) => at(16, 558 + i * 74, 370, `<div class="row" ${i ? '' : hot('go="butacas" data-pick="16:00"')} style="height:74px;${i ? 'border-top:1px solid #33273A;' : ''}"><div class="b" style="width:84px;font-size:26px;line-height:30px;letter-spacing:-0.5px">${t}</div><div style="width:200px"><div class="m" style="font-size:17px;line-height:22px">${f}</div><div class="sm muted">${l}</div></div><div style="margin-left:18px">${meter(n)}</div></div>`)).join('')}
+  ${s.map(([t, f, n, l], i) => at(16, 558 + i * 74, 370, `<div class="row show" ${i ? '' : hot('go="butacas" data-pick="16:00"')} style="height:74px;${i ? 'border-top:1px solid #33273A;' : ''}"><div class="b" style="width:84px;font-size:26px;line-height:30px;letter-spacing:-0.5px">${t}</div><div style="width:200px"><div class="m" style="font-size:17px;line-height:22px">${f}</div><div class="sm muted">${l}</div></div><div style="margin-left:18px">${meter(n)}</div></div>`)).join('')}
   ${tabs('Inicio')}`;
 }
 
@@ -83,18 +83,18 @@ async function butacas(lang) {
   const t = L[lang];
   const curve = '<path d="M0 0Q151 18 302 0L294 88Q151 106 8 88Z"/>';
   const rows = Object.entries(TAKEN).map(([r, taken], y) => {
-    const label = (x) => at(x, 407 + y * 38, 18, `<div class="sm b" data-row="${r}" style="line-height:30px;text-align:center;color:${r === 'F' ? '#EB4E92' : '#B9ABBD'}">${r}</div>`);
-    return label(16) + label(368) + [...Array(8)].map((_, i) => at(43 + i * 38 + (i > 1 ? 9 : 0) + (i > 5 ? 9 : 0), 407 + y * 38, 30, `<div data-seat="${r}${i + 1}">${seat(i + 1, r === 'F' && (i === 3 || i === 4) ? 'sel' : taken.includes(i + 1) ? 'taken' : 'free')}</div>`)).join('');
+    const label = (x) => at(x, 382 + y * 44, 14, `<div class="sm b" data-row="${r}" style="line-height:44px;text-align:center;color:${r === 'F' ? '#EB4E92' : '#B9ABBD'}">${r}</div>`);
+    return label(6) + label(382) + [...Array(8)].map((_, i) => at(20 + i * 44 + (i > 1 ? 5 : 0) + (i > 5 ? 5 : 0), 382 + y * 44, 44, `<div class="cell" data-seat="${r}${i + 1}">${seat(i + 1, r === 'F' && (i === 3 || i === 4) ? 'sel' : taken.includes(i + 1) ? 'taken' : 'free')}</div>`)).join('');
   }).join('');
   return `${status()}
   ${at(16, 58, 370, `<div class="row" style="gap:12px"><div class="round" ${hot('act="back"', 'Atrás')}>${icon(I.back)}</div><div><div class="h">The Brutalist</div><div class="sm muted"><span data-b="day">${t.day}</span> · ${t.room}</div></div></div>`)}
   ${at(16, 118, 420, `<div class="row" style="gap:9px">${t.days.map((d, i) => `<div class="day ${i ? '' : 'on-bone'}" data-day="${i}"><div class="xs ${i ? 'muted' : 'b'}">${d}</div><div class="n">${24 + i}</div></div>`).join('')}</div>`)}
   ${at(16, 194, 370, `<div class="row" style="gap:9px">${t.times.map((h, i) => `<div class="time ${i === 1 ? 'on' : ''}" data-time="${h}" style="gap:6px">${i === 1 ? icon(I.check, 18, '#15101A', 2.6) : ''}<span>${h}</span></div>`).join('')}</div>`)}
-  ${at(0, 346, 402, `<svg width="402" height="330" viewBox="0 0 402 330" fill="none"><defs><linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5E8794" stop-opacity="0.3"/><stop offset="1" stop-color="#5E8794" stop-opacity="0"/></linearGradient></defs><path d="M58 4Q201 22 344 4L402 330H0Z" fill="url(#spill)"/></svg>`)}
-  ${at(50, 262, 302, await still(302, 98, { focus: [0.5, 0.29], clip: curve }))}
-  ${at(50, 374, 302, `<div class="sm muted" style="text-align:center">${t.screen}</div>`)}
+  ${at(0, 338, 402, `<svg width="402" height="352" viewBox="0 0 402 330" preserveAspectRatio="none" fill="none"><defs><linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5E8794" stop-opacity="0.3"/><stop offset="1" stop-color="#5E8794" stop-opacity="0"/></linearGradient></defs><path d="M58 4Q201 22 344 4L402 330H0Z" fill="url(#spill)"/></svg>`)}
+  ${at(50, 254, 302, await still(302, 98, { focus: [0.5, 0.29], clip: curve }))}
+  ${at(50, 361, 302, `<div class="sm muted" style="text-align:center">${t.screen}</div>`)}
   ${rows}
-  ${at(16, 688, 370, `<div class="row sm" style="justify-content:center;gap:20px">${t.key.map((k, i) => `<div class="row" style="gap:7px"><svg width="16" height="16" viewBox="0 0 16 16">${['<circle cx="8" cy="8" r="7" fill="none" stroke="#F7F0EA" stroke-width="1.5"/>', '<circle cx="8" cy="8" r="7.500" fill="#EB4E92"/>', '<circle cx="8" cy="8" r="4" fill="#A394A9"/>'][i]}</svg><span>${k}</span></div>`).join('')}</div>`)}
+  ${at(16, 699, 370, `<div class="row sm" style="justify-content:center;gap:20px">${t.key.map((k, i) => `<div class="row" style="gap:7px"><svg width="16" height="16" viewBox="0 0 16 16">${['<circle cx="8" cy="8" r="7" fill="none" stroke="#F7F0EA" stroke-width="1.5"/>', '<circle cx="8" cy="8" r="7.500" fill="#EB4E92"/>', '<circle cx="8" cy="8" r="4" fill="#A394A9"/>'][i]}</svg><span>${k}</span></div>`).join('')}</div>`)}
   ${at(0, 726, 402, '', 'height:148px;background:#231A29;')}
   ${at(16, 740, 370, `<div class="row between"><div class="b" style="font-size:17px;line-height:22px" data-b="pick">${t.pick}</div><div class="muted" data-b="each">${t.each}</div></div>`)}
   ${at(16, 778, 370, `<div class="btn" ${hot('go="pago"')}><span data-b="pay">${t.cta}</span></div>`)}

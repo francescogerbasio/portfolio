@@ -33,7 +33,9 @@ svg { display: block; }
 .on-bone { background: var(--bone); color: var(--ground); }
 .time { flex: 1; height: 48px; border-radius: 16px; border: 1px solid var(--raise); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 500; }
 .time.on { background: var(--pink); border-color: var(--pink); color: var(--ground); font-weight: 700; }
-.seat { width: 30px; height: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 16px; font-weight: 500; }
+/* 44 pt to tap, 32 pt to look at. */
+.cell { width: 44px; height: 44px; padding: 6px; }
+.seat { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 16px; font-weight: 500; }
 .free { border: 1.5px solid var(--bone); color: var(--bone); }
 .sel { background: var(--pink); color: var(--ground); font-weight: 700; }
 .field { height: 56px; border-radius: 14px; background: var(--surface); padding: 8px 16px; }

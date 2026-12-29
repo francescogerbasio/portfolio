@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="text-scale" content="scale">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="{{theme}}">
 <title>{{title}}</title>
@@ -15,6 +16,7 @@
   <p class="intro">{{intro}}</p>
   <nav aria-label="Prototype"><a href="../../work/{{slug}}.html">Back to case study</a><button type="button" id="restart">Start again</button></nav>
 </header>
+<div id="rem" aria-hidden="true"></div>
 <main class="phone" lang="{{lang}}">{{screens}}<p class="toast" role="status"></p></main>
 <noscript>This prototype needs JavaScript. The case study shows every screen as an image.</noscript>
 <script>{{js}}</script>

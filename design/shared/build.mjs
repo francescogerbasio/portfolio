@@ -102,7 +102,7 @@ export async function build({ here, slug, out, screens, stray, allow = '', proto
       const { text, spill } = await p.evaluate(() => ({
         text: document.querySelector('.s').innerText,
         // Text wider than its own box, or crossing the right edge outside the rows that scroll sideways.
-        spill: [...document.querySelectorAll('.s *')].filter((e) => !e.closest('svg') && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())).filter((e) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(), o = e.getBoundingClientRect(); return b.right > o.right + 1 || (b.right > 392 && !e.closest('.chip, .day')); }).map((e) => e.textContent),
+        spill: [...document.querySelectorAll('.s *')].filter((e) => !e.closest('svg') && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())).filter((e) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(), o = e.getBoundingClientRect(); return b.right > o.right + 1 || (b.right > 392 && !e.closest('.chip, .day, [data-row]')); }).map((e) => e.textContent),
       }));
       assert.deepEqual(spill, [], `${name}: text overflows`);
       if (lang === proto.lang) assert.doesNotMatch(text.replaceAll(allow, ''), stray, `${name}: stray string`);
