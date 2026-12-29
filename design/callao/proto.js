@@ -1,5 +1,6 @@
 const DAYS = [['Vie', 'Viernes'], ['Sáb', 'Sábado'], ['Dom', 'Domingo'], ['Lun', 'Lunes'], ['Mar', 'Martes'], ['Mié', 'Miércoles']];
 const MAX = 4;
+const ROOM = Object.fromEntries($$('[data-time]').map((el) => [el.dataset.time, el.dataset.room]));
 const fresh = () => ({ day: 0, time: '19:00', seats: [], method: 'card', save: false, ticket: null });
 let st = fresh();
 
@@ -16,7 +17,7 @@ const check = $('.time.on svg').cloneNode(true);
 function describe({ day, time, seats }) {
   const n = seats.length, rows = [...new Set(seats.map((s) => s[0]))], one = rows.length === 1, nums = one ? seats.map((s) => s[1]) : seats;
   return {
-    day: `${DAYS[day][1]}, ${24 + day} de enero`, when: `${DAYS[day][0]}, ${24 + day} de enero · ${time}`, time,
+    day: `${DAYS[day][1]}, ${24 + day} de enero`, when: `${DAYS[day][0]}, ${24 + day} de enero · ${time}`, time, room: ROOM[time],
     pick: !n ? 'Elige tus butacas' : one ? `Fila ${rows[0]}, ${n > 1 ? 'butacas' : 'butaca'} ${list(nums)}` : `Butacas ${list(seats)}`,
     each: n ? `${n} × 7,45 €` : '7,45 € por butaca', pay: n ? `Pagar ${euro(n)}` : 'Pagar', sum: `${n} ${n > 1 ? 'entradas' : 'entrada'} × 7,45 €`,
     total: `Total ${euro(n)}`, rows: rows.join(', '), nums: one ? list(nums) : nums.join(', '), people: `${n} ${n > 1 ? 'personas' : 'persona'}`, small: !one,

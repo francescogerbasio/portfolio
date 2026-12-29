@@ -73,10 +73,12 @@ async function detalle() {
 
 // Same screen, three languages. `butaca` is feminine in Spanish, `posto` masculine in Italian.
 const L = {
-  es: { days: ['Vie', 'Sáb', 'Dom', 'Lun', 'Mar', 'Mié'], times: ['16:00', '19:00', '22:00'], day: 'Viernes, 24 de enero', room: 'Sala 1', screen: 'Pantalla', key: ['Libre', 'Seleccionada', 'Ocupada'], pick: 'Fila F, butacas 4 y 5', each: '2 × 7,45 €', cta: 'Pagar 14,90 €' },
-  en: { days: ['Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'], times: ['4:00 PM', '7:00 PM', '10:00 PM'], day: 'Friday, January 24', room: 'Auditorium 1', screen: 'Screen', key: ['Available', 'Selected', 'Taken'], pick: 'Row F, seats 4 and 5', each: '2 × €7.45', cta: 'Pay €14.90' },
-  it: { days: ['Ven', 'Sab', 'Dom', 'Lun', 'Mar', 'Mer'], times: ['16:00', '19:00', '22:00'], day: 'Venerdì 24 gennaio', room: 'Sala 1', screen: 'Schermo', key: ['Libero', 'Selezionato', 'Occupato'], pick: 'Fila F, posti 4 e 5', each: '2 × 7,45 €', cta: 'Paga 14,90 €' },
+  es: { days: ['Vie', 'Sáb', 'Dom', 'Lun', 'Mar', 'Mié'], times: ['16:00', '19:00', '22:00'], day: 'Viernes, 24 de enero', room: 'Sala', screen: 'Pantalla', key: ['Libre', 'Seleccionada', 'Ocupada'], pick: 'Fila F, butacas 4 y 5', each: '2 × 7,45 €', cta: 'Pagar 14,90 €' },
+  en: { days: ['Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'], times: ['4:00 PM', '7:00 PM', '10:00 PM'], day: 'Friday, January 24', room: 'Auditorium', screen: 'Screen', key: ['Available', 'Selected', 'Taken'], pick: 'Row F, seats 4 and 5', each: '2 × €7.45', cta: 'Pay €14.90' },
+  it: { days: ['Ven', 'Sab', 'Dom', 'Lun', 'Mar', 'Mer'], times: ['16:00', '19:00', '22:00'], day: 'Venerdì 24 gennaio', room: 'Sala', screen: 'Schermo', key: ['Libero', 'Selezionato', 'Occupato'], pick: 'Fila F, posti 4 e 5', each: '2 × 7,45 €', cta: 'Paga 14,90 €' },
 };
+/** The film runs 3 h 34 min, so back-to-back sessions need two rooms. Same order as `times`. */
+const ROOMS = [2, 1, 2];
 const TAKEN = { A: [], B: [3, 6], C: [1, 2, 4, 5, 6], D: [3, 4, 5, 6, 7, 8], E: [2, 4, 5, 6], F: [1, 2, 7], G: [5, 6] };
 const seat = (n, state) => (state === 'taken' ? '<div class="seat"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#A394A9"/></svg></div>' : `<div class="seat ${state}">${n}</div>`);
 async function butacas(lang) {
@@ -87,9 +89,9 @@ async function butacas(lang) {
     return label(6) + label(382) + [...Array(8)].map((_, i) => at(20 + i * 44 + (i > 1 ? 5 : 0) + (i > 5 ? 5 : 0), 382 + y * 44, 44, `<div class="cell" data-seat="${r}${i + 1}">${seat(i + 1, r === 'F' && (i === 3 || i === 4) ? 'sel' : taken.includes(i + 1) ? 'taken' : 'free')}</div>`)).join('');
   }).join('');
   return `${status()}
-  ${at(16, 58, 370, `<div class="row" style="gap:12px"><div class="round" ${hot('act="back"', 'Atrás')}>${icon(I.back)}</div><div><div class="h">The Brutalist</div><div class="sm muted"><span data-b="day">${t.day}</span> · ${t.room}</div></div></div>`)}
+  ${at(16, 58, 370, `<div class="row" style="gap:12px"><div class="round" ${hot('act="back"', 'Atrás')}>${icon(I.back)}</div><div><div class="h">The Brutalist</div><div class="sm muted"><span data-b="day">${t.day}</span> · ${t.room} <span data-b="room">${ROOMS[1]}</span></div></div></div>`)}
   ${at(16, 118, 420, `<div class="row" style="gap:9px">${t.days.map((d, i) => `<div class="day ${i ? '' : 'on-bone'}" data-day="${i}"><div class="xs ${i ? 'muted' : 'b'}">${d}</div><div class="n">${24 + i}</div></div>`).join('')}</div>`)}
-  ${at(16, 194, 370, `<div class="row" style="gap:9px">${t.times.map((h, i) => `<div class="time ${i === 1 ? 'on' : ''}" data-time="${h}" style="gap:6px">${i === 1 ? icon(I.check, 18, '#15101A', 2.6) : ''}<span>${h}</span></div>`).join('')}</div>`)}
+  ${at(16, 194, 370, `<div class="row" style="gap:9px">${t.times.map((h, i) => `<div class="time ${i === 1 ? 'on' : ''}" data-time="${h}" data-room="${ROOMS[i]}" style="gap:6px">${i === 1 ? icon(I.check, 18, '#15101A', 2.6) : ''}<div style="text-align:center"><div style="line-height:20px">${h}</div><div class="xs" style="font-weight:500">${t.room} ${ROOMS[i]}</div></div></div>`).join('')}</div>`)}
   ${at(0, 338, 402, `<svg width="402" height="352" viewBox="0 0 402 330" preserveAspectRatio="none" fill="none"><defs><linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5E8794" stop-opacity="0.3"/><stop offset="1" stop-color="#5E8794" stop-opacity="0"/></linearGradient></defs><path d="M58 4Q201 22 344 4L402 330H0Z" fill="url(#spill)"/></svg>`)}
   ${at(50, 254, 302, await still(302, 98, { focus: [0.5, 0.29], clip: curve }))}
   ${at(50, 361, 302, `<div class="sm muted" style="text-align:center">${t.screen}</div>`)}
@@ -107,7 +109,7 @@ async function pago() {
   ${at(16, 58, 370, `<div class="row between"><div style="width:72px"><div class="round" ${hot('act="back"', 'Atrás')}>${icon(I.back)}</div></div><div class="h">Pago</div><div class="m" ${hot('go="detalle"')} style="width:72px;text-align:right">Cancelar</div></div>`)}
   ${at(16, 118, 370, '', 'height:112px;border-radius:20px;background:#F7F0EA;')}
   ${at(26, 128, 66, await pic('p-brutalist.jpg', 66, 92, { r: 12, focus: [0.5, 0.3] }))}
-  ${at(106, 128, 270, `<div class="film" style="font-size:32px;line-height:32px">The Brutalist</div><div class="m" style="margin-top:4px" data-b="when">Vie, 24 de enero · 19:00</div><div>Sala 1 · <span data-b="pick">Fila F, butacas 4 y 5</span></div>`, 'color:#15101A;')}
+  ${at(106, 128, 270, `<div class="film" style="font-size:32px;line-height:32px">The Brutalist</div><div class="m" style="margin-top:4px" data-b="when">Vie, 24 de enero · 19:00</div><div>Sala <span data-b="room">1</span> · <span data-b="pick">Fila F, butacas 4 y 5</span></div>`, 'color:#15101A;')}
   ${at(16, 252, 370, `<div class="h">Tus datos</div>`)}
   ${at(16, 286, 370, field('Nombre y apellidos', 'Lucía Martín'))}
   ${at(16, 350, 370, field('Correo electrónico', 'lucia@example.com'))}
@@ -135,7 +137,7 @@ async function entrada() {
   ${at(40, 284, 322, `<div class="film" style="font-size:56px;line-height:50px">The Brutalist</div>`)}
   ${at(40, 344, 322, `<div class="b" style="font-size:17px;line-height:22px">Cines Callao</div><div style="color:#65586B">Plaza del Callao, 3, Madrid</div>`)}
   ${at(40, 400, 322, `<div class="row between"><div class="b" style="font-size:17px;line-height:22px"><span data-b="day">Viernes, 24 de enero</span> de 2025</div></div>`)}
-  ${at(40, 434, 322, `<div class="row between">${kv('Hora', '19:00', 'time')}${kv('Sala', '1')}${kv('Fila', 'F', 'rows')}${kv('Butacas', '4 y 5', 'nums')}</div>`)}
+  ${at(40, 434, 322, `<div class="row between">${kv('Hora', '19:00', 'time')}${kv('Sala', '1', 'room')}${kv('Fila', 'F', 'rows')}${kv('Butacas', '4 y 5', 'nums')}</div>`)}
   ${at(20, 498, 362, `<svg width="362" height="24" viewBox="0 0 362 24"><circle cx="0" cy="12" r="12" fill="#EB4E92"/><circle cx="362" cy="12" r="12" fill="#EB4E92"/>${[...Array(21)].map((_, i) => `<circle cx="${31 + i * 15}" cy="12" r="2.500" fill="#C9BCC9"/>`).join('')}</svg>`)}
   ${at(103, 532, 196, qr)}
   ${at(40, 736, 322, `<div class="sm m" style="text-align:center">Válida sin conexión · <span data-b="people">2 personas</span></div>`)}

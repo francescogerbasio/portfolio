@@ -30,7 +30,7 @@ try {
     await tap('[data-go="detalle"]'); await at('#detalle');
     await tap('.btn'); await at('#butacas');
     assert.equal(await p.locator('.s:not([hidden]) .btn').getAttribute('aria-disabled'), 'true');
-    await tap('[data-time="22:00"]'); await tap('[data-day="1"]');
+    await tap('[data-time="22:00"]'); assert.equal(await text('[data-b="room"]'), '2'); await tap('[data-day="1"]');
     const free = await p.locator('[data-seat][aria-disabled="false"]').evaluateAll((els) => els.map((e) => e.dataset.seat));
     for (const s of free.slice(0, 5)) await tap(`[data-seat="${s}"]`);
     assert.match(await text('.btn'), /29,80/, 'the fifth seat is refused');
@@ -46,7 +46,7 @@ try {
     await tap('[data-method="apple"]'); assert.equal(await p.locator('[data-card]:visible').count(), 0); await tap('[data-method="card"]'); await tap('[data-save]');
     assert.match(await text('.btn'), /14,90/);
     await tap('.btn'); await at('#entrada');
-    assert.equal(await text('[data-b="nums"]'), '4 y 5'); assert.equal(await text('[data-b="time"]'), '19:00'); assert.match(await text('[data-b="people"]'), /2 personas/);
+    assert.equal(await text('[data-b="nums"]'), '4 y 5'); assert.equal(await text('[data-b="time"]'), '19:00'); assert.equal(await text('[data-b="room"]'), '1'); assert.match(await text('[data-b="people"]'), /2 personas/);
     await tap('[data-act="wallet"]'); assert.match(await text('[data-act="wallet"]'), /Añadida/);
     await tap('[aria-label="Cerrar"]'); await at('#inicio');
     await tap('[data-pick]'); await p.waitForFunction(() => location.hash === '#butacas'); assert.equal(await p.locator('[data-time="16:00"]').getAttribute('aria-checked'), 'true');
